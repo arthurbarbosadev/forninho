@@ -268,10 +268,9 @@ details[open] { border-color: var(--laranja); }
 
 /* ================= celular: passos e recursos deslizam pro lado ================= */
 @media (max-width: 767px) {
-  .passos, .bento { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -1.25rem; padding: 1.6rem 1.25rem 1.4rem; scroll-padding-inline: 1.25rem; }
-  .passos::-webkit-scrollbar, .bento::-webkit-scrollbar { display: none; }
-  .passos > *, .bento > * { flex: none; width: 78vw; max-width: 320px; scroll-snap-align: start; }
-  .passos { margin-top: 1.5rem; }
+  .bento { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -1.25rem; padding: 1.6rem 1.25rem 1.4rem; scroll-padding-inline: 1.25rem; }
+  .bento::-webkit-scrollbar { display: none; }
+  .bento > * { flex: none; width: 78vw; max-width: 320px; scroll-snap-align: start; }
   .bento { align-items: stretch; }
   .bento .b-largo .b-vis { min-height: 0; }
   .bento .b-vis-print { flex-direction: row; gap: .6rem; padding: .8rem; }
@@ -330,3 +329,11 @@ details[open] { border-color: var(--laranja); }
 /* logo só com a escrita */
 .marca img.marca-logo { width: auto; height: 50px; border-radius: 0; }
 @media (max-width: 640px) { .marca img.marca-logo { height: 40px; } }
+
+/* celular: bolinhas do carrossel de recursos */
+.bento-pontos { display: none; }
+@media (max-width: 767px) {
+  .bento-pontos { display: flex; justify-content: center; gap: .45rem; margin-top: .2rem; }
+  .bento-pontos button { width: 9px; height: 9px; padding: 0; border-radius: 99px; border: 0; background: var(--bege); transition: width .25s, background .25s; }
+  .bento-pontos button.ativo { width: 24px; background: var(--laranja); }
+}

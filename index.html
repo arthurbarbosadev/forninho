@@ -428,6 +428,27 @@
           trilho.scrollBy({ left: Number(b.dataset.ir) * passo, behavior: 'smooth' })
         }))
       })
+      // celular: recursos passam sozinhos pro lado, com bolinhas
+      const bento = document.querySelector('.bento')
+      if (bento) {
+        const cards = [...bento.children], pontos = document.createElement('div')
+        pontos.className = 'bento-pontos'
+        cards.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Ver item ' + (i + 1)); b.onclick = () => { vai(i); pausa() }; pontos.append(b) })
+        bento.after(pontos)
+        const atual = () => Math.round(bento.scrollLeft / (cards[0].offsetWidth + 16))
+        const marca = () => [...pontos.children].forEach((b, i) => b.classList.toggle('ativo', i === atual()))
+        const vai = (i) => bento.scrollTo({ left: i * (cards[0].offsetWidth + 16), behavior: 'smooth' })
+        let parado = 0
+        const pausa = () => { parado = Date.now() + 8000 }
+        bento.addEventListener('scroll', marca, { passive: true })
+        bento.addEventListener('touchstart', pausa, { passive: true })
+        marca()
+        setInterval(() => {
+          if (Date.now() < parado || bento.scrollWidth <= bento.clientWidth || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+          const r = bento.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return
+          vai((atual() + 1) % cards.length)
+        }, 3500)
+      }
       // barra de compra aparece depois da abertura e some no preço
       const barra = document.getElementById('barra'), topo = document.getElementById('topo'), preco = document.getElementById('preco')
       let foraTopo = false, noPreco = false

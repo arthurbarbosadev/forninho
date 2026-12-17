@@ -337,3 +337,10 @@ details[open] { border-color: var(--laranja); }
   .bento-pontos button { width: 9px; height: 9px; padding: 0; border-radius: 99px; border: 0; background: var(--bege); transition: width .25s, background .25s; }
   .bento-pontos button.ativo { width: 24px; background: var(--laranja); }
 }
+
+/* abertura: mockup maior, centralizado e sem bolha atrás */
+.heroi-cena2 { max-width: 640px; padding: 0 0 1.5rem; align-self: center; }
+.heroi-cena2 .heroi-mock { width: 114%; margin-left: -7%; }
+.heroi-cena2 .heroi-mascote { left: -8%; bottom: -2%; width: 30%; max-width: 220px; }
+@media (max-width: 1023px) { .heroi-cena2 .heroi-mock { width: 100%; margin-left: 0; } }
+@media (max-width: 640px) { .heroi-cena2 .heroi-mock { width: 102%; margin-left: -1%; } .heroi-cena2 .heroi-mascote { left: -4%; bottom: -3%; width: 30%; } }

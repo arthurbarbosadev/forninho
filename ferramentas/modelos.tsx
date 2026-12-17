@@ -16,17 +16,38 @@ type P = Pick<Produto, 'nome' | 'categoria' | 'descricao' | 'foto' | 'preco' | '
 const prod = (i: number, p: P): Produto => ({ id: `p${i}`, rende: 1, itens: [], embalagem: 0, margem: 0, noCardapio: true, ...p })
 
 const DOCES: P[] = [
-  { nome: 'Brigadeiro tradicional', categoria: 'Docinhos', descricao: 'O clássico, bem cremoso.', foto: F('p0.jpg'), preco: 1.8, selo: 'mais-pedido', vendePor: 'cento' },
-  { nome: 'Docinho no copinho', categoria: 'Docinhos', descricao: 'Brigadeiro de colher pra festa.', foto: F('p1.jpg'), preco: 1.8, selo: 'novidade', vendePor: 'cento' },
-  { nome: 'Doces finos sortidos', categoria: 'Doces finos', descricao: 'Mini tortinhas e trufas com acabamento especial.', foto: F('p2.jpg'), preco: 3.5, selo: '', vendePor: 'cento' },
-  { nome: 'Bolo de cenoura com chocolate', categoria: 'Sobremesas', descricao: 'Fofinho, com calda generosa.', foto: F('p3.jpg'), preco: 45, selo: 'promocao', vendePor: 'unidade' },
-  { nome: 'Bolo de chocolate', categoria: 'Sobremesas', descricao: 'Massa molhadinha e cobertura cremosa.', foto: F('p4.jpg'), preco: 89, selo: '', vendePor: 'unidade' },
+  { nome: 'Brigadeiro gourmet', categoria: 'Docinhos', descricao: 'Chocolate belga e granulado crocante.', foto: F('brigadeiro.jpg'), preco: 2.2, selo: 'mais-pedido', vendePor: 'cento' },
+  { nome: 'Beijinho de coco', categoria: 'Docinhos', descricao: 'Coco fresquinho, bem macio.', foto: F('beijinho.jpg'), preco: 1.9, selo: '', vendePor: 'cento' },
+  { nome: 'Bombom de morango no pote', categoria: 'Potes', descricao: 'Morango, creme de ninho e ganache.', foto: F('bombom.jpg'), preco: 12, selo: 'novidade', vendePor: 'unidade' },
+  { nome: 'Bolo de pote de ninho', categoria: 'Potes', descricao: 'Massa fofinha com morango.', foto: F('bolopote.jpg'), preco: 14, selo: '', vendePor: 'unidade' },
+  { nome: 'Brownie com casquinha', categoria: 'Brownies', descricao: 'Úmido por dentro, crocante por fora.', foto: F('brownie.jpg'), preco: 9, selo: 'promocao', vendePor: 'unidade' },
+]
+const SALGADOS: P[] = [
+  { nome: 'Coxinha de frango', categoria: 'Fritos', descricao: 'Massa leve e recheio cremoso.', foto: F('coxinha.jpg'), preco: 0.95, selo: 'mais-pedido', vendePor: 'cento' },
+  { nome: 'Kibe', categoria: 'Fritos', descricao: 'Carne temperada com hortelã.', foto: F('kibe.jpg'), preco: 0.9, selo: '', vendePor: 'cento' },
+  { nome: 'Mini pizza', categoria: 'Assados', descricao: 'Molho caseiro, queijo e orégano.', foto: F('minipizza.jpg'), preco: 1.2, selo: 'novidade', vendePor: 'cento' },
+  { nome: 'Esfiha aberta de carne', categoria: 'Assados', descricao: 'Massa macia, feita na hora.', foto: F('esfiha.jpg'), preco: 4.5, selo: '', vendePor: 'unidade' },
+  { nome: 'Combo festa · 300 salgados', categoria: 'Combos', descricao: 'Coxinha, kibe, bolinha e risole.', foto: F('salgados.jpg'), preco: 265, selo: 'promocao', vendePor: 'unidade' },
+]
+const PADARIA: P[] = [
+  { nome: 'Pão de queijo', categoria: 'Pães', descricao: 'Mineiro, quentinho e casquinha crocante.', foto: F('paodequeijo.jpg'), preco: 14 / 12, selo: 'mais-pedido', vendePor: 'duzia' },
+  { nome: 'Pão francês', categoria: 'Pães', descricao: 'Sai do forno às 6h e às 16h.', foto: F('paofrances.jpg'), preco: 0.9, selo: '', vendePor: 'unidade' },
+  { nome: 'Pão caseiro trançado', categoria: 'Pães', descricao: 'Massa de leite, bem fofinha.', foto: F('paotrancado.jpg'), preco: 16, selo: '', vendePor: 'unidade' },
+  { nome: 'Croissant de manteiga', categoria: 'Folhados', descricao: 'Folhado na manteiga de verdade.', foto: F('croissant.jpg'), preco: 9, selo: 'novidade', vendePor: 'unidade' },
+  { nome: 'Sonho de creme', categoria: 'Doces', descricao: 'Recheio generoso de creme.', foto: F('sonho.jpg'), preco: 7, selo: '', vendePor: 'unidade' },
+  { nome: 'Bolo de fubá', categoria: 'Doces', descricao: 'Receita da casa, com erva-doce.', foto: F('bolofuba.jpg'), preco: 22, selo: '', vendePor: 'unidade' },
+]
+const MARMITAS: P[] = [
+  { nome: 'Frango grelhado', categoria: 'Do dia', descricao: 'Arroz, feijão e legumes no vapor.', foto: F('marm-frango.jpg'), preco: 22, selo: 'mais-pedido', vendePor: 'unidade' },
+  { nome: 'Strogonoff de frango', categoria: 'Do dia', descricao: 'Com arroz e batata palha.', foto: F('strogonoff.jpg'), preco: 24, selo: '', vendePor: 'unidade' },
+  { nome: 'Feijoada completa', categoria: 'Do dia', descricao: 'Só às quartas e sábados.', foto: F('feijoada.jpg'), preco: 29, selo: 'novidade', vendePor: 'unidade' },
+  { nome: 'Kit fit · 5 marmitas', categoria: 'Fit', descricao: 'Carne, batata doce e brócolis.', foto: F('marm-fit.jpg'), preco: 105, selo: 'promocao', vendePor: 'unidade' },
 ]
 const BOLOS: P[] = [
-  { nome: 'Bolo de cenoura', categoria: 'Bolos caseiros', descricao: 'Com calda de chocolate de verdade.', foto: F('p3.jpg'), preco: 45, selo: 'mais-pedido', vendePor: 'unidade' },
-  { nome: 'Bolo de chocolate', categoria: 'Bolos de festa', descricao: 'Massa molhadinha e cobertura cremosa.', foto: F('p4.jpg'), preco: 89, selo: 'novidade', vendePor: 'unidade' },
-  { nome: 'Mini doces pra mesa', categoria: 'Docinhos', descricao: 'Pra completar a mesa do bolo.', foto: F('p2.jpg'), preco: 3.5, selo: '', vendePor: 'cento' },
-  { nome: 'Docinho no copinho', categoria: 'Docinhos', descricao: 'Brigadeiro de colher pra festa.', foto: F('p1.jpg'), preco: 1.8, selo: '', vendePor: 'cento' },
+  { nome: 'Naked cake de frutas vermelhas', categoria: 'Bolos de festa', descricao: 'Massa de baunilha e creme de ninho.', foto: F('naked.jpg'), preco: 120, selo: 'mais-pedido', vendePor: 'unidade' },
+  { nome: 'Red velvet', categoria: 'Bolos de festa', descricao: 'Com cream cheese de verdade.', foto: F('redvelvet.jpg'), preco: 135, selo: 'novidade', vendePor: 'unidade' },
+  { nome: 'Bolo de chocolate', categoria: 'Caseiros', descricao: 'Molhadinho, com ganache brilhante.', foto: F('bolochoc.jpg'), preco: 89, selo: '', vendePor: 'unidade' },
+  { nome: 'Bolo de pote', categoria: 'Caseiros', descricao: 'Ninho com morango.', foto: F('bolopote.jpg'), preco: 14, selo: '', vendePor: 'unidade' },
 ]
 
 /** link da bio com os mais pedidos embaixo dos botões */
@@ -47,22 +68,22 @@ type Modelo = {
 }
 
 const MODELOS: Modelo[] = [
-  // 0 · cardápio em grade, rosa
-  { tipoSite: 'cardapio', negocio: 'doceria', produtos: DOCES, marca: { nome: 'Doces da Ana', descricao: 'Docinhos e bolos feitos com carinho pra sua festa.', cor: '#d9466f', fundo: 'creme', fonte: 'nunito', fonteTitulo: 'pacifico', capa: F('capa.jpg'), estiloCardapio: 'grade' }, sacola: { p0: 2 } },
-  // 1 · cardápio em lista, chocolate, fundo escuro
-  { tipoSite: 'cardapio', negocio: 'doceria', produtos: DOCES, marca: { nome: 'Cacau Atelier', descricao: 'Doces finos e bolos artesanais.', cor: '#b08a2e', fundo: 'escuro', fonte: 'inter', fonteTitulo: 'playfair', capa: F('p2.jpg'), estiloCardapio: 'lista' } },
-  // 2 · link da bio
-  { tipoSite: 'links', negocio: 'doceria', produtos: DOCES, marca: { nome: 'Doces da Ana', descricao: 'Docinhos e bolos feitos com carinho. Peça pelo WhatsApp!', cor: '#d9466f', fundo: 'creme', fonte: 'nunito', fonteTitulo: 'pacifico', capa: F('capa.jpg') }, ajusta: comDestaques },
-  // 3 · vitrine (site da loja)
+  // 0 · doceria, cardápio em grade, rosa
+  { tipoSite: 'cardapio', negocio: 'doceria', produtos: DOCES, marca: { nome: 'Ateliê Doce Lar', descricao: 'Doces finos pra festa e pra presentear.', cor: '#d9466f', fundo: 'creme', fonte: 'nunito', fonteTitulo: 'pacifico', capa: F('brigadeiro.jpg'), estiloCardapio: 'grade' }, sacola: { p0: 1 } },
+  // 1 · salgados, cardápio em grade, laranja
+  { tipoSite: 'cardapio', negocio: 'salgaderia', produtos: SALGADOS, marca: { nome: 'Salgados da Rê', descricao: 'Salgadinhos fritos na hora pra sua festa.', cor: '#e0571f', fundo: 'claro', fonte: 'poppins', fonteTitulo: 'poppins', capa: F('salgados.jpg'), estiloCardapio: 'grade' }, sacola: { p0: 2 } },
+  // 2 · padaria, cardápio em lista, fundo escuro e dourado
+  { tipoSite: 'cardapio', negocio: 'padaria', produtos: PADARIA, marca: { nome: 'Trigo de Ouro', descricao: 'Padaria artesanal · pão quentinho o dia todo.', cor: '#c9963a', fundo: 'escuro', fonte: 'inter', fonteTitulo: 'playfair', capa: F('vitrine.jpg'), estiloCardapio: 'grade' } },
+  // 3 · marmitas, cardápio em grade, verde
+  { tipoSite: 'cardapio', negocio: 'marmitaria', produtos: MARMITAS, marca: { nome: 'Marmitas da Cida', descricao: 'Comida caseira, entregue no almoço.', cor: '#2f8a57', fundo: 'creme', fonte: 'nunito', fonteTitulo: 'poppins', capa: F('marm-frango.jpg'), estiloCardapio: 'grade' } },
+  // 4 · bolos, site da loja, roxo
   {
     tipoSite: 'vitrine', negocio: 'bolos', produtos: BOLOS,
-    marca: { nome: 'Bella Confeitaria', descricao: 'Bolos de festa e caseiros, do jeitinho que você sonhou.', cor: '#8a5cc7', fundo: 'claro', fonte: 'poppins', fonteTitulo: 'playfair', capa: F('bolo.jpg'), endereco: 'Rua das Flores, 120 · Centro', recado: 'Bateu vontade de bolo?' },
+    marca: { nome: 'Bella Confeitaria', descricao: 'Bolos de festa do jeitinho que você sonhou.', cor: '#8a5cc7', fundo: 'claro', fonte: 'poppins', fonteTitulo: 'playfair', capa: F('naked.jpg'), endereco: 'Rua das Flores, 120 · Centro', recado: 'Bateu vontade de bolo?' },
     ajusta: (b) => b.map((x) => x.tipo === 'texto' ? { ...x, texto: 'Começamos na cozinha de casa, em 2019. Hoje fazemos bolos pra aniversários, casamentos e pro café da tarde, sempre com receita de família.' } : x.tipo === 'info' ? { ...x, horario: 'Ter a sáb, das 9h às 18h' } : x),
   },
-  // 4 · cardápio de bolos, caramelo
-  { tipoSite: 'cardapio', negocio: 'bolos', produtos: BOLOS, marca: { nome: 'Bolos da Vó Lu', descricao: 'Bolo caseiro de verdade, feito no dia.', cor: '#e2702a', fundo: 'creme', fonte: 'nunito', fonteTitulo: 'nunito', capa: F('p3.jpg'), estiloCardapio: 'grade' } },
-  // 5 · link da bio, verde
-  { tipoSite: 'links', negocio: 'doceria', produtos: DOCES, marca: { nome: 'Doce Jardim', descricao: 'Brigadeiros gourmet pra festas e presentes.', cor: '#2f8a57', fundo: 'claro', fonte: 'poppins', fonteTitulo: 'poppins', capa: F('p1.jpg') }, ajusta: comDestaques },
+  // 5 · salgados, link da bio
+  { tipoSite: 'links', negocio: 'salgaderia', produtos: SALGADOS, marca: { nome: 'Salgados da Rê', descricao: 'Encomende seu cento pelo WhatsApp!', cor: '#e0571f', fundo: 'claro', fonte: 'poppins', fonteTitulo: 'poppins', capa: F('coxinha.jpg') }, ajusta: comDestaques },
 ]
 
 const i = Math.max(0, Math.min(MODELOS.length - 1, Number(new URLSearchParams(location.search).get('m') ?? 0)))

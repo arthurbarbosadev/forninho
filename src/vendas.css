@@ -364,3 +364,23 @@ img[src^="/marca/"]:not(.marca img) { animation: vivo 3s ease-in-out infinite; t
 /* headline: sempre 3 linhas no celular */
 .h1-l1 { white-space: nowrap; }
 @media (max-width: 639px) { .h1-abre { font-size: clamp(1.55rem, 7.9vw, 2.45rem); } }
+
+/* ================= modelos: passarela automática ================= */
+.modelos-passarela { margin-top: 2.5rem; overflow: hidden; mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.modelos-trilho { display: flex; width: max-content; padding: .6rem 0 1.2rem; animation: corre 45s linear infinite; }
+.modelos-passarela:hover .modelos-trilho, .modelos-passarela:active .modelos-trilho { animation-play-state: paused; }
+.modelos-trilho .modelo { width: 200px; margin: 0 22px 0 0; rotate: none; translate: none; }
+.modelos-trilho .modelo:hover { transform: translateY(-6px); }
+.modelos-trilho .celular { border-radius: 2rem; padding: .45rem; }
+.modelos-trilho .celular img { border-radius: 1.6rem; }
+.modelos-trilho .modelo figcaption { margin-top: .8rem; }
+.modelos-trilho .modelo figcaption b { font-size: 1.05rem; }
+@media (max-width: 640px) {
+  .modelos-trilho { animation-duration: 34s; }
+  .modelos-trilho .modelo { width: 165px; max-width: none; margin-right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modelos-passarela { overflow-x: auto; }
+  .modelos-trilho { animation: none; }
+  .modelos-trilho [aria-hidden="true"] { display: none; }
+}

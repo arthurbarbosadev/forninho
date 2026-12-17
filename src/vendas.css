@@ -272,7 +272,7 @@ details[open] { border-color: var(--laranja); }
   .passos::-webkit-scrollbar, .bento::-webkit-scrollbar { display: none; }
   .passos > *, .bento > * { flex: none; width: 78vw; max-width: 320px; scroll-snap-align: start; }
   .passos { margin-top: 1.5rem; }
-  .bento { align-items: flex-start; }
+  .bento { align-items: stretch; }
   .bento .b-largo .b-vis { min-height: 0; }
   .bento .b-vis-print { flex-direction: row; gap: .6rem; padding: .8rem; }
   .bento .b-cel { width: 46%; }
@@ -308,3 +308,9 @@ details[open] { border-color: var(--laranja); }
   .heroi-cena { margin-bottom: 0; }
   .heroi-cena .chip-pedido { position: relative; right: auto; bottom: auto; margin-top: 1.1rem; }
 }
+
+/* ================= tudo que vem junto: fotos ================= */
+@media (min-width: 1024px) { .bento .b-card { grid-column: auto; grid-row: auto; } }
+.b-card { padding: .7rem .7rem 1.4rem; }
+.b-card h3, .b-card p { padding-inline: .5rem; }
+.b-foto { display: block; width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover; border-radius: 1.1rem; border: 2px solid var(--bege); background: var(--creme); }

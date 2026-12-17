@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AppFornada · Cardápio digital com pedidos no WhatsApp pro seu negócio de comida</title>
+    <meta name="description" content="Crie seu cardápio digital com link próprio e receba os pedidos prontos no WhatsApp. E ainda organize encomendas, preços e gastos. Por R$ 19,90 por mês." />
+    <meta name="theme-color" content="#f0644b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AppFornada · Seu cardápio digital com pedidos no WhatsApp" />
+    <meta property="og:description" content="Cardápio com link próprio, pedidos prontos no WhatsApp, encomendas, preço certo e gastos. Por R$ 19,90 por mês." />
+    <meta property="og:image" content="/marca/heroi.webp" />
+    <link rel="icon" type="image/png" href="/marca/icone.png" />
+    <link rel="apple-touch-icon" href="/marca/icone.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/vendas.css" />
+  </head>
+  <body>
+    <!-- topo -->
+    <header class="sticky top-0 z-30 border-b-2" style="background: color-mix(in oklab, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-color: var(--line)">
+      <div class="max-w-6xl mx-auto px-5 h-[4.5rem] flex items-center justify-between">
+        <a href="#" class="marca"><img src="/marca/icone.png" alt="" /><b>APPFORNADA</b></a>
+        <nav class="hidden md:flex items-center gap-7 font-extrabold choco">
+          <a href="#cardapio" class="no-underline choco">Cardápio digital</a>
+          <a href="#gestao" class="no-underline choco">Organização</a>
+          <a href="#preco" class="no-underline choco">Preço</a>
+        </nav>
+        <div class="flex items-center gap-4">
+          <a href="/app" class="hidden sm:inline font-extrabold no-underline choco">Já sou cliente</a>
+          <a href="#preco" class="botao !py-2 !px-5 !text-base !border-2 !shadow-[0_3px_0_var(--choco)]">Quero o meu</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- abertura: o cardápio é a estrela -->
+    <section id="topo" class="max-w-6xl mx-auto px-5 pt-10 sm:pt-14 pb-16 grid lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
+      <div class="text-center lg:text-left">
+        <span class="selo">📲 Cardápio digital + organização do seu negócio</span>
+        <h1 class="titulo text-[2.5rem] sm:text-[3.5rem] leading-[1.04] mt-5 choco">
+          Seu cardápio digital, com os pedidos <span class="tinta">chegando prontos no WhatsApp</span>
+        </h1>
+        <p class="muted text-lg sm:text-xl mt-5 leading-relaxed max-w-xl mx-auto lg:mx-0">
+          Monte em minutos com a sua logo, fotos e preços. Mande o link pros clientes: eles escolhem e o pedido chega com <b class="choco">itens, total, data e entrega</b>. Sem mandar foto por foto, sem errar conta.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 mt-8 justify-center lg:justify-start">
+          <a href="#preco" class="botao">Quero meu cardápio ›</a>
+          <a href="/exemplo" target="_blank" rel="noopener" class="botao-2">Ver um cardápio de verdade ↗</a>
+        </div>
+        <p class="muted text-sm mt-5 font-bold">R$ 19,90/mês · 7 dias de garantia · cancele quando quiser</p>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[540px] h-[560px] sm:h-[600px]">
+        <div class="heroi-fundo overflow-hidden !inset-[6%_2%_10%_8%]"><div class="heroi-raios"></div></div>
+        <div class="celular absolute left-[14%] top-[2%] w-[48%] max-w-[250px] -rotate-3 flutua-2"><img src="/vendas/cardapio-topo.webp" class="alto" alt="Cardápio digital de exemplo com fotos, preços e botão de adicionar" /></div>
+        <div class="absolute right-0 top-[30%] w-[58%] max-w-[290px] rotate-2 flutua">
+          <div class="zap">
+            <div class="zap-topo"><i>💬</i><div>Marina<small>pedido pelo cardápio</small></div></div>
+            <div class="zap-msg">Olá, Doces da Ana! Quero fazer um pedido:
+• 3 centos de Brigadeiro tradicional — R$ 540,00
+• 1 cento de Docinho no copinho — R$ 180,00
+<b>Total: R$ 720,00</b>
+Para: 20/12 · Quero entrega
+<em>Pedido feito pelo cardápio appfornada.online</em><span class="zap-hora">14:32 ✓✓</span></div>
+          </div>
+        </div>
+        <img src="/marca/heroi.webp" alt="Forninho, o mascote do AppFornada, fazendo joinha" class="absolute -left-2 bottom-0 w-[44%] max-w-[230px] drop-shadow-[0_14px_18px_rgba(51,32,27,.3)]" />
+        <div class="absolute right-[2%] -top-[3%] sm:top-auto sm:right-[4%] sm:bottom-[2%] link-pill -rotate-2 z-10">🔗 appfornada.online/<span>docesdaana</span></div>
+      </div>
+    </section>
+
+    <!-- faixa: pra todo tipo de comida -->
+    <div class="faixa" aria-label="Doces, salgados, bolos, marmitas, pães, lanches, congelados, comida caseira, pizzas e tortas">
+      <div class="faixa-trilho" aria-hidden="true">
+        <span>🧁 Doces</span><span>🥟 Salgados</span><span>🎂 Bolos</span><span>🍱 Marmitas</span><span>🥖 Pães</span><span>🍔 Lanches</span><span>🧊 Congelados</span><span>🍲 Comida caseira</span><span>🍕 Pizzas</span><span>🥧 Tortas</span>
+        <span>🧁 Doces</span><span>🥟 Salgados</span><span>🎂 Bolos</span><span>🍱 Marmitas</span><span>🥖 Pães</span><span>🍔 Lanches</span><span>🧊 Congelados</span><span>🍲 Comida caseira</span><span>🍕 Pizzas</span><span>🥧 Tortas</span>
+      </div>
+    </div>
+
+    <!-- como funciona o cardápio -->
+    <section id="cardapio" class="py-20 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="selo">Como funciona</span>
+          <h2 class="titulo text-3xl sm:text-[2.7rem] leading-tight mt-4 choco">Do cardápio ao pedido em 3 passos</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 mt-14">
+          <div class="passo-g">
+            <span class="num">1</span>
+            <div class="vis"><img src="/marca/cardapio.webp" alt="" class="h-[150px] object-contain" /></div>
+            <h3 class="titulo text-2xl choco mt-2">Monte o seu cardápio</h3>
+            <p class="muted mt-2">Coloque fotos, preços e descrições. Escolha suas cores, sua logo e o seu banner. Você mexe e já vê como fica.</p>
+          </div>
+          <div class="passo-g">
+            <span class="num">2</span>
+            <div class="vis"><div class="link-pill !text-sm">🔗 appfornada.online/<span>seunegocio</span></div></div>
+            <h3 class="titulo text-2xl choco mt-2">Mande o seu link</h3>
+            <p class="muted mt-2">Coloque na bio do Instagram, mande no WhatsApp ou imprima o QR Code. Tem até imagem pronta pro Story.</p>
+          </div>
+          <div class="passo-g">
+            <span class="num">3</span>
+            <div class="vis"><img src="/marca/pedido-ok.webp" alt="" class="h-[150px] object-contain" /></div>
+            <h3 class="titulo text-2xl choco mt-2">Receba o pedido pronto</h3>
+            <p class="muted mt-2">O cliente escolhe e o pedido chega no seu WhatsApp com itens, total, data e entrega. É só confirmar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- vitrine do cardápio -->
+    <section class="py-20" style="background: var(--creme); border-block: 3px solid var(--bege)">
+      <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-[1fr_1.1fr] gap-14 items-center">
+        <div class="relative flex justify-center items-start gap-5">
+          <div class="celular w-[46%] max-w-[240px] -rotate-2 mt-10"><img src="/vendas/cardapio-topo.webp" class="alto" alt="Topo do cardápio com banner, logo e produtos" /></div>
+          <div class="celular w-[46%] max-w-[240px] rotate-2"><img src="/vendas/cardapio-pedido.webp" class="alto" alt="Cliente escolhendo as quantidades, com o total do pedido embaixo" /></div>
+          <img src="/marca/celular.webp" alt="" class="absolute -bottom-6 -left-2 w-28 sm:w-32 flutua" />
+        </div>
+        <div>
+          <span class="selo">O ponto forte do AppFornada</span>
+          <h2 class="titulo text-3xl sm:text-[2.6rem] leading-tight mt-4 choco">Um cardápio bonito que vende por você</h2>
+          <p class="muted text-lg mt-3 leading-relaxed">Chega de mandar foto por foto e responder preço o dia inteiro. O cliente vê tudo, escolhe com calma e já manda o pedido certinho.</p>
+          <div class="grid sm:grid-cols-2 gap-3 mt-7">
+            <div class="recurso"><span class="ic">🔗</span><div><b>Link só seu</b><span>appfornada.online/seunegocio</span></div></div>
+            <div class="recurso"><span class="ic">🎨</span><div><b>Com a sua marca</b><span>Logo, banner, cores e letras</span></div></div>
+            <div class="recurso"><span class="ic">🏷️</span><div><b>Selos que vendem</b><span>Promoção, Novidade, Mais pedido</span></div></div>
+            <div class="recurso"><span class="ic">🛵</span><div><b>Entrega do seu jeito</b><span>Taxa, pedido mínimo e retirada</span></div></div>
+            <div class="recurso"><span class="ic">📅</span><div><b>Agenda sob controle</b><span>Antecedência e “fechado hoje”</span></div></div>
+            <div class="recurso"><span class="ic">📸</span><div><b>Pronto pra divulgar</b><span>QR Code e imagem pro Story</span></div></div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4 mt-8">
+            <a href="#preco" class="botao">Quero o meu cardápio ›</a>
+            <a href="/exemplo" target="_blank" rel="noopener" class="botao-2">Abrir o exemplo ↗</a>
+          </div>
+          <p class="muted text-sm mt-4 font-bold">Sem taxa por pedido: o pedido vai direto pro seu WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- antes e depois -->
+    <section class="py-20">
+      <div class="max-w-5xl mx-auto px-5">
+        <h2 class="titulo text-3xl sm:text-[2.6rem] leading-tight text-center choco">Seu dia a dia, antes e depois</h2>
+        <div class="grid md:grid-cols-2 gap-6 mt-10 items-stretch">
+          <div class="lado lado-ruim">
+            <p class="titulo text-xl">😩 Sem o AppFornada</p>
+            <ul class="mt-3">
+              <li>❌ Manda foto por foto e repete o preço toda hora</li>
+              <li>❌ Encomenda anotada no papel e perdida no WhatsApp</li>
+              <li>❌ Conta errada no total e na taxa de entrega</li>
+              <li>❌ Não sabe se está ganhando ou perdendo dinheiro</li>
+            </ul>
+          </div>
+          <div class="lado lado-bom relative">
+            <img src="/marca/trofeu.webp" alt="" class="absolute -top-12 -right-3 w-24 balanca" />
+            <p class="titulo text-xl choco">😍 Com o AppFornada</p>
+            <ul class="mt-3 choco">
+              <li>✅ Um link com tudo: fotos, preços e selos</li>
+              <li>✅ Pedido chega pronto, com total e data</li>
+              <li>✅ Encomendas separadas por dia, sem esquecer nada</li>
+              <li>✅ Custo e lucro de cada produto na tela</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- gestão -->
+    <section id="gestao" class="py-20 scroll-mt-16" style="background: var(--creme); border-block: 3px solid var(--bege)">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="selo">E tem mais</span>
+          <h2 class="titulo text-3xl sm:text-[2.6rem] leading-tight mt-4 choco">E ainda organiza o seu negócio</h2>
+          <p class="muted text-lg mt-3">Tudo no mesmo app, no celular ou no computador.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 mt-12">
+          <div class="mini"><div class="celular"><img src="/vendas/encomendas.webp" alt="Encomendas separadas por dia" /></div><h3 class="titulo text-xl choco">📋 Encomendas</h3><p class="muted mt-1">Quem pediu, o quê, pra quando e quanto falta receber. O pedido do cardápio vira encomenda com um toque.</p></div>
+          <div class="mini"><div class="celular"><img src="/vendas/produtos.webp" alt="Produtos com custo e lucro" /></div><h3 class="titulo text-xl choco">💰 Preço certo</h3><p class="muted mt-1">Custo de cada receita com embalagem, preço sugerido e aviso quando algo dá prejuízo.</p></div>
+          <div class="mini"><div class="celular"><img src="/vendas/gastos.webp" alt="Gastos do mês com gráfico" /></div><h3 class="titulo text-xl choco">📊 Gastos e lucro</h3><p class="muted mt-1">Anote os gastos em segundos e veja quanto sobrou no mês, sem fazer conta.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- pra quem -->
+    <section class="py-20">
+      <div class="max-w-6xl mx-auto px-5 text-center">
+        <span class="selo">Pra todo tipo de cozinha</span>
+        <h2 class="titulo text-3xl sm:text-[2.6rem] leading-tight mt-4 choco">Um Forninho pra cada negócio</h2>
+        <p class="muted text-lg mt-3 max-w-2xl mx-auto">O app muda os nomes, as categorias e os exemplos de acordo com o que você vende.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-10">
+          <div class="cozinha"><img src="/marca/doceria.webp" alt="" /><p>Doceria</p></div>
+          <div class="cozinha"><img src="/marca/salgaderia.webp" alt="" /><p>Salgaderia</p></div>
+          <div class="cozinha"><img src="/marca/bolos.webp" alt="" /><p>Bolos e confeitaria</p></div>
+          <div class="cozinha"><img src="/marca/marmitaria.webp" alt="" /><p>Marmitaria</p></div>
+          <div class="cozinha"><img src="/marca/padaria.webp" alt="" /><p>Padaria caseira</p></div>
+          <div class="cozinha"><img src="/marca/outro.webp" alt="" /><p>E o que mais você fizer</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- preço -->
+    <section id="preco" class="px-5 py-24 scroll-mt-16" style="background: var(--creme); border-block: 3px solid var(--bege)">
+      <div class="max-w-5xl mx-auto grid lg:grid-cols-[1fr_1.05fr] gap-12 items-center">
+        <div class="text-center lg:text-left">
+          <h2 class="titulo text-3xl sm:text-[2.8rem] leading-tight choco">Comece hoje e receba o primeiro pedido pelo seu cardápio</h2>
+          <p class="muted text-lg mt-4">Um pedido a mais por mês já paga o app. O resto é lucro e tempo de volta pra você.</p>
+          <div class="mt-7 flex justify-center lg:justify-start">
+            <div class="garantia"><span class="selo-7">7<br><small class="text-[.6rem]">dias</small></span><div><b>Garantia de 7 dias</b><span class="muted text-sm">Não gostou? Devolvemos seu dinheiro.</span></div></div>
+          </div>
+          <img src="/marca/correndo.webp" alt="" class="hidden lg:block w-48 mt-8 flutua" />
+        </div>
+        <div class="preco p-8 sm:p-10 text-center">
+          <img src="/marca/vamos-vender.webp" alt="" class="absolute -top-20 -right-3 sm:-right-12 w-32 sm:w-40 balanca" />
+          <span class="selo">Tudo incluso</span>
+          <h3 class="titulo text-3xl mt-4">AppFornada completo</h3>
+          <div class="mt-4 whitespace-nowrap"><span class="titulo text-6xl sm:text-7xl" style="color: var(--dourado)">R$ 19,90</span><span class="titulo text-2xl" style="color: var(--bege)">/mês</span></div>
+          <p class="mt-1 font-bold" style="color: var(--bege)">Menos de 70 centavos por dia · sem fidelidade</p>
+          <ul class="text-left mt-7 space-y-2.5 font-bold">
+            <li><span class="check">✓</span> <b>Cardápio digital</b> com link e pedidos no WhatsApp</li>
+            <li><span class="check">✓</span> QR Code e imagem pronta pro Story</li>
+            <li><span class="check">✓</span> Sua logo, suas cores, seu banner</li>
+            <li><span class="check">✓</span> Encomendas com sinal e o que falta receber</li>
+            <li><span class="check">✓</span> Custo, preço sugerido e lucro de cada produto</li>
+            <li><span class="check">✓</span> Gastos do mês com gráfico</li>
+            <li><span class="check">✓</span> Vale pra 2 aparelhos (celular e computador)</li>
+          </ul>
+          <a href="#" data-comprar class="botao w-full mt-8 !text-xl" style="border-color: var(--creme); box-shadow: 0 5px 0 var(--creme)">Quero o meu agora ›</a>
+          <p class="text-sm mt-5" style="color: var(--bege)">🔒 Pagamento seguro · Cancele quando quiser</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- dúvidas -->
+    <section class="max-w-3xl mx-auto px-5 py-20">
+      <h2 class="titulo text-3xl sm:text-[2.6rem] text-center choco">Dúvidas</h2>
+      <div class="mt-8 space-y-3">
+        <details class="cartao p-5"><summary class="flex justify-between gap-4 font-extrabold text-lg">O cliente precisa baixar alguma coisa pra pedir? <span class="mais tinta text-2xl leading-none transition">+</span></summary><p class="muted mt-3">Não. O cardápio abre no navegador de qualquer celular. O cliente escolhe os produtos e o pedido vai direto pro seu WhatsApp.</p></details>
+        <details class="cartao p-5"><summary class="flex justify-between gap-4 font-extrabold text-lg">Pago alguma taxa por pedido? <span class="mais tinta text-2xl leading-none transition">+</span></summary><p class="muted mt-3">Não. Você paga só a assinatura. O pedido chega no seu WhatsApp e o pagamento você combina direto com o cliente, do seu jeito.</p></details>
+        <details class="cartao p-5"><summary class="flex justify-between gap-4 font-extrabold text-lg">Serve pro meu tipo de negócio? <span class="mais tinta text-2xl leading-none transition">+</span></summary><p class="muted mt-3">Serve pra quem vende comida por encomenda ou pronta-entrega: doces, salgados, bolos, marmitas, pães, lanches, congelados e muito mais. Você escolhe o tipo do negócio e o app se ajusta.</p></details>
+        <details class="cartao p-5"><summary class="flex justify-between gap-4 font-extrabold text-lg">Preciso baixar o app? <span class="mais tinta text-2xl leading-none transition">+</span></summary><p class="muted mt-3">Não precisa baixar nada da loja de aplicativos. Você abre o link no navegador e, se quiser, coloca um atalho na tela do celular. O app te mostra como, passo a passo. Funciona no iPhone, no Android e no computador.</p></details>
+        <details class="cartao p-5"><summary class="flex justify-between gap-4 font-extrabold text-lg">Não sou muito de tecnologia. Vou conseguir? <span class="mais tinta text-2xl leading-none transition">+</span></summary><p class="muted mt-3">Foi feito pra ser simples: letras grandes, botões grandes e tudo em português do dia a dia. Dá até pra aumentar o tamanho da letra. E o app já começa com exemplos pra você ver como funciona.</p></details>
+        <details class="cartao p-5"><summary class="flex justify-between gap-4 font-extrabold text-lg">Onde ficam guardados os meus dados? <span class="mais tinta text-2xl leading-none transition">+</span></summary><p class="muted mt-3">As suas encomendas, custos e gastos ficam guardados no seu próprio aparelho. Só o cardápio que você escolher publicar fica na internet. O app te lembra de guardar uma cópia de segurança de vez em quando.</p></details>
+        <details class="cartao p-5"><summary class="flex justify-between gap-4 font-extrabold text-lg">Como recebo o acesso? <span class="mais tinta text-2xl leading-none transition">+</span></summary><p class="muted mt-3">Assim que o pagamento é aprovado, chega no seu e-mail um link pra você criar a sua senha. Depois é só entrar com o e-mail da compra e essa senha. Cada assinatura vale pra 2 aparelhos.</p></details>
+        <details class="cartao p-5"><summary class="flex justify-between gap-4 font-extrabold text-lg">Como funciona a assinatura? <span class="mais tinta text-2xl leading-none transition">+</span></summary><p class="muted mt-3">Você paga R$ 19,90 por mês e usa tudo, sem limite. Não tem fidelidade: pode cancelar quando quiser. E nos primeiros 7 dias, se não gostar, devolvemos o seu dinheiro.</p></details>
+      </div>
+    </section>
+
+    <!-- chamada final -->
+    <section class="px-5 pb-24">
+      <div class="max-w-5xl mx-auto cartao !border-[3px] !border-[var(--choco)] shadow-[0_8px_0_var(--choco)] p-8 sm:p-12 grid sm:grid-cols-[1fr_auto] gap-6 items-center text-center sm:text-left" style="background: linear-gradient(120deg, #ffd9cf, #f7917c)">
+        <div>
+          <h2 class="titulo text-3xl sm:text-4xl choco">Seu cardápio pode estar no ar hoje</h2>
+          <p class="mt-2 font-bold choco">Menos foto no WhatsApp, mais pedido chegando.</p>
+          <a href="#preco" class="botao-2 botao-choco mt-6">Quero o meu por R$ 19,90/mês</a>
+        </div>
+        <img src="/marca/celebrando.webp" alt="" class="w-36 sm:w-44 mx-auto balanca" />
+      </div>
+    </section>
+
+    <footer class="border-t-2 py-10 pb-28 md:pb-10 text-center muted text-sm" style="border-color: var(--line)">
+      <a href="#" class="marca justify-center"><img src="/marca/icone.png" alt="" /><b>APPFORNADA</b></a>
+      <p class="mt-4 font-bold choco">Seu negócio sempre quentinho!</p>
+      <p class="mt-1">appfornada.online · <a href="/app" class="underline">Entrar no app</a></p>
+    </footer>
+
+    <!-- compra fixa no celular -->
+    <div class="barra-cta" id="barra">
+      <p>Cardápio + gestão<b>R$ 19,90/mês</b></p>
+      <a href="#preco" class="botao">Quero o meu ›</a>
+    </div>
+
+    <script>
+      // link do pagamento: troque aqui quando o checkout estiver pronto
+      const CHECKOUT = ''
+      document.querySelectorAll('[data-comprar]').forEach((a) => {
+        if (CHECKOUT) { a.href = CHECKOUT } else { a.addEventListener('click', (e) => { e.preventDefault(); alert('As vendas abrem em breve!') }) }
+      })
+      // barra de compra aparece depois da abertura e some no preço
+      const barra = document.getElementById('barra'), topo = document.getElementById('topo'), preco = document.getElementById('preco')
+      let foraTopo = false, noPreco = false
+      const atualiza = () => barra.classList.toggle('ver', foraTopo && !noPreco)
+      new IntersectionObserver(([e]) => { foraTopo = !e.isIntersecting; atualiza() }).observe(topo)
+      new IntersectionObserver(([e]) => { noPreco = e.isIntersecting; atualiza() }).observe(preco)
+    </script>
+  </body>
+</html>

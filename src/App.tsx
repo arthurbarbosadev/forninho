@@ -1,0 +1,156 @@
+import { useEffect, useState } from 'react'
+import { BookOpen, ClipboardList, Ellipsis, House, LogOut, Package, Palette, Wallet, type LucideIcon } from 'lucide-react'
+import { useEstado } from './store'
+import type { Pagina } from './tipos'
+import { FONTES, ICONE_TIPO, aplicarTema } from './marca'
+import Boasvindas from './paginas/Boasvindas'
+import Inicio from './paginas/Inicio'
+import Encomendas from './paginas/Encomendas'
+import Produtos from './paginas/Produtos'
+import Materiais from './paginas/Materiais'
+import Gastos from './paginas/Gastos'
+import Cardapio from './paginas/Cardapio'
+import Personalizar from './paginas/Personalizar'
+import { sair } from './licenca'
+
+export { FONTES, ICONE_TIPO }
+
+/** no menu de baixo, nomes longos ficam só com a última palavra */
+const APELIDO: Record<string, string> = { encomendas: 'Pedidos', 'meus doces': 'Doces', 'meus salgados': 'Salgados', 'meus bolos': 'Bolos', 'minhas marmitas': 'Marmitas' }
+const curto = (s: string) => { const a = APELIDO[s.trim().toLowerCase()]; if (a) return a; if (s.length <= 9) return s; const u = s.trim().split(/\s+/).pop() ?? s; return u[0].toUpperCase() + u.slice(1) }
+
+export type Vai = (p: Pagina) => void
+
+const ORDEM: Pagina[] = ['inicio', 'encomendas', 'produtos', 'materiais', 'gastos', 'cardapio', 'personalizar']
+const NO_CELULAR: Pagina[] = ['inicio', 'encomendas', 'produtos', 'gastos']
+
+function paginaDoEndereco(): Pagina {
+  const h = location.hash.replace('#/', '') as Pagina
+  return ORDEM.includes(h) ? h : 'inicio'
+}
+
+/** aplica a marca da pessoa no app inteiro */
+function useTema() {
+  const { marca } = useEstado().estado
+  useEffect(() => {
+    aplicarTema(marca)
+    document.title = marca.nome ? `${marca.nome} · Fornada` : 'Fornada'
+  }, [marca])
+}
+
+export function Logo({ tamanho = 44 }: { tamanho?: number }) {
+  const { marca } = useEstado().estado
+  const I = ICONE_TIPO[marca.tipo]
+  return marca.logo ? (
+    <img src={marca.logo} alt="" className="rounded-full object-cover shrink-0 border linha" style={{ width: tamanho, height: tamanho }} />
+  ) : (
+    <div className="rounded-full grid place-items-center shrink-0" style={{ width: tamanho, height: tamanho, background: 'var(--c)', color: 'var(--c-ink)' }}>
+      <I size={tamanho * 0.5} />
+    </div>
+  )
+}
+
+export default function App() {
+  const { estado } = useEstado()
+  const [pagina, setPagina] = useState<Pagina>(paginaDoEndereco)
+  const [mais, setMais] = useState(false)
+  useTema()
+
+  useEffect(() => {
+    const f = () => { setPagina(paginaDoEndereco()); window.scrollTo({ top: 0 }) }
+    window.addEventListener('hashchange', f)
+    return () => window.removeEventListener('hashchange', f)
+  }, [])
+
+  const vai: Vai = (p) => {
+    setMais(false)
+    if (p !== pagina) location.hash = '/' + p
+  }
+
+  if (!estado.pronto) return <Boasvindas />
+
+  const { marca } = estado
+  const icones: Record<Pagina, LucideIcon> = {
+    inicio: House, encomendas: ClipboardList, produtos: ICONE_TIPO[marca.tipo], materiais: Package, gastos: Wallet, cardapio: BookOpen, personalizar: Palette,
+  }
+  const Tela = { inicio: Inicio, encomendas: Encomendas, produtos: Produtos, materiais: Materiais, gastos: Gastos, cardapio: Cardapio, personalizar: Personalizar }[pagina] as (p: { vai: Vai }) => React.ReactElement
+  const maisAtivo = !NO_CELULAR.includes(pagina)
+
+  return (
+    <div className="min-h-dvh lg:flex">
+      {/* menu lateral (computador) */}
+      <aside className="hidden lg:flex flex-col w-72 shrink-0 h-dvh sticky top-0 border-r linha p-4 gap-1" style={{ background: 'var(--card)' }}>
+        <button className="flex items-center gap-3 p-2 mb-4 text-left" onClick={() => vai('personalizar')} title="Personalizar a sua marca">
+          <Logo tamanho={52} />
+          <div className="min-w-0">
+            <div className="titulo font-extrabold text-lg leading-tight truncate">{marca.nome || 'Meu negócio'}</div>
+            <div className="muted text-sm truncate">{marca.descricao}</div>
+          </div>
+        </button>
+        <nav className="flex flex-col gap-1">
+          {ORDEM.map((p) => {
+            const I = icones[p]
+            return (
+              <button key={p} className="nav-item" aria-current={pagina === p ? 'page' : undefined} onClick={() => vai(p)}>
+                <I size={22} /> {marca.rotulos[p]}
+              </button>
+            )
+          })}
+        </nav>
+        <div className="mt-auto card suave p-4 text-sm">
+          <p className="font-extrabold">Tudo fica salvo neste aparelho.</p>
+          <p className="muted mt-1">Baixe uma cópia de segurança de vez em quando em <button className="underline font-bold" onClick={() => vai('personalizar')}>{marca.rotulos.personalizar}</button>.</p>
+        </div>
+        <button className="nav-item mt-2" onClick={() => { if (confirm('Sair da conta neste aparelho? Seus dados continuam guardados aqui. Pra voltar, é só entrar com e-mail e senha.')) sair() }}><LogOut size={22} /> Sair da conta</button>
+      </aside>
+
+      <div className="flex-1 min-w-0">
+        {/* topo no celular */}
+        <header className="lg:hidden sticky top-0 z-30 flex items-center gap-3 px-4 py-3 border-b linha" style={{ background: 'color-mix(in oklab, var(--card) 92%, transparent)', backdropFilter: 'blur(10px)' }}>
+          <Logo tamanho={40} />
+          <div className="titulo font-extrabold text-lg truncate flex-1">{marca.nome || 'Meu negócio'}</div>
+          <button className="btn btn-s !min-h-10 !px-3" onClick={() => vai('personalizar')} aria-label="Personalizar"><Palette size={20} /></button>
+        </header>
+
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 lg:pt-9 pb-nav">
+          <Tela vai={vai} />
+        </main>
+      </div>
+
+      {/* menu de baixo no celular */}
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t linha grid grid-cols-5" style={{ background: 'var(--card)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        {NO_CELULAR.map((p) => {
+          const I = icones[p]
+          const ativo = pagina === p
+          return (
+            <button key={p} onClick={() => vai(p)} className="flex flex-col items-center gap-0.5 py-2.5 text-[.7rem] font-bold min-w-0" style={{ color: ativo ? 'var(--c-forte)' : 'var(--muted)' }} aria-current={ativo ? 'page' : undefined}>
+              <span className="px-4 py-1 rounded-full" style={{ background: ativo ? 'var(--c-suave)' : undefined }}><I size={22} /></span>
+              <span className="truncate max-w-full">{curto(marca.rotulos[p])}</span>
+            </button>
+          )
+        })}
+        <button onClick={() => setMais(true)} className="flex flex-col items-center gap-0.5 py-2.5 text-[.72rem] font-bold" style={{ color: maisAtivo ? 'var(--c-forte)' : 'var(--muted)' }}>
+          <span className="px-4 py-1 rounded-full" style={{ background: maisAtivo ? 'var(--c-suave)' : undefined }}><Ellipsis size={22} /></span>
+          Mais
+        </button>
+      </nav>
+
+      {mais && (
+        <div className="fundo-modal lg:hidden" onMouseDown={(e) => e.target === e.currentTarget && setMais(false)}>
+          <div className="modal p-4 pb-8 space-y-2">
+            <p className="titulo font-extrabold text-lg px-2 pb-1">Mais opções</p>
+            {(['materiais', 'cardapio', 'personalizar'] as Pagina[]).map((p) => {
+              const I = icones[p]
+              return (
+                <button key={p} className="nav-item !text-base !py-4" aria-current={pagina === p ? 'page' : undefined} onClick={() => vai(p)}>
+                  <I size={24} /> {marca.rotulos[p]}
+                </button>
+              )
+            })}
+            <div className="border-t linha pt-2"><button className="nav-item !text-base !py-4" onClick={() => { if (confirm('Sair da conta neste aparelho? Seus dados continuam guardados aqui. Pra voltar, é só entrar com e-mail e senha.')) sair() }}><LogOut size={22} /> Sair da conta</button></div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

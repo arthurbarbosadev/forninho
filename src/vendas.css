@@ -326,3 +326,7 @@ details[open] { border-color: var(--laranja); }
   .heroi-cena2 .heroi-bolha { inset: 2% 0 8% 8%; }
   .heroi-cena2 .heroi-mascote { left: -3%; bottom: -4%; width: 34%; }
 }
+
+/* logo só com a escrita */
+.marca img.marca-logo { width: auto; height: 50px; border-radius: 0; }
+@media (max-width: 640px) { .marca img.marca-logo { height: 40px; } }

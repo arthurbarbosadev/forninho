@@ -1,7 +1,7 @@
 import { Check, LayoutGrid, List } from 'lucide-react'
 import { useEstado } from '../store'
 import { CORES, TIPOS } from '../presets'
-import type { Fonte, Fundo, Marca, TipoNegocio } from '../tipos'
+import type { Fonte, Fundo, Marca, TemaSite, TipoNegocio } from '../tipos'
 import { AreaTexto, Foto, Numero, Texto } from '../ui'
 import { FONTES, ICONE_TIPO } from '../marca'
 import { tintaSobre } from '../util'
@@ -13,6 +13,13 @@ export function useMarca() {
   return { m: estado.marca, set }
 }
 
+/** o que os editores de estilo mudam: o painel (padrão) ou o estilo de um site */
+export type AlvoEstilo = { v: TemaSite; set: (p: Partial<TemaSite>) => void }
+function useEstilo(alvo?: AlvoEstilo) {
+  const { m, set } = useMarca()
+  return alvo ? { t: alvo.v, setT: alvo.set, nome: m.nome } : { t: m as TemaSite, setT: set as (p: Partial<TemaSite>) => void, nome: m.nome }
+}
+
 export function EdCapa() {
   const { m, set } = useMarca()
   return <Foto rotulo="Banner (foto de capa)" valor={m.capa} muda={(v) => set({ capa: v })} max={2000} proporcao={2.5} dica="Uma foto bonita dos seus produtos. Depois de escolher, arraste pra arrumar." />
@@ -20,7 +27,7 @@ export function EdCapa() {
 
 export function EdLogo() {
   const { m, set } = useMarca()
-  return <Foto rotulo="Logo" valor={m.logo} muda={(v) => set({ logo: v })} redondo max={640} dica="Pode ser uma foto sua ou de um produto também." />
+  return <Foto rotulo="Logo do painel" valor={m.logo} muda={(v) => set({ logo: v })} redondo max={640} dica="Aparece aqui no painel. Cada site tem o seu logo, no Estilo do site." />
 }
 
 export function EdTextos({ comTipo }: { comTipo?: boolean }) {
@@ -51,8 +58,8 @@ const FUNDOS: { v: Fundo; t: string; bg: string; card: string; ink: string }[] =
   { v: 'escuro', t: 'Escuro', bg: '#17161a', card: '#222127', ink: '#f3f1ee' },
 ]
 
-export function EdCores() {
-  const { m, set } = useMarca()
+export function EdCores({ alvo }: { alvo?: AlvoEstilo }) {
+  const { t: m, setT: set } = useEstilo(alvo)
   return (
     <>
       <div>
@@ -89,8 +96,8 @@ export function EdCores() {
 
 const FONTES_OP: { v: Fonte; t: string }[] = [{ v: 'nunito', t: 'Redondinha' }, { v: 'poppins', t: 'Moderna' }, { v: 'inter', t: 'Simples' }, { v: 'playfair', t: 'Elegante' }]
 
-export function EdLetras() {
-  const { m, set } = useMarca()
+export function EdLetras({ alvo }: { alvo?: AlvoEstilo }) {
+  const { t: m, setT: set, nome } = useEstilo(alvo)
   return (
     <div className="grid sm:grid-cols-2 gap-5">
       <div>
@@ -98,7 +105,7 @@ export function EdLetras() {
         <div className="grid grid-cols-2 gap-2">
           {[...FONTES_OP, { v: 'pacifico' as const, t: 'Escrita à mão' }].map((f) => (
             <button key={f.v} onClick={() => set({ fonteTitulo: f.v })} className="card p-3 text-left" style={{ fontFamily: FONTES[f.v], borderColor: m.fonteTitulo === f.v ? 'var(--c)' : undefined, borderWidth: 2 }} aria-pressed={m.fonteTitulo === f.v}>
-              <span className="text-lg font-bold">{(m.nome || 'Forninho').slice(0, 10)}</span><span className="block text-sm muted" style={{ fontFamily: 'var(--fonte)' }}>{f.t}</span>
+              <span className="text-lg font-bold">{(nome || 'Forninho').slice(0, 10)}</span><span className="block text-sm muted" style={{ fontFamily: 'var(--fonte)' }}>{f.t}</span>
             </button>
           ))}
         </div>
@@ -117,16 +124,17 @@ export function EdLetras() {
   )
 }
 
-export function EdFormato({ comEstilo }: { comEstilo?: boolean }) {
-  const { m, set } = useMarca()
+export function EdFormato({ comEstilo, alvo }: { comEstilo?: boolean; alvo?: AlvoEstilo }) {
+  const { m: marca, set: setMarca } = useMarca()
+  const { t: m, setT: set } = useEstilo(alvo)
   return (
     <>
       {comEstilo && (
         <div>
           <label className="rot">Como os produtos aparecem</label>
           <div className="grid grid-cols-2 gap-3">
-            <button onClick={() => set({ estiloCardapio: 'grade' })} className="card p-4 flex items-center gap-3 font-bold" style={{ borderColor: m.estiloCardapio === 'grade' ? 'var(--c)' : undefined, borderWidth: 2 }} aria-pressed={m.estiloCardapio === 'grade'}><LayoutGrid size={26} className="tinta-c" /> Com fotos grandes</button>
-            <button onClick={() => set({ estiloCardapio: 'lista' })} className="card p-4 flex items-center gap-3 font-bold" style={{ borderColor: m.estiloCardapio === 'lista' ? 'var(--c)' : undefined, borderWidth: 2 }} aria-pressed={m.estiloCardapio === 'lista'}><List size={26} className="tinta-c" /> Em lista</button>
+            <button onClick={() => setMarca({ estiloCardapio: 'grade' })} className="card p-4 flex items-center gap-3 font-bold" style={{ borderColor: marca.estiloCardapio === 'grade' ? 'var(--c)' : undefined, borderWidth: 2 }} aria-pressed={marca.estiloCardapio === 'grade'}><LayoutGrid size={26} className="tinta-c" /> Com fotos grandes</button>
+            <button onClick={() => setMarca({ estiloCardapio: 'lista' })} className="card p-4 flex items-center gap-3 font-bold" style={{ borderColor: marca.estiloCardapio === 'lista' ? 'var(--c)' : undefined, borderWidth: 2 }} aria-pressed={marca.estiloCardapio === 'lista'}><List size={26} className="tinta-c" /> Em lista</button>
           </div>
         </div>
       )}
@@ -151,9 +159,10 @@ export function EdContato() {
       <div className="grid sm:grid-cols-2 gap-4">
         <Texto rotulo="WhatsApp (recebe os pedidos)" valor={m.whatsapp} muda={(v) => set({ whatsapp: v })} placeholder="(11) 90000-0000" inputMode="tel" />
         <Texto rotulo="Instagram" valor={m.instagram} muda={(v) => set({ instagram: v })} placeholder="@seuperfil" />
+        <Texto rotulo="Facebook (opcional)" valor={m.facebook ?? ''} muda={(v) => set({ facebook: v })} placeholder="nome da página" />
+        <Texto rotulo="TikTok (opcional)" valor={m.tiktok ?? ''} muda={(v) => set({ tiktok: v })} placeholder="@seuperfil" />
       </div>
-      <Texto rotulo="Endereço ou região (opcional)" valor={m.endereco} muda={(v) => set({ endereco: v })} placeholder="Ex.: Entregamos na Zona Leste" />
-      <Texto rotulo="Recado no final do cardápio" valor={m.recado} muda={(v) => set({ recado: v })} />
+      <Texto rotulo="Endereço ou região (opcional)" valor={m.endereco} muda={(v) => set({ endereco: v })} placeholder="Ex.: Rua das Flores, 120 - Centro" />
     </>
   )
 }

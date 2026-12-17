@@ -75,7 +75,7 @@ export default function Personalizar({ vai }: { vai: Vai }) {
 
   return (
     <div className="space-y-5">
-      <Titulo titulo={m.rotulos.personalizar} sub="Deixe tudo com a sua cara. As mudanças aparecem na hora, no app inteiro e no cardápio." />
+      <Titulo titulo={m.rotulos.personalizar} sub="Deixe o painel com a sua cara. As cores dos seus sites ficam separadas, no Estilo de cada site." />
 
       <Bloco icone={Store} titulo="Sua marca">
         <EdLogo />
@@ -84,11 +84,11 @@ export default function Personalizar({ vai }: { vai: Vai }) {
 
       <button className="card p-5 w-full text-left flex items-center gap-4 suave" onClick={() => vai('cardapio')}>
         <BookOpen size={28} className="tinta-c shrink-0" />
-        <span className="flex-1"><b className="text-lg">Banner, contato e pedidos do cardápio</b><br /><span className="muted text-sm">Ficam em {m.rotulos.cardapio}, com a prévia mudando na hora.</span></span>
+        <span className="flex-1"><b className="text-lg">Cores, banner e blocos dos seus sites</b><br /><span className="muted text-sm">Cada site tem o próprio estilo, em {m.rotulos.cardapio}. Aqui embaixo é só o painel.</span></span>
         <ChevronRight className="tinta-c" />
       </button>
 
-      <Bloco icone={Palette} titulo="Cores">
+      <Bloco icone={Palette} titulo="Cores do painel">
         <EdCores />
       </Bloco>
 

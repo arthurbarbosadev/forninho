@@ -1,4 +1,4 @@
-import type { Estado, Marca, Material, Pagina, Produto, TipoNegocio, Gasto, Encomenda } from './tipos'
+import type { Bloco, BotaoLink, ItemMenu, SeoSite, Site, TemaSite, TipoBloco, TipoSite, Estado, Marca, Material, Pagina, Produto, TipoNegocio, Gasto, Encomenda } from './tipos'
 import { hojeISO, somaDias, uid } from './util'
 
 export const CORES = [
@@ -31,7 +31,7 @@ export const ROTULOS_PADRAO: Record<Pagina, string> = {
   produtos: 'Meus produtos',
   materiais: 'Materiais',
   gastos: 'Gastos',
-  cardapio: 'Cardápio',
+  cardapio: 'Meu site',
   personalizar: 'Personalizar',
 }
 
@@ -53,6 +53,8 @@ export function marcaInicial(tipo: TipoNegocio = 'doceria'): Marca {
     arredondado: true,
     whatsapp: '',
     instagram: '',
+    facebook: '',
+    tiktok: '',
     endereco: '',
     recado: 'Faça sua encomenda pelo WhatsApp!',
     estiloCardapio: 'grade',
@@ -70,7 +72,91 @@ export function marcaInicial(tipo: TipoNegocio = 'doceria'): Marca {
 }
 
 export function estadoVazio(): Estado {
-  return { versao: 1, pronto: false, marca: marcaInicial(), materiais: [], produtos: [], gastos: [], encomendas: [], link: null }
+  return { versao: 1, pronto: false, marca: marcaInicial(), materiais: [], produtos: [], gastos: [], encomendas: [], sites: [novoSite('cardapio')] }
+}
+
+export const MAX_SITES = 3
+
+export const TIPOS_SITE: Record<TipoSite, { nome: string; desc: string; sufixo: string }> = {
+  cardapio: { nome: 'Cardápio', desc: 'Seus produtos com preço. A cliente monta o pedido e manda pronto no seu WhatsApp.', sufixo: '' },
+  links: { nome: 'Links', desc: 'Uma página com todos os seus links, pra colocar na bio do Instagram.', sufixo: '-links' },
+  vitrine: { nome: 'Vitrine', desc: 'A página da sua loja: sua história, fotos dos produtos, horário e endereço.', sufixo: '-loja' },
+}
+
+/* ---------- blocos ---------- */
+
+export const UNICOS: TipoBloco[] = ['cabecalho', 'rodape']
+
+/** um bloco novo, já com conteúdo de exemplo */
+export type CtxBloco = { marca?: Pick<Marca, 'capa' | 'estiloCardapio' | 'recado' | 'nome' | 'descricao'>; sites?: Site[] }
+
+export function novoBloco(tipo: TipoBloco, ctx: CtxBloco = {}): Bloco {
+  const id = uid()
+  const m = ctx.marca
+  switch (tipo) {
+    case 'cabecalho': return { id, tipo, logo: true, nome: true, menu: [], botaoWhats: true, estilo: 'claro', fixo: true }
+    case 'banner': return { id, tipo, imagem: m?.capa ?? null, formato: 'medio', titulo: '', subtitulo: '', botao: '', alvo: 'whats' }
+    case 'apresentacao': return { id, tipo, logo: true, frase: true }
+    case 'produtos': return { id, tipo, titulo: '', estilo: m?.estiloCardapio ?? 'grade', pedidos: true }
+    case 'destaques': return { id, tipo, titulo: 'Destaques', produtos: [] }
+    case 'texto': return { id, tipo, titulo: 'Sobre nós', texto: '', centro: false }
+    case 'botoes': {
+      const cardapio = ctx.sites?.find((s) => s.tipo === 'cardapio')
+      return { id, tipo, botoes: [
+        { id: uid(), tipo: 'whatsapp', titulo: 'Fazer pedido no WhatsApp', url: '', ativo: true },
+        ...(cardapio ? [{ id: uid(), tipo: 'site' as const, titulo: 'Ver o cardápio', url: cardapio.id, ativo: true }] : []),
+        { id: uid(), tipo: 'instagram', titulo: 'Instagram', url: '', ativo: true },
+        { id: uid(), tipo: 'mapa', titulo: 'Como chegar', url: '', ativo: true },
+      ] }
+    }
+    case 'galeria': return { id, tipo, titulo: 'Nossas fotos', fotos: [] }
+    case 'info': return { id, tipo, titulo: 'Onde e quando', horario: '', endereco: true }
+    case 'chamada': return { id, tipo, titulo: m?.recado || 'Bateu vontade?', texto: '', botao: 'Chamar no WhatsApp' }
+    case 'rodape': return { id, tipo, logo: true, texto: '', redes: true, contato: true, horario: '', copyright: '' }
+  }
+}
+
+/** cabeçalho em cima, rodapé embaixo, e só um de cada */
+export function arrumaBlocos(b: Bloco[]): Bloco[] {
+  const cab = b.find((x) => x.tipo === 'cabecalho')
+  const rod = b.find((x) => x.tipo === 'rodape')
+  return [...(cab ? [cab] : []), ...b.filter((x) => x.tipo !== 'cabecalho' && x.tipo !== 'rodape'), ...(rod ? [rod] : [])]
+}
+
+/** menu do cabeçalho apontando pros blocos que já estão na página */
+export function menuAutomatico(b: Bloco[]): ItemMenu[] {
+  const nome: Partial<Record<TipoBloco, string>> = { produtos: 'Cardápio', destaques: 'Destaques', texto: 'Sobre', galeria: 'Fotos', info: 'Onde estamos', rodape: 'Contato' }
+  return b.filter((x) => nome[x.tipo]).slice(0, 4).map((x) => ({ id: uid(), texto: nome[x.tipo]!, alvo: `#${x.id}` }))
+}
+
+export type Antigo = { botoes?: BotaoLink[]; sobre?: string; horario?: string; destaques?: string[] }
+
+/** a página inicial de cada tipo de site (também usada pra converter sites antigos) */
+export function blocosModelo(tipo: TipoSite, ctx: CtxBloco = {}, antigo: Antigo = {}): Bloco[] {
+  const n = <T extends TipoBloco>(t: T) => novoBloco(t, ctx) as Extract<Bloco, { tipo: T }>
+  if (tipo === 'links') {
+    const botoes = n('botoes')
+    if (antigo.botoes?.length) botoes.botoes = antigo.botoes
+    return [{ ...n('apresentacao') }, botoes, { ...n('rodape'), logo: false, contato: false }]
+  }
+  if (tipo === 'vitrine') {
+    const banner = { ...n('banner'), formato: 'alto' as const, titulo: ctx.marca?.nome ?? '', subtitulo: ctx.marca?.descricao ?? '', botao: 'Fazer pedido' }
+    const sobre = { ...n('texto'), texto: antigo.sobre ?? '' }
+    const dest = { ...n('destaques'), titulo: 'O que a gente faz', produtos: antigo.destaques ?? [] }
+    const info = { ...n('info'), horario: antigo.horario ?? '' }
+    const corpo: Bloco[] = [banner, sobre, dest, info, n('chamada'), { ...n('rodape'), horario: antigo.horario ?? '' }]
+    return [{ ...n('cabecalho'), menu: menuAutomatico(corpo) }, ...corpo]
+  }
+  const corpo: Bloco[] = [n('banner'), n('apresentacao'), n('produtos'), n('chamada'), n('rodape')]
+  return [{ ...n('cabecalho'), menu: menuAutomatico(corpo) }, ...corpo]
+}
+
+/** o estilo do site começa igual ao do painel; depois cada um segue o seu */
+export const temaDe = (m: Pick<Marca, 'cor' | 'fundo' | 'fonte' | 'fonteTitulo' | 'arredondado'>): TemaSite => ({ cor: m.cor, fundo: m.fundo, fonte: m.fonte, fonteTitulo: m.fonteTitulo, arredondado: m.arredondado })
+export const seoVazio = (): SeoSite => ({ titulo: '', descricao: '', cidade: '', indexar: true })
+
+export function novoSite(tipo: TipoSite, sites: Site[] = [], marca?: Marca): Site {
+  return { id: uid(), tipo, nome: TIPOS_SITE[tipo].nome, blocos: blocosModelo(tipo, { marca, sites }), whatsFlutuante: tipo !== 'links', tema: temaDe(marca ?? marcaInicial()), logo: marca?.logo ?? null, seo: seoVazio(), pub: null }
 }
 
 type Ex = { mats: [string, Material['unidade'], number, number][]; prods: { nome: string; cat: number; desc: string; rende: number; itens: [number, number][]; emb: number; margem: number; preco: number }[] }

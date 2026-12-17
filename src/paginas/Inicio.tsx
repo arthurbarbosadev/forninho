@@ -1,9 +1,8 @@
 import { useMemo } from 'react'
 import { AvisosProtecao } from '../protecao'
-import { CalendarCheck, CircleAlert, ClipboardList, HandCoins, Plus, TrendingDown, TrendingUp, Wallet, PiggyBank, ChevronRight } from 'lucide-react'
+import { CalendarCheck, CircleAlert, ClipboardList, HandCoins, Plus, TrendingDown, TrendingUp, Wallet, PiggyBank, ChevronRight, type LucideIcon } from 'lucide-react'
 import { useEstado } from '../store'
 import { BarrasCategorias, BarrasMeses, type Mes } from '../graficos'
-import { Info } from '../ui'
 import { chaveMes, custoUnidade, dataBonita, dinheiro, falta, hojeISO, MESES_LONGOS, nomeMes, somaDias, totalEncomenda } from '../util'
 import type { Vai } from '../App'
 import { StatusBotao } from './Encomendas'
@@ -44,20 +43,31 @@ export default function Inicio({ vai }: { vai: Vai }) {
   const nomeMesAtual = MESES_LONGOS[new Date(hoje + 'T12:00:00').getMonth()]
   const h = new Date().getHours()
   const saudacao = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'
+  const hojeExtenso = new Date(hoje + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
+
+  const novaEncomenda = () => { sessionStorage.setItem('fornada-nova', 'encomenda'); vai('encomendas') }
+  const novoGasto = () => { sessionStorage.setItem('fornada-nova', 'gasto'); vai('gastos') }
+  const amanha = somaDias(hoje, 1)
+  const nomeDia = (d: string) => (d === hoje ? 'Hoje' : d === amanha ? 'Amanhã' : dataBonita(d))
+  const dias = [...new Set(r.proximas.map((e) => e.data))]
+  const resumoHoje = r.hojeLista.length
+    ? `Você tem ${r.hojeLista.length} ${r.hojeLista.length === 1 ? 'entrega' : 'entregas'} hoje.`
+    : r.proximas.length ? `Nada pra hoje. ${r.proximas.length} ${r.proximas.length === 1 ? 'entrega' : 'entregas'} na semana.` : 'Agenda livre essa semana.'
 
   return (
-    <div className="space-y-6">
-      <AvisosProtecao />
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="titulo text-[1.75rem] font-extrabold leading-tight">{saudacao}! 👋</h1>
-          <p className="muted mt-1">{r.hojeLista.length ? `Você tem ${r.hojeLista.length} ${r.hojeLista.length === 1 ? 'entrega' : 'entregas'} hoje.` : 'Nenhuma entrega pra hoje.'}</p>
+    <div className="space-y-5">
+      {/* boas-vindas */}
+      <section className="inicio-topo card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="min-w-0">
+          <p className="text-sm font-bold capitalize opacity-80">{hojeExtenso}</p>
+          <h1 className="titulo text-[1.8rem] font-extrabold leading-tight">{saudacao}! 👋</h1>
+          <p className="mt-1 font-semibold opacity-90">{resumoHoje}</p>
         </div>
         <div className="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
-          <button className="btn btn-p" onClick={() => { sessionStorage.setItem('fornada-nova', 'encomenda'); vai('encomendas') }}><Plus size={20} /> Nova encomenda</button>
-          <button className="btn btn-s" onClick={() => { sessionStorage.setItem('fornada-nova', 'gasto'); vai('gastos') }}><Plus size={20} /> Anotar gasto</button>
+          <button className="btn btn-p" onClick={novaEncomenda}><Plus size={20} /> Nova encomenda</button>
+          <button className="btn inicio-btn-claro" onClick={novoGasto}><Plus size={20} /> Anotar gasto</button>
         </div>
-      </div>
+      </section>
 
       {(r.atrasadas.length > 0 || r.prejuizo.length > 0) && (
         <div className="space-y-2">
@@ -78,50 +88,66 @@ export default function Inicio({ vai }: { vai: Vai }) {
         </div>
       )}
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <Info icone={TrendingUp} rotulo={`Entrou em ${nomeMesAtual}`} valor={dinheiro(r.entrou)} sub="encomendas entregues" />
-        <Info icone={TrendingDown} rotulo={`Gastou em ${nomeMesAtual}`} valor={dinheiro(r.gastou)} sub="gastos anotados" />
-        <Info icone={PiggyBank} rotulo="Sobrou no mês" valor={dinheiro(sobrou)} sub={sobrou >= 0 ? 'seu lucro até agora' : 'gastou mais do que entrou'} destaque />
-        <Info icone={HandCoins} rotulo="Falta receber" valor={dinheiro(r.aReceber)} sub="das encomendas" />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 items-start">
+        {/* agenda da semana */}
         <section className="card p-5 lg:col-span-3">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="titulo text-lg font-extrabold flex items-center gap-2"><CalendarCheck size={20} className="tinta-c" /> Próximas entregas</h2>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="titulo text-lg font-extrabold flex items-center gap-2"><CalendarCheck size={20} className="tinta-c" /> Agenda da semana</h2>
             <button className="btn btn-g !min-h-9 !px-3 text-sm" onClick={() => vai('encomendas')}>Ver todas</button>
           </div>
           {r.proximas.length === 0 ? (
-            <div className="text-center py-6">
-              <ClipboardList size={30} className="mx-auto tinta-c" />
-              <p className="muted mt-2">Nenhuma entrega nos próximos 7 dias.</p>
+            <div className="text-center py-10 rounded-[var(--r-sm)] border-2 border-dashed linha">
+              <div className="w-14 h-14 rounded-full grid place-items-center mx-auto suave"><ClipboardList size={26} className="tinta-c" /></div>
+              <p className="font-extrabold mt-3">Nenhuma entrega nos próximos 7 dias</p>
+              <p className="muted text-sm mt-1">Quando anotar uma encomenda, ela aparece aqui.</p>
+              <button className="btn btn-s mt-4" onClick={novaEncomenda}><Plus size={18} /> Anotar encomenda</button>
             </div>
           ) : (
-            <ul className="divide-y" style={{ borderColor: 'var(--line)' }}>
-              {r.proximas.slice(0, 6).map((e) => (
-                <li key={e.id} className="py-3 flex items-center gap-3 border-t linha first:border-t-0">
-                  <div className="w-24 shrink-0">
-                    <div className="font-extrabold">{dataBonita(e.data)}</div>
-                    <div className="muted text-sm">{e.hora}</div>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="font-bold truncate">{e.cliente || 'Sem nome'}</div>
-                    <div className="muted text-sm truncate">{e.itens.map((i) => `${i.qtd} ${i.nome}`).join(', ')}</div>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <div className="font-extrabold tabular-nums">{dinheiro(totalEncomenda(e))}</div>
-                    <StatusBotao e={e} pequeno />
-                  </div>
-                </li>
+            <div className="space-y-4">
+              {dias.map((d) => (
+                <div key={d}>
+                  <p className={`text-xs font-extrabold uppercase tracking-wider mb-2 ${d === hoje ? 'tinta-c' : 'muted'}`}>{nomeDia(d)}</p>
+                  <ul className="space-y-2">
+                    {r.proximas.filter((e) => e.data === d).map((e) => (
+                      <li key={e.id} className={`inicio-entrega ${d === hoje ? 'hoje' : ''}`}>
+                        <div className="inicio-hora">{e.hora || '--:--'}</div>
+                        <div className="flex-1 min-w-0">
+                          <div className="font-bold truncate">{e.cliente || 'Sem nome'}</div>
+                          <div className="muted text-sm truncate">{e.itens.map((i) => `${i.qtd} ${i.nome}`).join(', ') || 'Sem itens'}</div>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <div className="font-extrabold tabular-nums">{dinheiro(totalEncomenda(e))}</div>
+                          <StatusBotao e={e} pequeno />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           )}
         </section>
 
-        <section className="card p-5 lg:col-span-2">
-          <h2 className="titulo text-lg font-extrabold flex items-center gap-2 mb-4"><Wallet size={20} className="tinta-c" /> Com o que gastou em {nomeMesAtual}</h2>
-          <BarrasCategorias dados={r.cats} />
-        </section>
+        {/* resumo do mês */}
+        <div className="lg:col-span-2 space-y-5">
+          <section className="card p-5">
+            <h2 className="titulo text-lg font-extrabold flex items-center gap-2 capitalize"><PiggyBank size={20} className="tinta-c" /> Seu {nomeMesAtual}</h2>
+            <div className="inicio-sobrou mt-4">
+              <p className="text-sm font-bold opacity-80">{sobrou >= 0 ? 'Sobrou até agora' : 'Gastou mais do que entrou'}</p>
+              <p className="text-[2rem] font-extrabold tabular-nums leading-tight" style={{ color: sobrou < 0 ? '#c62f2f' : undefined }}>{dinheiro(sobrou)}</p>
+            </div>
+            <dl className="mt-3 divide-y" style={{ borderColor: 'var(--line)' }}>
+              <Linha icone={TrendingUp} rotulo="Entrou" sub="encomendas entregues" valor={dinheiro(r.entrou)} />
+              <Linha icone={TrendingDown} rotulo="Gastou" sub="gastos anotados" valor={dinheiro(r.gastou)} />
+              <Linha icone={HandCoins} rotulo="Falta receber" sub="das encomendas" valor={dinheiro(r.aReceber)} />
+            </dl>
+          </section>
+
+          <section className="card p-5">
+            <h2 className="titulo text-lg font-extrabold flex items-center gap-2 mb-4"><Wallet size={20} className="tinta-c" /> Com o que gastou</h2>
+            <BarrasCategorias dados={r.cats} />
+          </section>
+        </div>
       </div>
 
       <section className="card p-5">
@@ -130,12 +156,27 @@ export default function Inicio({ vai }: { vai: Vai }) {
         <BarrasMeses dados={r.meses} />
       </section>
 
+      <AvisosProtecao />
+
       {!marca.whatsapp && (
         <button onClick={() => vai('personalizar')} className="card suave w-full p-4 text-left flex items-center gap-3">
           <span className="flex-1"><b>Dica:</b> coloque seu WhatsApp em {marca.rotulos.personalizar} pra ele aparecer no seu cardápio.</span>
           <ChevronRight size={20} />
         </button>
       )}
+    </div>
+  )
+}
+
+function Linha({ icone: I, rotulo, sub, valor }: { icone: LucideIcon; rotulo: string; sub: string; valor: string }) {
+  return (
+    <div className="flex items-center gap-3 py-3 border-t linha first:border-t-0">
+      <span className="w-9 h-9 rounded-full grid place-items-center suave shrink-0"><I size={18} className="tinta-c" /></span>
+      <div className="flex-1 min-w-0">
+        <dt className="font-bold leading-tight">{rotulo}</dt>
+        <p className="muted text-xs">{sub}</p>
+      </div>
+      <dd className="font-extrabold tabular-nums">{valor}</dd>
     </div>
   )
 }

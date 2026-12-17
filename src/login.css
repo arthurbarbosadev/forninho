@@ -1,93 +1,81 @@
-/* Login do Seu Forninho — mesmo formato do Tubarão, nas cores da confeitaria */
+/* Login do Seu Forninho: formulário claro à esquerda, mockup no painel escuro à direita */
 .lg-tela {
-  --lg-fundo: #2a1a16;
-  --lg-card: #26191555;
-  --lg-rosa: #f0644b;
-  --lg-ouro: #ffc2b2;
-  --lg-texto: #fff0d2;
-  --lg-apagado: #d8bdb3;
-  --lg-linha: #ffffff1f;
-  position: relative; min-height: 100dvh; overflow: hidden;
-  background:
-    radial-gradient(60rem 40rem at 85% -10%, #f0644b22, transparent 60%),
-    radial-gradient(50rem 30rem at -10% 110%, #ffc2b218, transparent 60%),
-    var(--lg-fundo);
-  color: var(--lg-texto);
+  --lg-fundo: #f6f3ef;
+  --lg-texto: #1f1714;
+  --lg-apagado: #6f625c;
+  --lg-linha: #e4ddd6;
+  --lg-cor: #ea5a3c; /* laranja do Seu Forninho */
+  --lg-cor-escura: #d04a2e;
+  display: grid; min-height: 100dvh;
+  background: var(--lg-fundo); color: var(--lg-texto);
   font-family: 'Nunito', system-ui, sans-serif;
 }
-.lg-grade { position: relative; z-index: 1; display: grid; min-height: 100dvh; padding: 18px; gap: 18px; }
-@media (min-width: 1024px) { .lg-grade { grid-template-columns: 1.08fr 1fr; padding: 22px; } }
+@media (min-width: 1024px) { .lg-tela { grid-template-columns: 1fr 1fr; } }
 
-/* painel da foto */
-.lg-painel { display: none; position: relative; border-radius: 26px; overflow: hidden; border: 1px solid #ffc2b255; min-height: 560px; }
-@media (min-width: 1024px) { .lg-painel { display: block; } }
-.lg-foto { position: absolute; inset: 0; background: radial-gradient(circle at 50% 38%, #ffd9cf, #f0644b 55%, #d94e36); }
-.lg-foto::before { content: ""; position: absolute; inset: -20%; background: repeating-conic-gradient(from 0deg at 50% 38%, #ffffff26 0 8deg, transparent 8deg 22deg); }
-.lg-mascote { position: absolute; left: 50%; top: 6%; width: min(62%, 420px); transform: translateX(-50%); filter: drop-shadow(0 18px 24px #2a1a1666); animation: lg-flutua 4.5s ease-in-out infinite; }
-@keyframes lg-flutua { 0%, 100% { translate: 0 0 } 50% { translate: 0 -12px } }
-@media (prefers-reduced-motion: reduce) { .lg-mascote { animation: none; } }
-.lg-painel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, transparent 42%, #2a1a16e6 72%, #2a1a16 100%); }
-.lg-painel-txt { position: absolute; inset: auto 0 0 0; z-index: 1; padding: 44px; }
-.lg-painel-txt p { color: var(--lg-apagado); font-size: 1.1rem; max-width: 30rem; margin: 12px 0 26px; }
-.lg-h2 { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: clamp(2.2rem, 3.4vw, 3.3rem); line-height: 1.05; font-weight: 800; letter-spacing: -.03em; margin: 18px 0 0; max-width: 34rem; }
-.lg-h2 em { font-style: normal; color: var(--lg-rosa); display: block; }
-.lg-faixa { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--lg-linha); border-radius: 16px; background: #2a1a16aa; backdrop-filter: blur(8px); }
-.lg-faixa div { padding: 14px 16px; display: grid; gap: 2px; }
-.lg-faixa div + div { border-left: 1px solid var(--lg-linha); }
-.lg-faixa b { font-family: 'Fredoka', sans-serif; color: var(--lg-ouro); font-size: 1.05rem; }
-.lg-faixa span { color: var(--lg-apagado); font-size: .85rem; }
+/* ---------- lado do formulário ---------- */
+.lg-lado { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px 28px; }
+.lg-form { width: 100%; max-width: 380px; margin: auto 0; }
 
-.lg-marca { display: inline-flex; align-items: center; gap: 9px; font-family: 'Fredoka', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
-.lg-marca img { width: 38px; height: 38px; border-radius: 11px; }
-.lg-marca b { font-weight: 700; letter-spacing: .02em; position: relative; }
-.lg-marca b::after { content: ""; position: absolute; left: 4%; right: 6%; bottom: -6px; height: 4px; border-radius: 99px; background: var(--lg-rosa); transform: rotate(-2deg); }
-.lg-marca-cel { margin-bottom: 26px; }
-@media (min-width: 1024px) { .lg-marca-cel { display: none; } }
+.lg-marca { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 44px; text-decoration: none; color: var(--lg-texto);
+  font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; font-size: 1.45rem; letter-spacing: -.02em; }
+.lg-marca img { width: 38px; height: 38px; border-radius: 10px; }
 
-/* lado do formulário */
-.lg-lado { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 8px 4px 4px; }
-.lg-topo { align-self: stretch; text-align: right; color: var(--lg-apagado); font-size: .92rem; margin: 0; }
-.lg-topo a { color: var(--lg-texto); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
-.lg-topo a:hover { color: var(--lg-ouro); }
-.lg-form { width: 100%; max-width: 460px; margin: auto 0; }
-.lg-sobre { color: var(--lg-ouro); font-weight: 800; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; margin: 0 0 8px; }
-.lg-h1 { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: clamp(1.9rem, 6vw, 2.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 0; }
-.lg-sub { color: var(--lg-apagado); margin: 10px 0 26px; font-size: 1.02rem; }
-.lg-campos { display: grid; gap: 16px; }
-.lg-rotulo { display: grid; gap: 8px; font-weight: 800; font-size: .92rem; }
-.lg-campo { display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 56px; border-radius: 14px; background: #ffffff0d; border: 1px solid var(--lg-linha); color: var(--lg-apagado); transition: border-color .15s, box-shadow .15s; }
-.lg-campo:focus-within { border-color: var(--lg-rosa); box-shadow: 0 0 0 4px #f0644b2e; color: var(--lg-texto); }
-.lg-campo input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--lg-texto); font: inherit; font-size: 1.05rem; font-weight: 600; height: 100%; }
-.lg-campo input::placeholder { color: #d8bdb388; font-weight: 500; }
-.lg-campo input:-webkit-autofill { -webkit-text-fill-color: var(--lg-texto); transition: background-color 9999s; }
-.lg-olho { background: none; border: 0; color: inherit; cursor: pointer; padding: 6px; display: grid; }
-.lg-linha { display: flex; justify-content: flex-end; margin-top: -4px; }
-.lg-linha a, .lg-dica a { color: var(--lg-ouro); font-weight: 800; font-size: .92rem; text-decoration: none; }
-.lg-linha a:hover, .lg-dica a:hover { text-decoration: underline; }
-.lg-erro { margin: 0; padding: 12px 14px; border-radius: 12px; background: #f0644b1f; border: 1px solid #f0644b66; color: #ffd0c4; font-weight: 700; font-size: .95rem; }
-.lg-dica { margin: 0; color: var(--lg-apagado); font-size: .92rem; }
-.lg-botao { margin-top: 6px; height: 58px; border: 0; border-radius: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(180deg, #f57f68, #d94e36); color: #fff; font-family: 'Fredoka', sans-serif; font-weight: 800; font-size: 1.08rem; box-shadow: 0 14px 30px -12px #f0644baa, inset 0 1px 0 #ffffff40; transition: transform .12s, filter .12s; }
-.lg-botao:hover { filter: brightness(1.06); }
-.lg-botao:active { transform: scale(.985); }
+.lg-h1 { font-family: 'Nunito', system-ui, sans-serif; font-weight: 900; font-size: 1.75rem; letter-spacing: -.03em; line-height: 1.15; margin: 0; }
+.lg-sub { color: var(--lg-apagado); margin: 8px 0 30px; font-size: .98rem; }
+
+.lg-campos { display: grid; gap: 18px; }
+.lg-rotulo { display: grid; gap: 8px; font-weight: 700; font-size: .9rem; }
+.lg-rotulo-linha { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.lg-rotulo-linha a { color: var(--lg-apagado); font-weight: 600; text-decoration: none; }
+.lg-rotulo-linha a:hover { color: var(--lg-cor); }
+
+.lg-campo { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 10px;
+  background: #fff; border: 1px solid var(--lg-linha); transition: border-color .15s, box-shadow .15s; }
+.lg-campo:focus-within { border-color: var(--lg-cor); box-shadow: 0 0 0 3px #ea5a3c26; }
+.lg-campo input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--lg-texto); font: inherit; font-size: 1rem; font-weight: 600; }
+.lg-campo input::placeholder { color: #a99d96; font-weight: 500; }
+.lg-olho { display: grid; padding: 6px; border: 0; background: none; color: var(--lg-apagado); cursor: pointer; }
+
+.lg-botao { height: 48px; margin-top: 4px; border: 0; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--lg-cor); color: #fff; font: inherit; font-weight: 800; font-size: 1rem; transition: background .15s, transform .1s; }
+.lg-botao:hover { background: var(--lg-cor-escura); }
+.lg-botao:active { transform: scale(.99); }
 .lg-botao:disabled { opacity: .7; cursor: default; }
-.lg-voltar { display: inline-flex; align-items: center; gap: 6px; margin-top: 22px; color: var(--lg-apagado); font-weight: 700; text-decoration: none; }
+
+.lg-conta { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--lg-linha); text-align: center; }
+.lg-conta p { margin: 0 0 12px; color: var(--lg-apagado); font-size: .92rem; }
+.lg-botao-2 { display: flex; align-items: center; justify-content: center; height: 46px; border-radius: 10px; border: 1px solid var(--lg-linha); background: #fff;
+  color: var(--lg-texto); font-weight: 800; font-size: .95rem; text-decoration: none; transition: border-color .15s; }
+.lg-botao-2:hover { border-color: #cfc5bc; }
+
+.lg-erro { margin: 0; padding: 11px 13px; border-radius: 10px; background: #fdecea; border: 1px solid #f5c2bb; color: #a3271a; font-weight: 700; font-size: .9rem; }
+.lg-dica { margin: 0; color: var(--lg-apagado); font-size: .92rem; }
+.lg-dica a { color: var(--lg-cor); font-weight: 800; }
+.lg-voltar { display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; color: var(--lg-apagado); font-weight: 700; font-size: .92rem; text-decoration: none; }
 .lg-voltar:hover { color: var(--lg-texto); }
-.lg-ok { color: var(--lg-ouro); margin-bottom: 14px; }
-.lg-seguro { display: inline-flex; align-items: center; gap: 6px; color: var(--lg-apagado); font-size: .88rem; margin: 0; }
-.lg-seguro svg { color: var(--lg-ouro); }
-.lg-rodape { color: #d8bdb377; font-size: .8rem; margin: 0; }
+.lg-ok { color: #2e9b5e; margin-bottom: 14px; }
+.lg-rodape { display: inline-flex; align-items: center; gap: 6px; margin: 24px 0 0; color: #a99d96; font-size: .8rem; }
 
-/* filetes no canto (rosa e dourado) */
-.lg-filetes { position: absolute; top: 0; right: 0; width: 190px; height: 190px; z-index: 2; pointer-events: none;
-  background: linear-gradient(225deg, transparent 0 30px, var(--lg-rosa) 30px 40px, transparent 40px 50px, var(--lg-ouro) 50px 56px, transparent 56px 66px, var(--lg-rosa) 66px 72px, transparent 72px); opacity: .9; }
-@media (max-width: 1023px) { .lg-filetes { width: 120px; height: 120px; transform: scale(.7); transform-origin: top right; } }
+/* ---------- painel chocolate com o mockup ---------- */
+.lg-painel { display: none; position: relative; overflow: hidden;
+  background:
+    radial-gradient(34rem 30rem at 55% 50%, #f0644b38, transparent 65%),
+    radial-gradient(40rem 22rem at 60% 110%, #f0644b30, transparent 70%),
+    linear-gradient(165deg, #33201b, #1e1310); }
+@media (min-width: 1024px) { .lg-painel { display: block; } }
 
-/* foto em faixa no celular */
-.lg-capa-cel { position: relative; overflow: hidden; height: 150px; border-radius: 22px; margin-bottom: 24px; background: radial-gradient(circle at 80% 50%, #ffd9cf, #f0644b 55%, #d94e36); border: 2px solid #ffc2b288; display: flex; align-items: flex-end; padding: 16px 18px; }
-.lg-capa-cel img.lg-mini { position: absolute; right: 8px; bottom: -6px; height: 140px; filter: drop-shadow(0 8px 10px #2a1a1666); }
-.lg-capa-cel .lg-marca { color: #2a1a16; }
-.lg-capa-cel .lg-marca b::after { background: #fff0d2; }
-.lg-capa-cel .lg-marca-cel { margin: 0; }
-@media (min-width: 1024px) { .lg-capa-cel { display: none; } }
-.lg-topo { padding-right: 90px; }
-@media (max-width: 1023px) { .lg-topo { padding-right: 56px; } }
+.lg-cena { position: absolute; inset: 0; display: grid; place-items: center; padding: 40px; }
+.lg-mock { position: relative; }
+.lg-mockup { display: block; width: clamp(340px, 34vw, 520px); height: auto; filter: drop-shadow(0 40px 60px #000a); }
+
+/* um aviso só, no alto, acima do Forninho (nunca sai do painel) */
+.lg-aviso { position: absolute; left: -4%; top: 4%; z-index: 2; display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px 12px 12px; border-radius: 16px; background: #fff8f0; color: #33201b;
+  box-shadow: 0 24px 50px -18px #000c, 0 0 0 1px #ffffff40; white-space: nowrap; }
+.lg-aviso-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #f0644b; flex-shrink: 0; overflow: hidden; }
+.lg-aviso-ic img { width: 34px; height: 34px; }
+.lg-aviso div { display: grid; gap: 2px; }
+.lg-aviso b { display: flex; justify-content: space-between; align-items: baseline; gap: 34px; font-weight: 800; font-size: .95rem; }
+.lg-aviso small { color: #9a8a83; font-weight: 600; font-size: .74rem; }
+.lg-aviso span { color: #6f625c; font-size: .86rem; }
+.lg-aviso em { font-style: normal; font-weight: 800; color: #ea5a3c; }

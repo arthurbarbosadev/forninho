@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { ArrowRight, Check, ChevronLeft, Upload } from 'lucide-react'
 import { useEstado, normaliza } from '../store'
-import { CORES, TIPOS, exemplos, marcaInicial } from '../presets'
+import { CORES, TIPOS, exemplos, marcaInicial, temaDe } from '../presets'
 import type { TipoNegocio } from '../tipos'
 import { Foto, Texto } from '../ui'
 import { ICONE_TIPO } from '../App'
@@ -30,7 +30,7 @@ export default function Boasvindas() {
   }
 
   const terminar = () =>
-    muda((e) => ({ ...e, ...(comExemplos ? exemplos(e.marca.tipo, e.marca.catProdutos) : {}), pronto: true, marca: { ...e.marca, nome: e.marca.nome.trim() || TIPOS[e.marca.tipo].nome } }))
+    muda((e) => ({ ...e, ...(comExemplos ? exemplos(e.marca.tipo, e.marca.catProdutos) : {}), pronto: true, marca: { ...e.marca, nome: e.marca.nome.trim() || TIPOS[e.marca.tipo].nome }, sites: e.sites.map((x) => (x.pub ? x : { ...x, tema: temaDe(e.marca), logo: e.marca.logo })) }))
 
   return (
     <div className="min-h-dvh flex flex-col items-center px-4 py-8 sm:py-14" style={{ background: 'radial-gradient(1200px 500px at 50% -10%, var(--c-suave), transparent), var(--bg)' }}>

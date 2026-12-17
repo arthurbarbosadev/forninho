@@ -9,6 +9,7 @@
   ],
   "rewrites": [
     { "source": "/app", "destination": "/app.html" },
+    { "source": "/sitemap-sites.xml", "destination": "/api/sitemap" },
     { "source": "/((?!api/|assets/|app$)[a-z0-9-]+)", "destination": "/api/og?slug=$1" }
   ],
   "headers": [

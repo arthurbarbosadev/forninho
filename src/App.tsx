@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, ClipboardList, Ellipsis, House, LogOut, Package, Palette, Wallet, type LucideIcon } from 'lucide-react'
+import { BookOpen, ClipboardList, Ellipsis, House, LogOut, Package, Palette, Pin, PinOff, Wallet, type LucideIcon } from 'lucide-react'
 import { useEstado } from './store'
 import type { Pagina } from './tipos'
 import { FONTES, ICONE_TIPO, aplicarTema } from './marca'
@@ -21,8 +21,24 @@ const curto = (s: string) => { const a = APELIDO[s.trim().toLowerCase()]; if (a)
 
 export type Vai = (p: Pagina) => void
 
-const ORDEM: Pagina[] = ['inicio', 'encomendas', 'produtos', 'materiais', 'gastos', 'cardapio', 'personalizar']
-const NO_CELULAR: Pagina[] = ['inicio', 'encomendas', 'produtos', 'gastos']
+const ORDEM: Pagina[] = ['inicio', 'encomendas', 'gastos', 'produtos', 'materiais', 'cardapio', 'personalizar']
+const NO_CELULAR: Pagina[] = ['inicio', 'encomendas', 'gastos', 'produtos']
+
+/** menu do computador separado pelo que a pessoa faz: o dia a dia em cima, o resto embaixo */
+const GRUPOS: { nome: string; paginas: Pagina[] }[] = [
+  { nome: 'Dia a dia', paginas: ['inicio', 'encomendas', 'gastos'] },
+  { nome: 'Cozinha', paginas: ['produtos', 'materiais'] },
+  { nome: 'Loja', paginas: ['cardapio'] },
+]
+
+function ItemMenu({ icone: I, rotulo, ativo, onClick }: { icone: LucideIcon; rotulo: string; ativo?: boolean; onClick: () => void }) {
+  return (
+    <button className="nav-item lateral-item" aria-current={ativo ? 'page' : undefined} onClick={onClick} title={rotulo}>
+      <span className="lateral-icone"><I size={22} /></span>
+      <span className="lateral-txt truncate">{rotulo}</span>
+    </button>
+  )
+}
 
 function paginaDoEndereco(): Pagina {
   const h = location.hash.replace('#/', '') as Pagina
@@ -54,6 +70,8 @@ export default function App() {
   const { estado } = useEstado()
   const [pagina, setPagina] = useState<Pagina>(paginaDoEndereco)
   const [mais, setMais] = useState(false)
+  const [fixo, setFixo] = useState(() => localStorage.getItem('fornada-menu-fixo') === '1')
+  const alternaFixo = () => setFixo((f) => { localStorage.setItem('fornada-menu-fixo', f ? '0' : '1'); return !f })
   useTema()
 
   useEffect(() => {
@@ -78,30 +96,36 @@ export default function App() {
 
   return (
     <div className="min-h-dvh lg:flex">
-      {/* menu lateral (computador) */}
-      <aside className="hidden lg:flex flex-col w-72 shrink-0 h-dvh sticky top-0 border-r linha p-4 gap-1" style={{ background: 'var(--card)' }}>
-        <button className="flex items-center gap-3 p-2 mb-4 text-left" onClick={() => vai('personalizar')} title="Personalizar a sua marca">
-          <Logo tamanho={52} />
-          <div className="min-w-0">
-            <div className="titulo font-extrabold text-lg leading-tight truncate">{marca.nome || 'Meu negócio'}</div>
-            <div className="muted text-sm truncate">{marca.descricao}</div>
+      {/* menu lateral (computador): fechado mostra só os ícones, abre ao passar o mouse, o pino deixa aberto */}
+      <aside className={`lateral hidden lg:block ${fixo ? 'fixo' : ''}`}>
+        <div className="lateral-painel">
+          <div className="flex items-center gap-1 mb-5">
+            <button className="lateral-marca" onClick={() => vai('personalizar')} title="Personalizar a sua marca">
+              <Logo tamanho={44} />
+              <span className="lateral-txt min-w-0">
+                <span className="block titulo font-extrabold leading-tight truncate">{marca.nome || 'Meu negócio'}</span>
+                <span className="block muted text-xs truncate">{marca.descricao}</span>
+              </span>
+            </button>
+            <button className="lateral-pino" onClick={alternaFixo} aria-pressed={fixo} title={fixo ? 'Soltar menu (fecha sozinho)' : 'Deixar menu sempre aberto'}>
+              {fixo ? <PinOff size={18} /> : <Pin size={18} />}
+            </button>
           </div>
-        </button>
-        <nav className="flex flex-col gap-1">
-          {ORDEM.map((p) => {
-            const I = icones[p]
-            return (
-              <button key={p} className="nav-item" aria-current={pagina === p ? 'page' : undefined} onClick={() => vai(p)}>
-                <I size={22} /> {marca.rotulos[p]}
-              </button>
-            )
-          })}
-        </nav>
-        <div className="mt-auto card suave p-4 text-sm">
-          <p className="font-extrabold">Tudo fica salvo neste aparelho.</p>
-          <p className="muted mt-1">Baixe uma cópia de segurança de vez em quando em <button className="underline font-bold" onClick={() => vai('personalizar')}>{marca.rotulos.personalizar}</button>.</p>
+
+          <nav className="flex flex-col gap-4 flex-1 overflow-y-auto sem-barra">
+            {GRUPOS.map((g) => (
+              <div key={g.nome} className="flex flex-col gap-1">
+                <p className="lateral-grupo">{g.nome}</p>
+                {g.paginas.map((p) => <ItemMenu key={p} icone={icones[p]} rotulo={marca.rotulos[p]} ativo={pagina === p} onClick={() => vai(p)} />)}
+              </div>
+            ))}
+          </nav>
+
+          <div className="flex flex-col gap-1 border-t linha pt-3">
+            <ItemMenu icone={icones.personalizar} rotulo={marca.rotulos.personalizar} ativo={pagina === 'personalizar'} onClick={() => vai('personalizar')} />
+            <ItemMenu icone={LogOut} rotulo="Sair da conta" onClick={() => { if (confirm('Sair da conta neste aparelho? Seus dados continuam guardados aqui. Pra voltar, é só entrar com e-mail e senha.')) sair() }} />
+          </div>
         </div>
-        <button className="nav-item mt-2" onClick={() => { if (confirm('Sair da conta neste aparelho? Seus dados continuam guardados aqui. Pra voltar, é só entrar com e-mail e senha.')) sair() }}><LogOut size={22} /> Sair da conta</button>
       </aside>
 
       <div className="flex-1 min-w-0">

@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
-import { MessageCircle, ShoppingBag, Trash2 } from 'lucide-react'
+import { ChevronDown, Minus, MessageCircle, Plus, ShoppingBag } from 'lucide-react'
 import { Modal } from '../ui'
-import { VisualCardapio, type Carrinho } from '../VisualCardapio'
+import type { Carrinho } from '../VisualCardapio'
+import { Pagina, blocosDe } from '../blocos'
+import { tituloSeo } from '../../api/_seo'
 import { aplicarTema } from '../marca'
-import { buscarCardapio, precoPacote, qtdTexto, type CardapioPublico } from '../online'
+import { buscarCardapio, precoPacote, precoTexto, qtdTexto, tipoDe, type CardapioPublico } from '../online'
+import { BotaoWhats } from '../sites'
 import { dinheiro, hojeISO, linkWhats, somaDias } from '../util'
 
 const CHAVE = (slug: string) => `fornada-carrinho-${slug}`
@@ -14,6 +17,7 @@ export default function Publico({ slug }: { slug: string }) {
     try { return JSON.parse(sessionStorage.getItem(CHAVE(slug)) || '{}') } catch { return {} }
   })
   const [aberto, setAberto] = useState(false)
+  const [mais, setMais] = useState(false)
   const [nome, setNome] = useState('')
   const [data, setData] = useState('')
   const [obs, setObs] = useState('')
@@ -23,7 +27,7 @@ export default function Publico({ slug }: { slug: string }) {
     buscarCardapio(slug).then((r) => {
       if (!r) { setDados(null); return }
       aplicarTema(r.dados.marca)
-      document.title = `${r.dados.marca.nome} · Cardápio`
+      document.title = tituloSeo(r.dados)
       setDados(r.dados)
     }).catch(() => setDados('erro'))
   }, [slug])
@@ -40,13 +44,16 @@ export default function Publico({ slug }: { slug: string }) {
     }),
   }), [qtds])
 
-  if (dados === 'carregando') return <div className="min-h-dvh grid place-items-center muted font-bold">Abrindo o cardápio…</div>
-  if (dados === 'erro') return <Aviso titulo="Sem conexão" texto="Não consegui abrir o cardápio. Confira a internet e tente de novo." botao={<button className="btn btn-p" onClick={() => location.reload()}>Tentar de novo</button>} />
-  if (!dados) return <Aviso titulo="Cardápio não encontrado" texto="Esse link não existe ou foi tirado do ar. Confira o endereço com quem te mandou." botao={<a className="btn btn-s" href="/">Conhecer o Seu Forninho</a>} />
+  if (dados === 'carregando') return <div className="min-h-dvh grid place-items-center muted font-bold">Abrindo…</div>
+  if (dados === 'erro') return <Aviso titulo="Sem conexão" texto="Não consegui abrir a página. Confira a internet e tente de novo." botao={<button className="btn btn-p" onClick={() => location.reload()}>Tentar de novo</button>} />
+  if (!dados) return <Aviso titulo="Página não encontrada" texto="Esse link não existe ou foi tirado do ar. Confira o endereço com quem te mandou." botao={<a className="btn btn-s" href="/">Conhecer o Seu Forninho</a>} />
 
   const { marca, produtos } = dados
   const demo = slug === 'exemplo'
-  const aberta = marca.aceitandoPedidos !== false
+  const blocos = blocosDe(dados)
+  const vendeAqui = blocos.some((b) => b.tipo === 'produtos' && b.pedidos)
+  const aberta = vendeAqui && marca.aceitandoPedidos !== false
+  const flutuante = dados.whatsFlutuante ?? tipoDe(dados) !== 'links'
   const entregaOk = marca.fazEntrega !== false
   const modo = entregaOk ? entrega : 'retirar'
   const taxa = modo === 'entregar' ? marca.taxaEntrega || 0 : 0
@@ -56,6 +63,8 @@ export default function Publico({ slug }: { slug: string }) {
   const subtotal = itens.reduce((s, { p, n }) => s + precoPacote(p) * n, 0)
   const total = subtotal + taxa
   const nItens = itens.reduce((s, { n }) => s + n, 0)
+  const outros = produtos.filter((p) => !qtds[p.id] && p.selo !== 'esgotado')
+  const abrirSacola = () => { setMais(false); setAberto(true) }
   const faltaMinimo = minimo > 0 && subtotal < minimo
   const dataCedo = !!data && data < dataMin
 
@@ -75,22 +84,26 @@ export default function Publico({ slug }: { slug: string }) {
 
   return (
     <div className="min-h-dvh" style={{ paddingBottom: nItens ? '6.5rem' : '1.5rem' }}>
-      <div className="mx-auto max-w-[34rem] sm:py-6">
+      <div className="mx-auto max-w-[40rem] sm:py-6">
         {demo && (
           <a href="/" className="block m-3 sm:mx-0 p-3 text-center text-sm font-bold rounded-xl no-underline" style={{ background: "var(--c)", color: "var(--c-ink)" }}>Cardápio de exemplo · Crie o seu com o Seu Forninho →</a>
         )}
-        {!aberta && (
+        {vendeAqui && !aberta && (
           <div className="card m-3 sm:mx-0 p-4 text-center status-fazer">
             <b>No momento não estamos aceitando pedidos.</b>
             {marca.avisoFechado && <p className="text-sm mt-1">{marca.avisoFechado}</p>}
           </div>
         )}
-        <VisualCardapio marca={marca} produtos={produtos} carrinho={aberta ? carrinho : undefined} />
+        <div className="sm:rounded-[var(--r)] overflow-clip sm:border linha sm:shadow-sm" style={{ background: 'var(--card)' }}>
+          <Pagina dados={dados} blocos={blocos} carrinho={aberta ? carrinho : undefined} sacola={aberta ? { n: nItens, abrir: abrirSacola } : undefined} />
+        </div>
       </div>
+
+      {flutuante && <BotaoWhats marca={marca} alto={aberta && nItens > 0} />}
 
       {aberta && nItens > 0 && (
         <div className="fixed bottom-0 inset-x-0 z-40 p-3" style={{ paddingBottom: 'calc(.75rem + env(safe-area-inset-bottom))' }}>
-          <button className="btn btn-p w-full max-w-[34rem] mx-auto !min-h-14 text-lg shadow-xl flex justify-between" onClick={() => setAberto(true)}>
+          <button className="btn btn-p w-full max-w-[34rem] mx-auto !min-h-14 text-lg shadow-xl flex justify-between" onClick={abrirSacola}>
             <span className="flex items-center gap-2"><ShoppingBag size={22} /> Ver pedido ({nItens})</span>
             <span className="tabular-nums">{dinheiro(subtotal)}</span>
           </button>
@@ -99,7 +112,7 @@ export default function Publico({ slug }: { slug: string }) {
 
       {aberto && (
         <Modal
-          titulo="Seu pedido"
+          titulo="Sua sacola"
           fecha={() => setAberto(false)}
           rodape={
             itens.length ? (
@@ -113,19 +126,40 @@ export default function Publico({ slug }: { slug: string }) {
             ) : undefined
           }
         >
-          {itens.length === 0 && <p className="muted">Seu pedido está vazio.</p>}
+          {itens.length === 0 && <p className="muted">Sua sacola está vazia. Escolha abaixo o que vai querer.</p>}
           <ul className="divide-y linha">
             {itens.map(({ p, n }) => (
               <li key={p.id} className="py-2.5 flex items-center gap-3">
+                {p.foto && <img src={p.foto} alt="" className="size-12 rounded-[var(--r-sm)] object-cover shrink-0" />}
                 <div className="flex-1 min-w-0">
                   <div className="font-bold leading-tight">{p.nome}</div>
-                  <div className="muted text-sm">{qtdTexto(n, p.vendePor)} {dinheiro(precoPacote(p))}</div>
+                  <div className="muted text-sm">{qtdTexto(n, p.vendePor)} {dinheiro(precoPacote(p))} = <b className="tabular-nums">{dinheiro(precoPacote(p) * n)}</b></div>
                 </div>
-                <b className="tabular-nums">{dinheiro(precoPacote(p) * n)}</b>
-                <button className="btn btn-g !min-h-9 !px-2" aria-label={`Tirar ${p.nome}`} onClick={() => carrinho.muda(p.id, -n)}><Trash2 size={17} /></button>
+                <Qtd n={n} nome={p.nome} muda={(d) => carrinho.muda(p.id, d)} />
               </li>
             ))}
           </ul>
+          {outros.length > 0 && (
+            itens.length > 0 && !mais ? (
+              <button className="btn btn-s w-full" onClick={() => setMais(true)}><Plus size={18} /> Adicionar mais coisas</button>
+            ) : (
+              <div className="rounded-[var(--r-sm)] p-3 space-y-1" style={{ background: 'var(--bg)' }}>
+                {itens.length > 0 && <button className="flex w-full items-center justify-between font-extrabold text-sm py-1" onClick={() => setMais(false)}>Quer mais alguma coisa? <ChevronDown size={18} /></button>}
+                <ul className="divide-y linha">
+                  {outros.map((p) => (
+                    <li key={p.id} className="py-2 flex items-center gap-3">
+                      {p.foto && <img src={p.foto} alt="" className="size-10 rounded-[var(--r-sm)] object-cover shrink-0" />}
+                      <div className="flex-1 min-w-0">
+                        <div className="font-bold leading-tight text-[.95rem]">{p.nome}</div>
+                        <div className="muted text-sm tabular-nums">{precoTexto(p)}</div>
+                      </div>
+                      <button className="btn btn-p !min-h-9 !px-3 text-sm" onClick={() => carrinho.muda(p.id, 1)} aria-label={`Adicionar ${p.nome}`}><Plus size={16} /> Pôr</button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          )}
           {itens.length > 0 && (
             <>
               {taxa > 0 && <div className="flex justify-between"><span className="muted">Entrega</span><span className="tabular-nums">{dinheiro(taxa)}</span></div>}
@@ -157,6 +191,17 @@ export default function Publico({ slug }: { slug: string }) {
           )}
         </Modal>
       )}
+    </div>
+  )
+}
+
+/** – 3 + : muda a quantidade. No 1, o – vira "tirar" */
+function Qtd({ n, nome, muda }: { n: number; nome: string; muda: (d: number) => void }) {
+  return (
+    <div className="sacola-qtd">
+      <button onClick={() => muda(-1)} aria-label={n === 1 ? `Tirar ${nome}` : `Menos ${nome}`}><Minus size={16} /></button>
+      <span aria-live="polite">{n}</span>
+      <button onClick={() => muda(1)} aria-label={`Mais ${nome}`}><Plus size={16} /></button>
     </div>
   )
 }

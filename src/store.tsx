@@ -1,7 +1,23 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { get, set } from 'idb-keyval'
 import type { Estado } from './tipos'
-import { estadoVazio, ROTULOS_PADRAO } from './presets'
+import { arrumaBlocos, blocosModelo, estadoVazio, novoSite, ROTULOS_PADRAO, seoVazio, temaDe, TIPOS_SITE, type Antigo } from './presets'
+import type { LinkCardapio, Marca, Site } from './tipos'
+
+/** sites salvos. Backups antigos tinham um link só (vira o primeiro cardápio);
+ *  sites de antes dos blocos viram a página modelo do tipo, com o que ela já tinha escrito */
+function sitesDe(x: Partial<Estado> & { link?: LinkCardapio | null }, marca: Marca): Site[] {
+  if (Array.isArray(x.sites) && x.sites.length) {
+    const lista = x.sites.slice(0, 3)
+    return lista.map((s) => {
+      const tipo = s.tipo ?? 'cardapio'
+      const blocos = Array.isArray(s.blocos) && s.blocos.length ? s.blocos : blocosModelo(tipo, { marca, sites: lista as Site[] }, s as unknown as Antigo)
+      return { id: s.id, tipo, nome: s.nome || TIPOS_SITE[tipo].nome, blocos: arrumaBlocos(blocos), whatsFlutuante: s.whatsFlutuante ?? tipo !== 'links', tema: { ...temaDe(marca), ...(s.tema ?? {}) }, logo: s.logo !== undefined ? s.logo : marca.logo, seo: { ...seoVazio(), ...(s.seo ?? {}) }, pub: s.pub ?? null }
+    })
+  }
+  const velho = x.link && typeof x.link.slug === 'string' && typeof x.link.token === 'string' ? x.link : null
+  return [{ ...novoSite('cardapio', [], marca), pub: velho }]
+}
 
 const CHAVE = 'fornada-v1'
 
@@ -19,19 +35,22 @@ export function useEstado() {
 }
 
 /** garante campos novos em backups antigos */
-export function normaliza(x: Partial<Estado> | null | undefined): Estado {
+export function normaliza(x: (Partial<Estado> & { link?: LinkCardapio | null }) | null | undefined): Estado {
   const base = estadoVazio()
   if (!x || typeof x !== 'object') return base
+  const rotulos = { ...ROTULOS_PADRAO, ...(x.marca?.rotulos ?? {}) }
+  if (rotulos.cardapio === 'Cardápio') rotulos.cardapio = ROTULOS_PADRAO.cardapio // nome antigo vira "Meu site"
+  const marca: Marca = { ...base.marca, ...(x.marca ?? {}), rotulos }
   return {
     ...base,
     ...x,
     versao: 1,
-    marca: { ...base.marca, ...(x.marca ?? {}), rotulos: { ...ROTULOS_PADRAO, ...(x.marca?.rotulos ?? {}) } },
+    marca,
     materiais: Array.isArray(x.materiais) ? x.materiais : [],
     produtos: Array.isArray(x.produtos) ? x.produtos.map((p) => ({ ...p, selo: p.selo ?? '', vendePor: p.vendePor ?? 'unidade' })) : [],
     gastos: Array.isArray(x.gastos) ? x.gastos : [],
     encomendas: Array.isArray(x.encomendas) ? x.encomendas : [],
-    link: x.link && typeof x.link.slug === 'string' && typeof x.link.token === 'string' ? x.link : null,
+    sites: sitesDe(x, marca),
   }
 }
 

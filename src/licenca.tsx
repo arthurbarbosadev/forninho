@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { get, set, del } from 'idb-keyval'
 import { ErroSupabase, criarSenhaPeloLink, entrar, rpc, sairDaConta, sessaoGuardada } from './supabase'
-import { ArrowLeft, ArrowRight, CheckCircle2, Download, Eye, EyeOff, LoaderCircle, LockKeyhole, Mail, ShieldCheck, WifiOff } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, Download, Eye, EyeOff, LoaderCircle, ShieldCheck, WifiOff } from 'lucide-react'
 import { hojeISO } from './util'
 import './login.css'
 
@@ -124,43 +124,27 @@ function Login({ pronto }: { pronto: () => void }) {
 
   return (
     <div className="lg-tela">
-      <Filetes />
-      <div className="lg-grade">
-        <section className="lg-painel" aria-hidden="true">
-          <div className="lg-foto" />
-          <img className="lg-mascote" src="/marca/heroi.webp" alt="" />
-          <div className="lg-painel-txt">
-            <span className="lg-marca"><img src="/marca/icone.png" alt="" /> <b>SEU FORNINHO</b></span>
-            <h2 className="lg-h2">Seu negócio <em>sempre quentinho.</em></h2>
-            <p>Encomendas, preços, gastos e o seu cardápio online, tudo num lugar só.</p>
-            <div className="lg-faixa">
-              <div><b>Encomendas</b><span>no dia certo</span></div>
-              <div><b>Preço justo</b><span>sem prejuízo</span></div>
-              <div><b>Cardápio</b><span>com seu link</span></div>
+      <main className="lg-lado">
+        <div className="lg-form">
+          <a className="lg-marca" href={SITE}><img src="/marca/icone.png" alt="" /> Seu Forninho</a>
+          {rota.tela === 'senha' && <CriarSenha tipo={rota.tipo} token={rota.token} liberar={liberar} />}
+          {rota.tela === 'esqueci' && <Esqueci />}
+          {rota.tela === 'entrar' && <Entrar liberar={liberar} />}
+        </div>
+        <p className="lg-rodape"><ShieldCheck size={14} /> Ambiente seguro · © {new Date().getFullYear()} Seu Forninho</p>
+      </main>
+
+      <section className="lg-painel" aria-hidden="true">
+        <div className="lg-cena">
+          <div className="lg-mock">
+            <img className="lg-mockup" src="/login/mockup.webp" alt="" width="960" height="1082" />
+            <div className="lg-aviso">
+              <i className="lg-aviso-ic"><img src="/marca/icone.png" alt="" /></i>
+              <div><b>Pedido novo <small>agora</small></b><span><em>R$ 180,00</em> · pelo seu cardápio</span></div>
             </div>
           </div>
-        </section>
-
-        <main className="lg-lado">
-          <p className="lg-topo">Ainda não tem? <a href={SITE}>Conheça o Seu Forninho <ArrowRight size={15} /></a></p>
-          <div className="lg-form">
-            <div className="lg-capa-cel"><img className="lg-mini" src="/marca/heroi.webp" alt="" /><span className="lg-marca lg-marca-cel"><img src="/marca/icone.png" alt="" /> <b>SEU FORNINHO</b></span></div>
-            {rota.tela === 'senha' && <CriarSenha tipo={rota.tipo} token={rota.token} liberar={liberar} />}
-            {rota.tela === 'esqueci' && <Esqueci />}
-            {rota.tela === 'entrar' && <Entrar liberar={liberar} />}
-          </div>
-          <p className="lg-seguro"><ShieldCheck size={15} /> Ambiente seguro, seus dados protegidos.</p>
-          <p className="lg-rodape">© {new Date().getFullYear()} Seu Forninho · seuforninho.com.br</p>
-        </main>
-      </div>
-    </div>
-  )
-}
-
-function Filetes() {
-  return (
-    <div className="lg-filetes" aria-hidden="true">
-      
+        </div>
+      </section>
     </div>
   )
 }
@@ -169,11 +153,11 @@ function Campo({ icone, children }: { icone: ReactNode; children: ReactNode }) {
   return <div className="lg-campo">{icone}{children}</div>
 }
 
-function CampoSenha({ valor, muda, auto, rotulo, placeholder }: { valor: string; muda: (v: string) => void; auto: string; rotulo: string; placeholder: string }) {
+function CampoSenha({ valor, muda, auto, rotulo, placeholder, extra }: { valor: string; muda: (v: string) => void; auto: string; rotulo: string; placeholder: string; extra?: ReactNode }) {
   const [ver, setVer] = useState(false)
   return (
-    <label className="lg-rotulo">{rotulo}
-      <Campo icone={<LockKeyhole size={19} />}>
+    <label className="lg-rotulo"><span className="lg-rotulo-linha">{rotulo}{extra}</span>
+      <Campo icone={null}>
         <input type={ver ? 'text' : 'password'} autoComplete={auto} placeholder={placeholder} value={valor} onChange={(e) => muda(e.target.value)} required minLength={6} />
         <button type="button" className="lg-olho" onClick={() => setVer(!ver)} aria-label={ver ? 'Esconder senha' : 'Mostrar senha'}>{ver ? <EyeOff size={19} /> : <Eye size={19} />}</button>
       </Campo>
@@ -205,20 +189,22 @@ function Entrar({ liberar }: { liberar: (email: string) => void }) {
 
   return (
     <>
-      <p className="lg-sobre">Sua conta</p>
-      <h1 className="lg-h1">Que bom te ver de novo</h1>
-      <p className="lg-sub">Entre com o e-mail da compra e a sua senha.</p>
+      <h1 className="lg-h1">Entrar na sua conta</h1>
+      <p className="lg-sub">Que bom te ver de novo. Use o e-mail da compra.</p>
       <form onSubmit={enviar} className="lg-campos">
         <label className="lg-rotulo">E-mail
-          <Campo icone={<Mail size={19} />}>
-            <input type="email" inputMode="email" autoComplete="email" placeholder="seuemail@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <Campo icone={null}>
+            <input type="email" inputMode="email" autoComplete="email" placeholder="voce@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </Campo>
         </label>
-        <CampoSenha rotulo="Senha" valor={senha} muda={setSenha} auto="current-password" placeholder="Sua senha" />
-        <div className="lg-linha"><a href="#/esqueci">Esqueci minha senha</a></div>
+        <CampoSenha rotulo="Senha" valor={senha} muda={setSenha} auto="current-password" placeholder="••••••••" extra={<a href="#/esqueci">Esqueci minha senha</a>} />
         <Erro msg={erro} />
-        <button className="lg-botao" disabled={indo}>{indo ? <LoaderCircle className="animate-spin" size={20} /> : <>Entrar no app <ArrowRight size={19} /></>}</button>
+        <button className="lg-botao" disabled={indo}>{indo ? <LoaderCircle className="animate-spin" size={20} /> : 'Entrar'}</button>
       </form>
+      <div className="lg-conta">
+        <p>Ainda não tem uma conta?</p>
+        <a className="lg-botao-2" href={SITE}>Conhecer o Seu Forninho</a>
+      </div>
     </>
   )
 }
@@ -246,7 +232,6 @@ function CriarSenha({ tipo, token, liberar }: { tipo: 'invite' | 'recovery'; tok
 
   return (
     <>
-      <p className="lg-sobre">Seu acesso</p>
       <h1 className="lg-h1">Crie sua senha</h1>
       <p className="lg-sub">Use pelo menos 6 letras ou números. É com ela que você entra no app.</p>
       <form onSubmit={enviar} className="lg-campos">
@@ -289,13 +274,12 @@ function Esqueci() {
 
   return (
     <>
-      <p className="lg-sobre">Recuperar acesso</p>
       <h1 className="lg-h1">Esqueceu a senha?</h1>
       <p className="lg-sub">Digite o e-mail da compra. A gente manda um link pra você criar uma nova.</p>
       <form onSubmit={enviar} className="lg-campos">
         <label className="lg-rotulo">E-mail
-          <Campo icone={<Mail size={19} />}>
-            <input type="email" inputMode="email" autoComplete="email" placeholder="seuemail@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <Campo icone={null}>
+            <input type="email" inputMode="email" autoComplete="email" placeholder="voce@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </Campo>
         </label>
         <Erro msg={erro} />

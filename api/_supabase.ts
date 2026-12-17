@@ -22,6 +22,15 @@ async function chamar(caminho: string, corpo: unknown, chave: string | undefined
   return { ok: r.ok, status: r.status, dados }
 }
 
+/** leitura de tabela com a chave secreta (só o servidor). caminho: "cardapios?select=slug" */
+export async function lerServidor(caminho: string) {
+  if (!URL_BANCO || !SECRETA) throw new Error('config')
+  const { 'content-type': _ct, ...h } = cabecalhos(SECRETA)
+  void _ct
+  const r = await fetch(`${URL_BANCO}/rest/v1/${caminho}`, { headers: h })
+  return { ok: r.ok, status: r.status, dados: r.ok ? ((await r.json()) as unknown) : null }
+}
+
 /** função do banco com a chave secreta (só o servidor) */
 export const rpcServidor = (fn: string, args: Record<string, unknown>) => chamar(`/rest/v1/rpc/${fn}`, args, SECRETA)
 

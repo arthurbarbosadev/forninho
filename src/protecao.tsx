@@ -51,7 +51,7 @@ export function AvisosProtecao() {
 
   if (!mostraInstalar && !mostraBackup) return null
   return (
-    <div className="space-y-3 mb-5">
+    <div className="space-y-3">
       {mostraInstalar && (
         <div className="card p-4 flex gap-3 items-start" style={{ borderColor: 'var(--c)', borderWidth: 2 }}>
           <Smartphone className="tinta-c shrink-0 mt-0.5" size={24} />

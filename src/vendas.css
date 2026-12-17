@@ -360,3 +360,7 @@ img[src^="/marca/"]:not(.marca img) { animation: vivo 3s ease-in-out infinite; t
 .passos > :nth-child(3) img { animation-delay: -2s; }
 .heroi-mascote { animation-duration: 2.4s !important; }
 @media (prefers-reduced-motion: reduce) { img[src^="/marca/"] { animation: none !important; } }
+
+/* headline: sempre 3 linhas no celular */
+.h1-l1 { white-space: nowrap; }
+@media (max-width: 639px) { .h1-abre { font-size: clamp(1.55rem, 7.9vw, 2.45rem); } }

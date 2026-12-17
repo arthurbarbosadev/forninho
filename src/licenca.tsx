@@ -15,7 +15,7 @@ const SEM_INTERNET_ATE = 30 * 864e5 // funciona até 30 dias sem conferir
 let email = ''
 export const emailAtual = () => email
 
-/** sai da conta neste aparelho (os dados do app continuam guardados aqui) */
+/** sai da conta neste aparelho (os dados continuam salvos na conta) */
 export async function sair(todos = false) {
   await sairDaConta(todos)
   await del(CONFERIDO)
@@ -96,7 +96,7 @@ export function Portao({ children }: { children: ReactNode }) {
   if (sit === 'entrar') return <Login pronto={() => { history.replaceState(null, '', '/app'); setSit('liberado') }} />
   if (sit === 'offline') return (
     <Caixa icone={<WifiOff size={30} />} titulo="Conecte na internet">
-      <p className="muted">Faz um tempinho que o app não confere o seu acesso. Ligue a internet e abra de novo. Seus dados continuam guardados aqui.</p>
+      <p className="muted">Faz um tempinho que o app não confere o seu acesso. Ligue a internet e abra de novo. Seus dados continuam salvos na sua conta.</p>
       <button className="btn btn-p w-full" onClick={() => location.reload()}>Tentar de novo</button>
     </Caixa>
   )

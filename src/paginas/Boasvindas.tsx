@@ -111,7 +111,7 @@ export default function Boasvindas() {
             )}
           </div>
         </div>
-        <p className="muted text-center text-sm mt-5">Seus dados ficam só neste aparelho. Ninguém mais vê.</p>
+        <p className="muted text-center text-sm mt-5">Seus dados ficam salvos na sua conta. Ninguém mais vê.</p>
       </div>
     </div>
   )

@@ -140,6 +140,8 @@ export function assinatura(e: Estado, site: Site) {
 /** deixa a foto no tamanho do cardápio. Se já está pequena e leve, vai como está (sem perder qualidade de novo) */
 function reduz(dataUrl: string | null, max: number, q: number, transparente = false): Promise<string | null> {
   if (!dataUrl) return Promise.resolve(null)
+  // já está na nuvem: foi reduzida quando subiu
+  if (!dataUrl.startsWith('data:')) return Promise.resolve(dataUrl)
   return new Promise((ok) => {
     const img = new Image()
     img.onload = () => {

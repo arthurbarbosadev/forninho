@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, ClipboardList, Ellipsis, House, LogOut, Package, Palette, Pin, PinOff, Wallet, type LucideIcon } from 'lucide-react'
-import { useEstado } from './store'
+import { BookOpen, ClipboardList, Cloud, CloudOff, Ellipsis, House, LoaderCircle, LogOut, Package, Palette, Pin, PinOff, Wallet, X, type LucideIcon } from 'lucide-react'
+import { useEstado, useNuvem } from './store'
 import type { Pagina } from './tipos'
 import { FONTES, ICONE_TIPO, aplicarTema } from './marca'
 import Boasvindas from './paginas/Boasvindas'
@@ -37,6 +37,40 @@ function ItemMenu({ icone: I, rotulo, ativo, onClick }: { icone: LucideIcon; rot
       <span className="lateral-icone"><I size={22} /></span>
       <span className="lateral-txt truncate">{rotulo}</span>
     </button>
+  )
+}
+
+const NUVEM = {
+  salvo: { I: Cloud, t: 'Salvo na sua conta', cor: 'var(--muted)' },
+  salvando: { I: LoaderCircle, t: 'Salvando…', cor: 'var(--muted)' },
+  offline: { I: CloudOff, t: 'Sem internet: salvo só neste aparelho', cor: '#b7791f' },
+  erro: { I: CloudOff, t: 'Não consegui salvar na conta. Tentando de novo…', cor: '#c62f2f' },
+} as const
+
+/** mostra se o que ela fez já está salvo na conta */
+function StatusNuvem({ compacto }: { compacto?: boolean }) {
+  const { status } = useNuvem()
+  const { I, t, cor } = NUVEM[status]
+  if (compacto) return <span className="grid place-items-center size-10 shrink-0" style={{ color: cor }} title={t} aria-label={t}><I size={20} className={status === 'salvando' ? 'animate-spin' : ''} /></span>
+  return (
+    <div className="lateral-nuvem" style={{ color: cor }} title={t}>
+      <span className="grid place-items-center w-10 shrink-0"><I size={18} className={status === 'salvando' ? 'animate-spin' : ''} /></span>
+      <span className="lateral-txt text-xs font-bold truncate">{t}</span>
+    </div>
+  )
+}
+
+/** aviso quando os dados mudam por causa de outro aparelho (ou não dá pra salvar) */
+function AvisoNuvem() {
+  const { aviso, fechaAviso } = useNuvem()
+  useEffect(() => { if (!aviso) return; const t = setTimeout(fechaAviso, 8000); return () => clearTimeout(t) }, [aviso, fechaAviso])
+  if (!aviso) return null
+  return (
+    <div className="fixed z-50 left-1/2 -translate-x-1/2 bottom-24 lg:bottom-6 w-[min(30rem,calc(100%-2rem))] card p-3 pl-4 flex items-center gap-3 shadow-xl" role="status">
+      <Cloud size={20} className="tinta-c shrink-0" />
+      <p className="text-sm font-bold flex-1">{aviso}</p>
+      <button className="btn btn-g !min-h-9 !px-2" onClick={fechaAviso} aria-label="Fechar"><X size={17} /></button>
+    </div>
   )
 }
 
@@ -122,8 +156,9 @@ export default function App() {
           </nav>
 
           <div className="flex flex-col gap-1 border-t linha pt-3">
+            <StatusNuvem />
             <ItemMenu icone={icones.personalizar} rotulo={marca.rotulos.personalizar} ativo={pagina === 'personalizar'} onClick={() => vai('personalizar')} />
-            <ItemMenu icone={LogOut} rotulo="Sair da conta" onClick={() => { if (confirm('Sair da conta neste aparelho? Seus dados continuam guardados aqui. Pra voltar, é só entrar com e-mail e senha.')) sair() }} />
+            <ItemMenu icone={LogOut} rotulo="Sair da conta" onClick={() => { if (confirm('Sair da conta neste aparelho? Seus dados ficam salvos na sua conta. Pra voltar, é só entrar com e-mail e senha.')) sair() }} />
           </div>
         </div>
       </aside>
@@ -133,6 +168,7 @@ export default function App() {
         <header className="lg:hidden sticky top-0 z-30 flex items-center gap-3 px-4 py-3 border-b linha" style={{ background: 'color-mix(in oklab, var(--card) 92%, transparent)', backdropFilter: 'blur(10px)' }}>
           <Logo tamanho={40} />
           <div className="titulo font-extrabold text-lg truncate flex-1">{marca.nome || 'Meu negócio'}</div>
+          <StatusNuvem compacto />
           <button className="btn btn-s !min-h-10 !px-3" onClick={() => vai('personalizar')} aria-label="Personalizar"><Palette size={20} /></button>
         </header>
 
@@ -159,6 +195,8 @@ export default function App() {
         </button>
       </nav>
 
+      <AvisoNuvem />
+
       {mais && (
         <div className="fundo-modal lg:hidden" onMouseDown={(e) => e.target === e.currentTarget && setMais(false)}>
           <div className="modal p-4 pb-8 space-y-2">
@@ -171,7 +209,7 @@ export default function App() {
                 </button>
               )
             })}
-            <div className="border-t linha pt-2"><button className="nav-item !text-base !py-4" onClick={() => { if (confirm('Sair da conta neste aparelho? Seus dados continuam guardados aqui. Pra voltar, é só entrar com e-mail e senha.')) sair() }}><LogOut size={22} /> Sair da conta</button></div>
+            <div className="border-t linha pt-2"><button className="nav-item !text-base !py-4" onClick={() => { if (confirm('Sair da conta neste aparelho? Seus dados ficam salvos na sua conta. Pra voltar, é só entrar com e-mail e senha.')) sair() }}><LogOut size={22} /> Sair da conta</button></div>
           </div>
         </div>
       )}

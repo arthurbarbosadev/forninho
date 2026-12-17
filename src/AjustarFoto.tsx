@@ -20,6 +20,8 @@ function paraCanvas(img: CanvasImageSource & { width: number; height: number }):
 function porTag(url: string): Promise<Fonte> {
   return new Promise((ok, erro) => {
     const img = new Image()
+    // foto que já está na nuvem: pede com CORS pra poder recortar de novo
+    if (/^https?:/.test(url)) img.crossOrigin = 'anonymous'
     img.onload = () => ok(paraCanvas(img))
     img.onerror = () => erro(new Error('imagem'))
     img.src = url

@@ -126,7 +126,7 @@ export default function Personalizar({ vai }: { vai: Vai }) {
         <ListaEditavel rotulo="Tipos de gasto" itens={m.catGastos} muda={(l) => set({ catGastos: l })} />
       </Bloco>
 
-      <Bloco icone={ShieldCheck} titulo="Seus dados" sub="Tudo fica salvo só neste aparelho. Baixe uma cópia de segurança de vez em quando, principalmente antes de trocar de celular.">
+      <Bloco icone={ShieldCheck} titulo="Seus dados" sub="Tudo fica salvo na sua conta e aparece igual em qualquer celular ou computador em que você entrar. Se quiser, baixe uma cópia também.">
         <div className="flex flex-wrap gap-2">
           <button className="btn btn-p" onClick={baixarBackup}><Download size={20} /> Baixar cópia de segurança</button>
           {typeof navigator.canShare === 'function' && <button className="btn btn-s" onClick={() => salvarCopia(estado, true)}><Share size={20} /> Mandar pro WhatsApp ou Drive</button>}
@@ -139,7 +139,7 @@ export default function Personalizar({ vai }: { vai: Vai }) {
         </div>
       </Bloco>
 
-      <Bloco icone={UserRound} titulo="Sua conta" sub={`Você entrou com ${emailAtual() || 'seu e-mail'}. Ao sair, seus dados continuam guardados neste aparelho.`}>
+      <Bloco icone={UserRound} titulo="Sua conta" sub={`Você entrou com ${emailAtual() || 'seu e-mail'}. Ao sair, seus dados continuam salvos na sua conta.`}>
         <button className="btn btn-s" onClick={() => { if (confirm('Sair da conta neste aparelho? Pra voltar, é só entrar com e-mail e senha.')) sair() }}><LogOut size={18} /> Sair da conta</button>
         <button className="btn btn-g" onClick={() => { if (confirm('Sair da conta em TODOS os aparelhos (celular, computador...)? Use isso se perdeu o celular ou acha que alguém entrou na sua conta. Os dados de cada aparelho continuam guardados nele.')) sair(true) }}><ShieldCheck size={18} /> Sair de todos os aparelhos</button>
       </Bloco>

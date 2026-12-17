@@ -137,25 +137,12 @@ details[open] { border-color: var(--laranja); }
 
 .heroi-cena { position: relative; width: 100%; max-width: 620px; margin: 0 auto; aspect-ratio: 1 / .92; }
 .heroi-bolha { position: absolute; inset: 10% 0 4% 14%; border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; background: radial-gradient(circle at 35% 30%, #ffd9cf, #f7917c 55%, var(--laranja)); border: 4px solid var(--choco); }
-.janela { background: #fff; border: 3px solid var(--choco); border-radius: 1rem; box-shadow: 0 10px 0 var(--choco), 0 30px 50px -20px rgba(74, 31, 11, .5); overflow: hidden; }
-.janela-barra { display: flex; align-items: center; gap: .35rem; padding: .45rem .7rem; background: var(--creme); border-bottom: 2px solid var(--bege); }
-.janela-barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--bege); }
-.janela-barra i:first-child { background: var(--laranja); }
-.janela-barra span { margin-left: .5rem; flex: 1; background: #fff; border-radius: 99px; padding: .1rem .7rem; font-size: .7rem; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.janela img { display: block; width: 100%; }
-.heroi-janela { position: absolute; right: 0; top: 8%; width: 80%; rotate: 2deg; }
 
 .chip { position: absolute; display: flex; align-items: center; gap: .6rem; background: #fff; border: 3px solid var(--choco); border-radius: 1.1rem; box-shadow: 0 6px 0 var(--choco); padding: .55rem .8rem; z-index: 5; line-height: 1.15; }
 .chip-ic { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.15rem; background: var(--creme); border: 2px solid var(--bege); }
 .chip small { display: block; font-size: .7rem; font-weight: 800; color: var(--muted); }
 .chip b { display: block; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--choco); }
 .chip em { display: block; font-style: normal; font-size: .72rem; font-weight: 700; color: var(--muted); }
-.chip-pedido { right: -1%; bottom: 20%; }
-.chip-lucro { right: 6%; top: -3%; }
-.chip-link { position: absolute; left: 4%; top: 2%; z-index: 5; font-size: .85rem; }
-.mini-barras { display: flex; align-items: flex-end; gap: 3px; height: 22px; margin-top: .3rem; }
-.mini-barras i { width: 9px; border-radius: 3px 3px 0 0; background: var(--bege); }
-.mini-barras i:last-child { background: var(--laranja); }
 
 .pacote { background: #fff; border: 3px solid var(--choco); border-radius: 1.6rem; box-shadow: 0 8px 0 var(--choco); padding: 1.1rem 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; justify-content: center; }
 .pacote-titulo { margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.15rem; color: var(--choco); white-space: nowrap; }
@@ -165,12 +152,9 @@ details[open] { border-color: var(--laranja); }
 
 @media (max-width: 640px) {
   .heroi-cena { aspect-ratio: 1 / 1.05; }
-  .heroi-janela { width: 90%; top: 10%; }
   .chip { padding: .4rem .55rem; gap: .45rem; }
   .chip-ic { width: 30px; height: 30px; font-size: .95rem; }
   .chip b { font-size: .95rem; }
-  .chip-lucro { right: 0; top: 0; }
-  .chip-link { display: none; }
 }
 
 
@@ -248,18 +232,6 @@ details[open] { border-color: var(--laranja); }
 .mst-qr { width: 46px; height: 46px; border-radius: .35rem; background: #fff; padding: 4px; background-image: repeating-linear-gradient(90deg, var(--choco) 0 4px, transparent 4px 8px), repeating-linear-gradient(0deg, var(--choco) 0 4px, transparent 4px 8px); background-clip: content-box; background-blend-mode: multiply; }
 
 
-/* ================= abertura: celular real + Forninho oficial ================= */
-.heroi-cel { position: absolute; left: 20%; bottom: 0; width: 37%; max-width: 230px; rotate: -4deg; z-index: 3; }
-.heroi-mascote { position: absolute; left: -3%; bottom: -3%; width: 33%; max-width: 210px; height: auto; z-index: 4; filter: drop-shadow(0 14px 18px rgba(51, 32, 27, .3)); }
-.pacote { position: relative; }
-.pacote-mascote { position: absolute; left: -14px; top: -46px; width: 86px; rotate: -8deg; filter: drop-shadow(0 6px 8px rgba(51, 32, 27, .25)); }
-@media (max-width: 640px) {
-  .heroi-cel { left: 24%; width: 42%; }
-  .heroi-mascote { width: 36%; }
-  .pacote { padding-top: 1.6rem; }
-  .pacote-mascote { width: 64px; top: -34px; left: -6px; }
-}
-
 /* ================= modelos (carrossel) ================= */
 .modelos-topo { display: flex; align-items: center; gap: 1.5rem; }
 .modelos-mascote { width: 150px; flex: none; filter: drop-shadow(0 10px 14px rgba(51, 32, 27, .25)); }
@@ -285,19 +257,6 @@ details[open] { border-color: var(--laranja); }
 
 .modelos-recursos { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; list-style: none; padding: 0; margin: 2rem 0 0; }
 .modelos-recursos li { background: #fff; border: 2px solid var(--bege); border-radius: 99px; padding: .4rem .95rem; font-weight: 800; color: var(--choco); font-size: .95rem; }
-
-/* abertura v3: dois celulares reais + Forninho grande */
-.heroi-cena .heroi-cel { left: 27%; top: 4%; bottom: auto; width: 40%; max-width: 250px; rotate: -5deg; z-index: 3; }
-.heroi-cel2 { position: absolute; right: 3%; top: 13%; width: 36%; max-width: 225px; rotate: 6deg; z-index: 2; }
-.heroi-cena .heroi-mascote { left: -4%; bottom: -5%; width: 42%; max-width: 260px; }
-.heroi-cena .chip-lucro { right: -2%; top: 2%; }
-.heroi-cena .chip-pedido { right: -3%; bottom: 8%; }
-.heroi-cena .chip-link { left: 0; top: 0; }
-@media (max-width: 640px) {
-  .heroi-cena .heroi-cel { left: 24%; width: 44%; }
-  .heroi-cel2 { width: 38%; right: 1%; }
-  .heroi-cena .heroi-mascote { width: 40%; }
-}
 
 /* ================= um Forninho pra cada negócio ================= */
 .cozinha { flex: none; width: 168px; scroll-snap-align: start; position: relative; background: radial-gradient(circle at 50% 38%, #fff 0 30%, var(--tom, var(--creme)) 72%); border: 3px solid var(--choco); border-radius: 1.6rem; box-shadow: 0 6px 0 var(--choco); padding: 1rem .7rem .9rem; text-align: center; transition: transform .18s; }
@@ -331,4 +290,21 @@ details[open] { border-color: var(--laranja); }
   .cozinhas { overflow-x: auto; -webkit-mask: none; mask: none; }
   .cozinhas-trilho { animation: none; }
   .cozinhas-trilho .cozinha[aria-hidden] { display: none; }
+}
+
+/* ================= abertura: dois celulares lado a lado ================= */
+.heroi-cena { aspect-ratio: 1 / .9; margin-bottom: 3rem; }
+.heroi-cena .celular { position: absolute; width: 38%; max-width: 236px; }
+.heroi-cel { left: 14%; top: 2%; rotate: -4deg; z-index: 3; }
+.heroi-cel2 { right: 6%; top: 9%; rotate: 4deg; z-index: 2; }
+.heroi-mascote { position: absolute; left: -7%; bottom: -4%; width: 25%; max-width: 160px; height: auto; z-index: 4; filter: drop-shadow(0 12px 16px rgba(51, 32, 27, .3)); }
+.heroi-cena .chip-pedido { right: 3%; bottom: -9%; z-index: 5; }
+@media (max-width: 640px) {
+  .heroi-cena { aspect-ratio: auto; height: auto; display: flex; flex-direction: column; align-items: center; padding: .5rem 0 0; }
+  .heroi-bolha { inset: 4% 6% 18% 6%; }
+  .heroi-cel2 { display: none; }
+  .heroi-cena .heroi-cel { position: relative; left: auto; top: auto; width: 50%; max-width: 210px; rotate: -3deg; }
+  .heroi-mascote { left: 2%; bottom: 16%; width: 27%; }
+  .heroi-cena { margin-bottom: 0; }
+  .heroi-cena .chip-pedido { position: relative; right: auto; bottom: auto; margin-top: 1.1rem; }
 }

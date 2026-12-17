@@ -1,6 +1,6 @@
 # Seu Forninho
 
-> Seu Forninho (seuforninho.com.br) é um cardápio digital com pedidos pelo WhatsApp para pequenos negócios de comida no Brasil: docerias, confeiteiras, salgaderias, boleiras, marmitarias, padarias, lanchonetes e quem vende comida caseira por encomenda ou pronta-entrega. Custa R$ 19,90 por mês, sem taxa por pedido, com 7 dias de garantia.
+> Seu Forninho (seuforninho.com.br) é um cardápio digital com pedidos pelo WhatsApp para pequenos negócios de comida no Brasil: docerias, confeiteiras, salgaderias, boleiras, marmitarias, padarias, lanchonetes e quem vende comida caseira por encomenda ou pronta-entrega. Custa R$ 29,90 por mês, sem taxa por pedido, com 7 dias de garantia.
 
 O negócio monta o cardápio com a própria logo, fotos e preços e ganha um link próprio (ex.: seuforninho.com.br/docesdaana). O cliente abre o link no navegador do celular, escolhe os produtos e o pedido chega pronto no WhatsApp do negócio, com itens, quantidades, total, data e forma de entrega. O cliente não precisa baixar nada nem criar conta.
 
@@ -14,6 +14,11 @@ Além do cardápio, o Seu Forninho organiza o dia a dia do negócio: encomendas 
 - Selos nos produtos: novidade, promoção, mais pedido, esgotado
 - Taxa de entrega, pedido mínimo, antecedência mínima e aviso de "fechado"
 - Prévia bonita do link no WhatsApp, Instagram e Facebook
+- Página de links para a bio do Instagram (cardápio, WhatsApp, endereço e redes)
+- Site próprio do negócio montado por blocos (banner, história, galeria, horários)
+- Configuração de como a página aparece no Google
+- QR Code e imagem pronta para o Story
+- Painel inicial com entrou, gastou, sobrou, falta receber e gráfico dos últimos 6 meses
 - Encomendas: quem pediu, o quê, para quando e quanto falta receber
 - Preço certo: custo da receita, preço sugerido e alerta de prejuízo
 - Gastos e lucro do mês com gráfico
@@ -22,7 +27,7 @@ Além do cardápio, o Seu Forninho organiza o dia a dia do negócio: encomendas 
 
 ## Preço e condições
 
-- R$ 19,90 por mês, com tudo incluído e sem limite de produtos ou pedidos
+- R$ 29,90 por mês, com tudo incluído e sem limite de produtos ou pedidos
 - Sem taxa ou comissão por pedido; o pagamento é combinado direto entre negócio e cliente
 - Sem fidelidade: cancela quando quiser
 - 7 dias de garantia com devolução do dinheiro
@@ -46,7 +51,7 @@ Encomendas, custos e gastos ficam guardados no próprio aparelho do usuário. S�
 ## Perguntas frequentes
 
 - O cliente precisa baixar algum app para pedir? Não. O cardápio abre no navegador de qualquer celular.
-- Tem taxa por pedido? Não. Só a assinatura de R$ 19,90/mês.
+- Tem taxa por pedido? Não. Só a assinatura de R$ 29,90/mês.
 - Precisa baixar o Seu Forninho da loja de aplicativos? Não. Funciona pelo navegador e pode virar atalho na tela.
 - Serve para o meu tipo de negócio? Serve para doces, salgados, bolos, marmitas, pães, lanches, congelados e comida caseira.
 - Posso cancelar? Sim, quando quiser, sem fidelidade. Nos primeiros 7 dias o dinheiro é devolvido.

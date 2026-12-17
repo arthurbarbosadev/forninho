@@ -67,10 +67,6 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Nunito
 .adesivo { position: absolute; width: 38%; max-width: 150px; filter: drop-shadow(0 8px 12px rgba(74, 31, 11, .25)); }
 
 /* cozinhas */
-.cozinha { background: var(--card); border: 3px solid var(--choco); border-radius: 1.6rem; box-shadow: 0 6px 0 var(--choco); padding: 1.1rem .8rem 1rem; text-align: center; transition: transform .15s; }
-.cozinha:hover { transform: translateY(-5px) rotate(-1deg); }
-.cozinha img { height: 150px; margin: 0 auto; object-fit: contain; }
-.cozinha p { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.15rem; margin-top: .5rem; color: var(--choco); }
 
 /* preço */
 .preco { background: var(--choco); color: var(--creme); border-radius: 2rem; border: 4px solid var(--choco); box-shadow: 0 10px 0 #2a1004, 0 30px 60px -20px rgba(74, 31, 11, .6); position: relative; }
@@ -132,3 +128,207 @@ details[open] { border-color: var(--laranja); }
 .barra-cta p { margin: 0; line-height: 1.1; font-weight: 800; color: var(--choco); font-size: .85rem; }
 .barra-cta p b { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; color: var(--laranja); display: block; }
 @media (min-width: 768px) { .barra-cta { display: none; } }
+
+/* ================= página nova: abertura ================= */
+.heroi2 { position: relative; overflow: hidden; background: radial-gradient(1100px 520px at 85% 10%, #ffe2d9 0%, transparent 60%), var(--bg); }
+.sublinha { background: linear-gradient(transparent 68%, #ffd0c2 68% 92%, transparent 92%); padding: 0 .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.garantias { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; list-style: none; padding: 0; margin-left: 0; font-weight: 800; color: var(--choco); font-size: .95rem; }
+.garantias li { white-space: nowrap; }
+
+.heroi-cena { position: relative; width: 100%; max-width: 620px; margin: 0 auto; aspect-ratio: 1 / .92; }
+.heroi-bolha { position: absolute; inset: 10% 0 4% 14%; border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; background: radial-gradient(circle at 35% 30%, #ffd9cf, #f7917c 55%, var(--laranja)); border: 4px solid var(--choco); }
+.janela { background: #fff; border: 3px solid var(--choco); border-radius: 1rem; box-shadow: 0 10px 0 var(--choco), 0 30px 50px -20px rgba(74, 31, 11, .5); overflow: hidden; }
+.janela-barra { display: flex; align-items: center; gap: .35rem; padding: .45rem .7rem; background: var(--creme); border-bottom: 2px solid var(--bege); }
+.janela-barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--bege); }
+.janela-barra i:first-child { background: var(--laranja); }
+.janela-barra span { margin-left: .5rem; flex: 1; background: #fff; border-radius: 99px; padding: .1rem .7rem; font-size: .7rem; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.janela img { display: block; width: 100%; }
+.heroi-janela { position: absolute; right: 0; top: 8%; width: 80%; rotate: 2deg; }
+
+.chip { position: absolute; display: flex; align-items: center; gap: .6rem; background: #fff; border: 3px solid var(--choco); border-radius: 1.1rem; box-shadow: 0 6px 0 var(--choco); padding: .55rem .8rem; z-index: 5; line-height: 1.15; }
+.chip-ic { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.15rem; background: var(--creme); border: 2px solid var(--bege); }
+.chip small { display: block; font-size: .7rem; font-weight: 800; color: var(--muted); }
+.chip b { display: block; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--choco); }
+.chip em { display: block; font-style: normal; font-size: .72rem; font-weight: 700; color: var(--muted); }
+.chip-pedido { right: -1%; bottom: 20%; }
+.chip-lucro { right: 6%; top: -3%; }
+.chip-link { position: absolute; left: 4%; top: 2%; z-index: 5; font-size: .85rem; }
+.mini-barras { display: flex; align-items: flex-end; gap: 3px; height: 22px; margin-top: .3rem; }
+.mini-barras i { width: 9px; border-radius: 3px 3px 0 0; background: var(--bege); }
+.mini-barras i:last-child { background: var(--laranja); }
+
+.pacote { background: #fff; border: 3px solid var(--choco); border-radius: 1.6rem; box-shadow: 0 8px 0 var(--choco); padding: 1.1rem 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; justify-content: center; }
+.pacote-titulo { margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.15rem; color: var(--choco); white-space: nowrap; }
+.pacote-titulo b { color: var(--laranja); }
+.pacote ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; justify-content: center; }
+.pacote li { display: inline-flex; align-items: center; gap: .4rem; background: var(--creme); border: 2px solid var(--bege); border-radius: 99px; padding: .35rem .85rem; font-weight: 800; color: var(--choco); font-size: .95rem; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .heroi-cena { aspect-ratio: 1 / 1.05; }
+  .heroi-janela { width: 90%; top: 10%; }
+  .chip { padding: .4rem .55rem; gap: .45rem; }
+  .chip-ic { width: 30px; height: 30px; font-size: .95rem; }
+  .chip b { font-size: .95rem; }
+  .chip-lucro { right: 0; top: 0; }
+  .chip-link { display: none; }
+}
+
+
+/* ================= tudo que vem junto (bento) ================= */
+.bento { display: grid; gap: 1.2rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .bento { grid-template-columns: repeat(3, 1fr); } .b-largo { grid-column: span 2; grid-row: span 2; } }
+@media (min-width: 768px) and (max-width: 1023px) { .b-largo { grid-column: span 2; } }
+.b-card { background: #fff; border: 3px solid var(--choco); border-radius: 1.6rem; box-shadow: 0 7px 0 var(--choco); padding: 1.1rem 1.2rem 1.4rem; display: flex; flex-direction: column; }
+.b-card h3 { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--choco); margin: 1rem 0 0; }
+.b-card p { margin: .35rem 0 0; color: var(--muted); font-size: 1rem; line-height: 1.45; }
+.b-vis { background: var(--creme); border: 2px solid var(--bege); border-radius: 1.1rem; height: 190px; display: grid; place-items: center; overflow: hidden; padding: .8rem; }
+.b-largo .b-vis { height: auto; flex: 1; min-height: 300px; }
+.b-vis-print { display: flex; align-items: center; justify-content: center; gap: 1.2rem; padding: 1.2rem; }
+.b-cel { width: 44%; max-width: 250px; rotate: -2deg; }
+
+
+
+/* google */
+.mock-google { width: 230px; display: flex; flex-direction: column; gap: .5rem; }
+.mg-busca { background: #fff; border: 2px solid var(--bege); border-radius: 99px; padding: .35rem .7rem; font-size: .72rem; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mg-res { background: #fff; border-radius: .7rem; padding: .55rem .7rem; border: 2px solid var(--choco); box-shadow: 0 4px 0 var(--choco); }
+.mg-res small { display: block; font-size: .62rem; color: #4d5156; }
+.mg-res b { display: block; font-size: .82rem; color: #1a0dab; font-weight: 700; margin-top: .1rem; }
+.mg-res span { display: block; font-size: .66rem; color: #4d5156; line-height: 1.35; margin-top: .15rem; }
+
+/* gráfico do painel */
+.mock-graf { flex: 1; max-width: 300px; background: #fff; border: 2px solid var(--choco); border-radius: 1rem; box-shadow: 0 5px 0 var(--choco); padding: .9rem; }
+.mock-graf p { margin: 0 0 .7rem; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: .9rem; color: var(--choco); }
+.mg-barras { display: flex; align-items: flex-end; justify-content: space-between; height: 140px; gap: .4rem; border-bottom: 2px solid var(--line); }
+.mg-barras > div { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 3px; position: relative; }
+.mg-barras i, .mg-barras u { display: block; width: 40%; border-radius: 4px 4px 0 0; }
+.mg-barras i { background: var(--laranja); }
+.mg-barras u { background: var(--bege); }
+.mg-barras small { position: absolute; bottom: -1.3rem; font-size: .65rem; font-weight: 800; color: var(--muted); }
+.mg-leg { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .72rem; font-weight: 800; color: var(--muted); }
+.mg-leg i, .mg-leg u { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: .25rem; vertical-align: -1px; }
+.mg-leg i { background: var(--laranja); }
+.mg-leg u { background: var(--bege); }
+@media (max-width: 520px) { .b-vis-print { flex-direction: column; } .b-cel { width: 60%; } .mock-graf { width: 100%; } }
+
+/* encomendas */
+.mock-lista { width: 100%; max-width: 250px; display: flex; flex-direction: column; gap: .4rem; }
+.mock-lista > div { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem; background: #fff; border: 2px solid var(--bege); border-radius: .7rem; padding: .4rem .55rem; font-size: .7rem; }
+.mock-lista b { color: var(--choco); font-weight: 800; white-space: nowrap; }
+.mock-lista span { color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mock-lista em { font-style: normal; font-weight: 800; border-radius: 99px; padding: .1rem .45rem; background: var(--creme); color: var(--caramelo); white-space: nowrap; }
+.mock-lista em.ok { background: #dbeafe; color: #1e4fa3; }
+.mock-lista em.sinal { background: #dcfce7; color: #166534; }
+
+/* planilha de custo */
+.mock-plan { width: 100%; max-width: 260px; background: #fff; border: 2px solid var(--choco); border-radius: .7rem; overflow: hidden; font-size: .68rem; font-weight: 700; color: var(--choco); }
+.mock-plan > div { display: grid; grid-template-columns: 1.6fr .8fr .9fr; border-bottom: 1.5px solid var(--line); }
+.mock-plan > div > span { padding: .32rem .45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mock-plan > div > span + span { border-left: 1.5px solid var(--line); text-align: right; }
+.mp-cab { background: var(--creme); color: var(--caramelo); font-weight: 800; }
+.mp-total { background: var(--laranja); color: #fff; font-weight: 800; border-bottom: 0 !important; }
+.mp-total span + span { border-left-color: transparent !important; }
+
+/* gastos */
+.mock-gastos { display: flex; align-items: center; gap: 1rem; }
+.mgs-rosca { width: 110px; height: 110px; border-radius: 50%; background: conic-gradient(var(--laranja) 0 55%, #f7b267 55% 80%, #7d6159 80% 100%); border: 3px solid var(--choco); mask: radial-gradient(circle, transparent 38%, #000 39%); -webkit-mask: radial-gradient(circle, transparent 38%, #000 39%); }
+.mock-gastos ul { list-style: none; margin: 0; padding: 0; font-size: .78rem; font-weight: 800; color: var(--choco); display: grid; gap: .35rem; }
+.mock-gastos i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; }
+
+
+/* preço em grupos */
+.preco-grupo { margin: 1.6rem 0 .6rem; text-align: left; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dourado); opacity: .85; }
+
+/* divulgação */
+.mock-story { display: grid; place-items: center; }
+.mst-tela { width: 96px; aspect-ratio: 9 / 16; border-radius: .9rem; border: 3px solid var(--choco); background: linear-gradient(160deg, #f7917c, var(--laranja)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; color: #fff; text-align: center; padding: .4rem; rotate: -3deg; box-shadow: 0 5px 0 var(--choco); }
+.mst-tela b { font-family: 'Fredoka', sans-serif; font-size: .75rem; line-height: 1.1; }
+.mst-tela span { font-size: .55rem; font-weight: 800; }
+.mst-qr { width: 46px; height: 46px; border-radius: .35rem; background: #fff; padding: 4px; background-image: repeating-linear-gradient(90deg, var(--choco) 0 4px, transparent 4px 8px), repeating-linear-gradient(0deg, var(--choco) 0 4px, transparent 4px 8px); background-clip: content-box; background-blend-mode: multiply; }
+
+
+/* ================= abertura: celular real + Forninho oficial ================= */
+.heroi-cel { position: absolute; left: 20%; bottom: 0; width: 37%; max-width: 230px; rotate: -4deg; z-index: 3; }
+.heroi-mascote { position: absolute; left: -3%; bottom: -3%; width: 33%; max-width: 210px; height: auto; z-index: 4; filter: drop-shadow(0 14px 18px rgba(51, 32, 27, .3)); }
+.pacote { position: relative; }
+.pacote-mascote { position: absolute; left: -14px; top: -46px; width: 86px; rotate: -8deg; filter: drop-shadow(0 6px 8px rgba(51, 32, 27, .25)); }
+@media (max-width: 640px) {
+  .heroi-cel { left: 24%; width: 42%; }
+  .heroi-mascote { width: 36%; }
+  .pacote { padding-top: 1.6rem; }
+  .pacote-mascote { width: 64px; top: -34px; left: -6px; }
+}
+
+/* ================= modelos (carrossel) ================= */
+.modelos-topo { display: flex; align-items: center; gap: 1.5rem; }
+.modelos-mascote { width: 150px; flex: none; filter: drop-shadow(0 10px 14px rgba(51, 32, 27, .25)); }
+@media (max-width: 640px) { .modelos-topo { flex-direction: column; text-align: center; gap: .5rem; } .modelos-topo p { margin-inline: auto; } .modelos-mascote { width: 110px; } }
+
+.carrossel { position: relative; margin-top: 2.5rem; }
+.carrossel-trilho { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem)); padding: 1rem max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem)) 2rem; scrollbar-width: none; overscroll-behavior-x: contain; }
+.carrossel-trilho::-webkit-scrollbar { display: none; }
+.carrossel-trilho:focus-visible { outline: 3px solid var(--laranja); outline-offset: -3px; }
+.modelo { flex: none; width: 250px; margin: 0; scroll-snap-align: start; text-align: center; transition: transform .2s; }
+.modelo:nth-child(odd) { rotate: -1.5deg; }
+.modelo:nth-child(even) { rotate: 1.5deg; translate: 0 14px; }
+.modelo:hover { transform: translateY(-6px); }
+.modelo figcaption { margin-top: 1rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.modelo figcaption b { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.15rem; color: var(--choco); }
+.modelo-tipo { display: inline-block; background: var(--creme); border: 2px solid var(--bege); color: var(--caramelo); border-radius: 99px; padding: .15rem .7rem; font-size: .82rem; font-weight: 800; }
+@media (max-width: 640px) { .modelo { width: 72vw; max-width: 260px; } }
+
+.carrossel-setas { display: flex; justify-content: center; gap: .8rem; margin-top: .3rem; }
+.carrossel-setas button { width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--choco); background: #fff; color: var(--choco); font-family: 'Fredoka', sans-serif; font-size: 1.8rem; line-height: 1; box-shadow: 0 4px 0 var(--choco); cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.carrossel-setas button:hover { background: var(--creme); transform: translateY(-2px); box-shadow: 0 6px 0 var(--choco); }
+.carrossel-setas button:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--choco); }
+
+.modelos-recursos { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; list-style: none; padding: 0; margin: 2rem 0 0; }
+.modelos-recursos li { background: #fff; border: 2px solid var(--bege); border-radius: 99px; padding: .4rem .95rem; font-weight: 800; color: var(--choco); font-size: .95rem; }
+
+/* abertura v3: dois celulares reais + Forninho grande */
+.heroi-cena .heroi-cel { left: 27%; top: 4%; bottom: auto; width: 40%; max-width: 250px; rotate: -5deg; z-index: 3; }
+.heroi-cel2 { position: absolute; right: 3%; top: 13%; width: 36%; max-width: 225px; rotate: 6deg; z-index: 2; }
+.heroi-cena .heroi-mascote { left: -4%; bottom: -5%; width: 42%; max-width: 260px; }
+.heroi-cena .chip-lucro { right: -2%; top: 2%; }
+.heroi-cena .chip-pedido { right: -3%; bottom: 8%; }
+.heroi-cena .chip-link { left: 0; top: 0; }
+@media (max-width: 640px) {
+  .heroi-cena .heroi-cel { left: 24%; width: 44%; }
+  .heroi-cel2 { width: 38%; right: 1%; }
+  .heroi-cena .heroi-mascote { width: 40%; }
+}
+
+/* ================= um Forninho pra cada negócio ================= */
+.cozinha { flex: none; width: 168px; scroll-snap-align: start; position: relative; background: radial-gradient(circle at 50% 38%, #fff 0 30%, var(--tom, var(--creme)) 72%); border: 3px solid var(--choco); border-radius: 1.6rem; box-shadow: 0 6px 0 var(--choco); padding: 1rem .7rem .9rem; text-align: center; transition: transform .18s; }
+.cozinha:nth-child(odd) { rotate: -2deg; }
+.cozinha:nth-child(even) { rotate: 2deg; translate: 0 10px; }
+.cozinha:hover { transform: translateY(-6px) scale(1.03); }
+.cozinha img { height: 150px; width: 100%; margin: 0 auto; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(51, 32, 27, .18)); }
+.cozinha p { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.05rem; line-height: 1.15; margin: .5rem 0 0; color: var(--choco); min-height: 2.3em; display: grid; place-items: center; }
+
+/* ================= celular: passos e recursos deslizam pro lado ================= */
+@media (max-width: 767px) {
+  .passos, .bento { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -1.25rem; padding: 1.6rem 1.25rem 1.4rem; scroll-padding-inline: 1.25rem; }
+  .passos::-webkit-scrollbar, .bento::-webkit-scrollbar { display: none; }
+  .passos > *, .bento > * { flex: none; width: 78vw; max-width: 320px; scroll-snap-align: start; }
+  .passos { margin-top: 1.5rem; }
+  .bento { align-items: flex-start; }
+  .bento .b-largo .b-vis { min-height: 0; }
+  .bento .b-vis-print { flex-direction: row; gap: .6rem; padding: .8rem; }
+  .bento .b-cel { width: 46%; }
+  .bento .mock-graf { padding: .6rem; }
+  .bento .mg-barras { height: 90px; }
+}
+
+/* fileira dos negócios andando sozinha (os 6 se repetem uma vez pra emendar o loop) */
+.cozinhas { margin-top: 2.5rem; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.cozinhas-trilho { display: flex; width: max-content; padding: .9rem 0 1.8rem; animation: corre 38s linear infinite; }
+.cozinhas-trilho .cozinha { margin-right: 1.1rem; scroll-snap-align: none; }
+.cozinhas:hover .cozinhas-trilho, .cozinhas:active .cozinhas-trilho { animation-play-state: paused; }
+@media (max-width: 640px) { .cozinhas-trilho { animation-duration: 28s; } .cozinhas-trilho .cozinha { width: 150px; } .cozinhas-trilho .cozinha img { height: 130px; } }
+@media (prefers-reduced-motion: reduce) {
+  .cozinhas { overflow-x: auto; -webkit-mask: none; mask: none; }
+  .cozinhas-trilho { animation: none; }
+  .cozinhas-trilho .cozinha[aria-hidden] { display: none; }
+}

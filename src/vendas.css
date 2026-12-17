@@ -314,3 +314,15 @@ details[open] { border-color: var(--laranja); }
 .b-card { padding: .7rem .7rem 1.4rem; }
 .b-card h3, .b-card p { padding-inline: .5rem; }
 .b-foto { display: block; width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover; border-radius: 1.1rem; border: 2px solid var(--bege); background: var(--creme); }
+
+/* ================= abertura: mockup notebook + celular ================= */
+.heroi-cena2 { aspect-ratio: auto; max-width: 700px; margin: 0 auto; padding: 1rem 0 2.5rem; display: block; }
+.heroi-cena2 .heroi-bolha { inset: 2% -8% 4% 14%; }
+.heroi-mock { position: relative; z-index: 2; display: block; width: 122%; max-width: none; height: auto; margin-left: -4%; filter: drop-shadow(0 30px 40px rgba(74, 31, 11, .22)); }
+.heroi-cena2 .heroi-mascote { left: -10%; bottom: -4%; width: 34%; max-width: 250px; z-index: 4; }
+@media (max-width: 1023px) { .heroi-mock { width: 100%; margin-left: 0; } }
+@media (max-width: 640px) {
+  .heroi-cena2 { display: block; padding: .5rem 0 1.5rem; }
+  .heroi-cena2 .heroi-bolha { inset: 2% 0 8% 8%; }
+  .heroi-cena2 .heroi-mascote { left: -3%; bottom: -4%; width: 34%; }
+}

@@ -1,55 +1,69 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { get, set, del } from 'idb-keyval'
+import { ErroSupabase, criarSenhaPeloLink, entrar, rpc, sairDaConta, sessaoGuardada } from './supabase'
 import { ArrowLeft, ArrowRight, CheckCircle2, Download, Eye, EyeOff, LoaderCircle, LockKeyhole, Mail, ShieldCheck, WifiOff } from 'lucide-react'
 import { hojeISO } from './util'
 import './login.css'
 
 /** página de vendas (mesmo endereço do app) */
 export const SITE = location.origin + '/'
-const CHAVE = 'fornada-licenca'
+const ANTIGA = 'fornada-licenca' // login antigo (antes do Supabase Auth)
+const CONFERIDO = 'forninho-licenca-conferida'
 const CONFERIR_A_CADA = 3 * 864e5 // 3 dias
 const SEM_INTERNET_ATE = 30 * 864e5 // funciona até 30 dias sem conferir
 
-export type Licenca = { email: string; aparelho: string; conferidoEm: number }
-
-let atual: Licenca | null = null
-/** usado pra publicar o cardápio (o servidor confere de novo) */
-export const licencaAtual = () => (atual ? { email: atual.email, aparelho: atual.aparelho } : null)
-export const emailAtual = () => atual?.email ?? ''
+let email = ''
+export const emailAtual = () => email
 
 /** sai da conta neste aparelho (os dados do app continuam guardados aqui) */
-export async function sair() {
-  await del(CHAVE)
-  atual = null
+export async function sair(todos = false) {
+  await sairDaConta(todos)
+  await del(CONFERIDO)
+  await del(ANTIGA)
   location.reload()
 }
 
-function novoAparelho() {
-  const b = new Uint8Array(32)
-  crypto.getRandomValues(b)
-  return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('')
+const MENSAGENS: Record<string, string> = {
+  invalid_credentials: 'E-mail ou senha não conferem. Ainda não criou sua senha? Toque em “Esqueci minha senha”.',
+  email_not_confirmed: 'Você ainda não criou sua senha. Toque em “Esqueci minha senha” que a gente manda o link.',
+  over_request_rate_limit: 'Muitas tentativas. Espere alguns minutos e tente de novo.',
+  over_email_send_rate_limit: 'Muitas tentativas. Espere alguns minutos e tente de novo.',
+  otp_expired: 'Esse link já foi usado ou venceu. Peça um novo em “Esqueci minha senha”.',
+  weak_password: 'Essa senha é fraca demais. Use pelo menos 6 letras ou números.',
+  same_password: 'Essa já é a sua senha. Pode entrar com ela normalmente.',
+  sem_internet: 'Sem internet. Conecte e tente de novo.',
+  bloqueada: 'Essa compra foi cancelada ou reembolsada.',
+  sem_licenca: 'Não achamos uma compra ativa pra esse e-mail. Confira se é o mesmo e-mail que você usou pra pagar.',
 }
-async function meuAparelho() {
-  const a = (await get<string>('fornada-aparelho')) || novoAparelho()
-  await set('fornada-aparelho', a)
-  return a
+const mensagem = (e: unknown) => {
+  const c = e instanceof ErroSupabase ? e.codigo : (e as Error)?.message
+  if (e instanceof ErroSupabase && e.status === 429) return MENSAGENS.over_request_rate_limit
+  if (e instanceof ErroSupabase && e.status === 403 && /otp|token|expired|invalid/i.test(c)) return MENSAGENS.otp_expired
+  return MENSAGENS[c] ?? 'Não deu certo. Tente de novo.'
 }
 
-type Resposta = { status: string; mensagem?: string; email?: string }
-async function chamar(url: string, corpo: object): Promise<Resposta> {
+/** depois de entrar: só libera com compra ativa */
+async function conferirCompra() {
+  const st = await rpc<string>('minha_licenca')
+  if (st !== 'ativa') { await sairDaConta(); throw new Error(st) }
+  await set(CONFERIDO, Date.now())
+}
+
+async function chamar(url: string, corpo: object): Promise<{ status: string }> {
   const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) })
   return r.json()
 }
 
 type Situacao = 'carregando' | 'entrar' | 'liberado' | 'bloqueado' | 'offline'
 
-/** lê #/senha/<token> ou #/esqueci */
+/** lê #/senha/<tipo>/<token>, #/esqueci ou o login */
 function rotaLogin() {
   const h = location.hash
-  const m = h.match(/^#\/senha\/([a-f0-9]{64})$/)
-  if (m) return { tela: 'senha' as const, token: m[1] }
-  if (h === '#/esqueci') return { tela: 'esqueci' as const, token: '' }
-  return { tela: 'entrar' as const, token: '' }
+  const m = h.match(/^#\/senha\/(invite|recovery)\/([a-f0-9]{40,128})$/)
+  if (m) return { tela: 'senha' as const, tipo: m[1] as 'invite' | 'recovery', token: m[2] }
+  // link do sistema antigo: pede um novo
+  if (h === '#/esqueci' || /^#\/senha\//.test(h)) return { tela: 'esqueci' as const, tipo: 'recovery' as const, token: '' }
+  return { tela: 'entrar' as const, tipo: 'recovery' as const, token: '' }
 }
 
 export function Portao({ children }: { children: ReactNode }) {
@@ -60,17 +74,18 @@ export function Portao({ children }: { children: ReactNode }) {
     ;(async () => {
       // link de criar senha sempre abre a tela de senha, mesmo já logado
       if (rotaLogin().tela === 'senha') { setSit('entrar'); return }
-      const l = (await get<Licenca>(CHAVE)) ?? null
-      if (!l?.email) { setSit('entrar'); return }
-      atual = l
-      const velho = Date.now() - l.conferidoEm
+      const sessao = await sessaoGuardada()
+      if (!sessao) { setSit('entrar'); return }
+      email = sessao.email
+      const velho = Date.now() - ((await get<number>(CONFERIDO)) ?? 0)
       if (velho < CONFERIR_A_CADA) { setSit('liberado'); return }
       try {
-        const r = await chamar('/api/licenca', { email: l.email, aparelho: l.aparelho })
-        if (r.status === 'ok') { atual = { ...l, conferidoEm: Date.now() }; await set(CHAVE, atual); setSit('liberado') }
-        else if (r.status === 'bloqueada' || r.status === 'nao_encontrado' || r.status === 'limite') { setAviso(r.mensagem ?? ''); setSit('bloqueado') }
-        else setSit(velho < SEM_INTERNET_ATE ? 'liberado' : 'offline')
-      } catch {
+        const st = await rpc<string>('minha_licenca')
+        if (st === 'ativa') { await set(CONFERIDO, Date.now()); setSit('liberado') }
+        else { setAviso(MENSAGENS[st] ?? MENSAGENS.sem_licenca); setSit('bloqueado') }
+      } catch (e) {
+        // sessão derrubada em outro lugar: pede login de novo (os dados continuam aqui)
+        if (e instanceof ErroSupabase && (e.codigo === 'sem_sessao' || e.status === 401)) { setSit('entrar'); return }
         setSit(velho < SEM_INTERNET_ATE ? 'liberado' : 'offline')
       }
     })()
@@ -90,7 +105,7 @@ export function Portao({ children }: { children: ReactNode }) {
       <p className="muted">{aviso}</p>
       <BaixarDados />
       <a className="btn btn-p w-full" href={SITE}>Garantir meu acesso</a>
-      <button className="btn btn-g w-full" onClick={sair}>Entrar com outra conta</button>
+      <button className="btn btn-g w-full" onClick={() => sair()}>Entrar com outra conta</button>
     </Caixa>
   )
 }
@@ -105,11 +120,7 @@ function Login({ pronto }: { pronto: () => void }) {
     return () => removeEventListener('hashchange', f)
   }, [])
 
-  const liberar = async (email: string, aparelho: string) => {
-    atual = { email, aparelho, conferidoEm: Date.now() }
-    await set(CHAVE, atual)
-    pronto()
-  }
+  const liberar = (e: string) => { email = e; pronto() }
 
   return (
     <div className="lg-tela">
@@ -119,7 +130,7 @@ function Login({ pronto }: { pronto: () => void }) {
           <div className="lg-foto" />
           <img className="lg-mascote" src="/marca/heroi.webp" alt="" />
           <div className="lg-painel-txt">
-            <span className="lg-marca"><img src="/marca/icone.png" alt="" /> <b>APPFORNADA</b></span>
+            <span className="lg-marca"><img src="/marca/icone.png" alt="" /> <b>SEU FORNINHO</b></span>
             <h2 className="lg-h2">Seu negócio <em>sempre quentinho.</em></h2>
             <p>Encomendas, preços, gastos e o seu cardápio online, tudo num lugar só.</p>
             <div className="lg-faixa">
@@ -131,15 +142,15 @@ function Login({ pronto }: { pronto: () => void }) {
         </section>
 
         <main className="lg-lado">
-          <p className="lg-topo">Ainda não tem? <a href={SITE}>Conheça o AppFornada <ArrowRight size={15} /></a></p>
+          <p className="lg-topo">Ainda não tem? <a href={SITE}>Conheça o Seu Forninho <ArrowRight size={15} /></a></p>
           <div className="lg-form">
-            <div className="lg-capa-cel"><img className="lg-mini" src="/marca/heroi.webp" alt="" /><span className="lg-marca lg-marca-cel"><img src="/marca/icone.png" alt="" /> <b>APPFORNADA</b></span></div>
-            {rota.tela === 'senha' && <CriarSenha token={rota.token} liberar={liberar} />}
+            <div className="lg-capa-cel"><img className="lg-mini" src="/marca/heroi.webp" alt="" /><span className="lg-marca lg-marca-cel"><img src="/marca/icone.png" alt="" /> <b>SEU FORNINHO</b></span></div>
+            {rota.tela === 'senha' && <CriarSenha tipo={rota.tipo} token={rota.token} liberar={liberar} />}
             {rota.tela === 'esqueci' && <Esqueci />}
             {rota.tela === 'entrar' && <Entrar liberar={liberar} />}
           </div>
           <p className="lg-seguro"><ShieldCheck size={15} /> Ambiente seguro, seus dados protegidos.</p>
-          <p className="lg-rodape">© {new Date().getFullYear()} AppFornada · appfornada.online</p>
+          <p className="lg-rodape">© {new Date().getFullYear()} Seu Forninho · seuforninho.com.br</p>
         </main>
       </div>
     </div>
@@ -174,25 +185,21 @@ function Erro({ msg }: { msg: string }) {
   return msg ? <p className="lg-erro" role="alert">{msg}</p> : null
 }
 
-function Entrar({ liberar }: { liberar: (email: string, aparelho: string) => Promise<void> }) {
+function Entrar({ liberar }: { liberar: (email: string) => void }) {
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [indo, setIndo] = useState(false)
   const [erro, setErro] = useState('')
-  const [semSenha, setSemSenha] = useState(false)
 
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIndo(true); setErro(''); setSemSenha(false)
+    setIndo(true); setErro('')
     try {
-      const aparelho = await meuAparelho()
-      const em = email.trim().toLowerCase()
-      const r = await chamar('/api/conta', { acao: 'entrar', email: em, senha, aparelho })
-      if (r.status === 'ok') return liberar(em, aparelho)
-      setErro(r.mensagem || 'Não deu certo. Tente de novo.')
-      if (r.status === 'sem_senha') setSemSenha(true)
-    } catch {
-      setErro('Sem internet. Conecte e tente de novo.')
+      const s = await entrar(email.trim().toLowerCase(), senha)
+      await conferirCompra()
+      liberar(s.email)
+    } catch (e) {
+      setErro(mensagem(e))
     } finally { setIndo(false) }
   }
 
@@ -210,14 +217,13 @@ function Entrar({ liberar }: { liberar: (email: string, aparelho: string) => Pro
         <CampoSenha rotulo="Senha" valor={senha} muda={setSenha} auto="current-password" placeholder="Sua senha" />
         <div className="lg-linha"><a href="#/esqueci">Esqueci minha senha</a></div>
         <Erro msg={erro} />
-        {semSenha && <p className="lg-dica">Toque em <a href="#/esqueci">Esqueci minha senha</a> que a gente manda o link pra criar.</p>}
         <button className="lg-botao" disabled={indo}>{indo ? <LoaderCircle className="animate-spin" size={20} /> : <>Entrar no app <ArrowRight size={19} /></>}</button>
       </form>
     </>
   )
 }
 
-function CriarSenha({ token, liberar }: { token: string; liberar: (email: string, aparelho: string) => Promise<void> }) {
+function CriarSenha({ tipo, token, liberar }: { tipo: 'invite' | 'recovery'; token: string; liberar: (email: string) => void }) {
   const [senha, setSenha] = useState('')
   const [conf, setConf] = useState('')
   const [indo, setIndo] = useState(false)
@@ -227,13 +233,14 @@ function CriarSenha({ token, liberar }: { token: string; liberar: (email: string
     e.preventDefault()
     if (senha !== conf) return setErro('As duas senhas não estão iguais.')
     setIndo(true); setErro('')
+    if (senha.length < 6) { setIndo(false); return setErro('A senha precisa ter pelo menos 6 caracteres.') }
     try {
-      const aparelho = await meuAparelho()
-      const r = await chamar('/api/conta', { acao: 'definir', token, senha, aparelho })
-      if (r.status === 'ok' && r.email) return liberar(r.email, aparelho)
-      setErro(r.mensagem || 'Não deu certo. Tente de novo.')
-    } catch {
-      setErro('Sem internet. Conecte e tente de novo.')
+      const s = await criarSenhaPeloLink(tipo, token, senha)
+      await conferirCompra()
+      history.replaceState(null, '', '/app')
+      liberar(s.email)
+    } catch (e) {
+      setErro(mensagem(e))
     } finally { setIndo(false) }
   }
 
@@ -274,7 +281,7 @@ function Esqueci() {
     <>
       <CheckCircle2 className="lg-ok" size={44} />
       <h1 className="lg-h1">Confira seu e-mail</h1>
-      <p className="lg-sub">Se <b>{email}</b> tiver acesso, enviamos um link pra criar uma nova senha. Ele vale por 2 horas.</p>
+      <p className="lg-sub">Se <b>{email}</b> tiver acesso, enviamos um link pra criar uma nova senha. Ele vale por pouco tempo, então use logo.</p>
       <p className="lg-dica">Não chegou? Olhe a caixa de <b>spam</b> ou <b>lixo eletrônico</b>.</p>
       <a className="lg-voltar" href="#/"><ArrowLeft size={16} /> Voltar pro login</a>
     </>

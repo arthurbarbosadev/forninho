@@ -282,7 +282,7 @@ const Story = forwardRef<HTMLDivElement, { link: string }>(function Story({ link
       <div className="px-5 py-4 text-center">
         <div className="text-[.75rem] font-bold opacity-90">{link ? 'Peça pelo link' : 'Peça pelo WhatsApp'}</div>
         <div className="mt-1 rounded-full px-4 py-2 font-extrabold text-[.95rem] truncate" style={{ background: 'var(--card)', color: 'var(--c)' }}>{link || marca.whatsapp || marca.instagram}</div>
-        <div className="text-[.6rem] opacity-75 mt-2">feito com appfornada.online</div>
+        <div className="text-[.6rem] opacity-75 mt-2">feito com seuforninho.com.br</div>
       </div>
     </div>
   )

@@ -58,7 +58,7 @@ export default function Personalizar({ vai }: { vai: Vai }) {
       substitui(normaliza({ ...dados, pronto: true }))
       alert('Pronto! Seus dados foram restaurados.')
     } catch {
-      alert('Esse arquivo não é um backup do Fornada.')
+      alert('Esse arquivo não é um backup do Seu Forninho.')
     }
   }
   const apagarExemplos = () => {
@@ -141,6 +141,7 @@ export default function Personalizar({ vai }: { vai: Vai }) {
 
       <Bloco icone={UserRound} titulo="Sua conta" sub={`Você entrou com ${emailAtual() || 'seu e-mail'}. Ao sair, seus dados continuam guardados neste aparelho.`}>
         <button className="btn btn-s" onClick={() => { if (confirm('Sair da conta neste aparelho? Pra voltar, é só entrar com e-mail e senha.')) sair() }}><LogOut size={18} /> Sair da conta</button>
+        <button className="btn btn-g" onClick={() => { if (confirm('Sair da conta em TODOS os aparelhos (celular, computador...)? Use isso se perdeu o celular ou acha que alguém entrou na sua conta. Os dados de cada aparelho continuam guardados nele.')) sair(true) }}><ShieldCheck size={18} /> Sair de todos os aparelhos</button>
       </Bloco>
     </div>
   )

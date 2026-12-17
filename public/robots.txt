@@ -1,0 +1,31 @@
+# Seu Forninho · seuforninho.com.br
+# Buscadores e IAs são bem-vindos: queremos ser citados quando alguém
+# pergunta por cardápio digital com pedido no WhatsApp.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Allow: /api/og
+
+# Buscadores e assistentes de IA (liberados de forma explícita)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+# a prévia dos cardápios usa /api/og por baixo; libera só ela
+Allow: /api/og
+
+Sitemap: https://seuforninho.com.br/sitemap.xml

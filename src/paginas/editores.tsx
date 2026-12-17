@@ -15,12 +15,12 @@ export function useMarca() {
 
 export function EdCapa() {
   const { m, set } = useMarca()
-  return <Foto rotulo="Banner (foto de capa)" valor={m.capa} muda={(v) => set({ capa: v })} max={1400} proporcao={2.5} dica="Uma foto bonita dos seus produtos. Depois de escolher, arraste pra arrumar." />
+  return <Foto rotulo="Banner (foto de capa)" valor={m.capa} muda={(v) => set({ capa: v })} max={2000} proporcao={2.5} dica="Uma foto bonita dos seus produtos. Depois de escolher, arraste pra arrumar." />
 }
 
 export function EdLogo() {
   const { m, set } = useMarca()
-  return <Foto rotulo="Logo" valor={m.logo} muda={(v) => set({ logo: v })} redondo max={500} dica="Pode ser uma foto sua ou de um produto também." />
+  return <Foto rotulo="Logo" valor={m.logo} muda={(v) => set({ logo: v })} redondo max={640} dica="Pode ser uma foto sua ou de um produto também." />
 }
 
 export function EdTextos({ comTipo }: { comTipo?: boolean }) {
@@ -98,7 +98,7 @@ export function EdLetras() {
         <div className="grid grid-cols-2 gap-2">
           {[...FONTES_OP, { v: 'pacifico' as const, t: 'Escrita à mão' }].map((f) => (
             <button key={f.v} onClick={() => set({ fonteTitulo: f.v })} className="card p-3 text-left" style={{ fontFamily: FONTES[f.v], borderColor: m.fonteTitulo === f.v ? 'var(--c)' : undefined, borderWidth: 2 }} aria-pressed={m.fonteTitulo === f.v}>
-              <span className="text-lg font-bold">{(m.nome || 'Fornada').slice(0, 10)}</span><span className="block text-sm muted" style={{ fontFamily: 'var(--fonte)' }}>{f.t}</span>
+              <span className="text-lg font-bold">{(m.nome || 'Forninho').slice(0, 10)}</span><span className="block text-sm muted" style={{ fontFamily: 'var(--fonte)' }}>{f.t}</span>
             </button>
           ))}
         </div>

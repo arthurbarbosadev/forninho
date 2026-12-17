@@ -27,7 +27,7 @@ export async function salvarCopia(estado: unknown, compartilhar = false) {
   const blob = new Blob([JSON.stringify(estado)], { type: 'application/json' })
   const arquivo = new File([blob], nome, { type: 'application/json' })
   if (compartilhar && navigator.canShare?.({ files: [arquivo] })) {
-    try { await navigator.share({ files: [arquivo], title: 'Cópia de segurança do Fornada' }); marcarBackup(); return } catch { /* cancelou */ return }
+    try { await navigator.share({ files: [arquivo], title: 'Cópia de segurança do Seu Forninho' }); marcarBackup(); return } catch { /* cancelou */ return }
   }
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)

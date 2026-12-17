@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    {
+      "source": "/:caminho*",
+      "has": [{ "type": "host", "value": "(www\\.)?appfornada\\.online" }],
+      "destination": "https://seuforninho.com.br/:caminho*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/app", "destination": "/app.html" },
     { "source": "/((?!api/|assets/|app$)[a-z0-9-]+)", "destination": "/api/og?slug=$1" }
@@ -13,6 +21,14 @@
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
     },
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/app", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/app.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "appfornada.vercel.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
   ]
 }

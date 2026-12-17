@@ -16,7 +16,7 @@ export default function Boasvindas() {
       if (!dados || !dados.marca) throw new Error()
       substitui(normaliza({ ...dados, pronto: true }))
     } catch {
-      alert('Esse arquivo não é uma cópia do Fornada. Procure o arquivo que começa com fornada-backup.')
+      alert('Esse arquivo não é uma cópia do Seu Forninho. Procure o arquivo que começa com fornada-backup.')
     }
   }
   const [passo, setPasso] = useState(0)
@@ -36,7 +36,7 @@ export default function Boasvindas() {
     <div className="min-h-dvh flex flex-col items-center px-4 py-8 sm:py-14" style={{ background: 'radial-gradient(1200px 500px at 50% -10%, var(--c-suave), transparent), var(--bg)' }}>
       <div className="w-full max-w-2xl">
         <div className="flex items-center justify-between mb-6">
-          <div className="titulo font-extrabold text-xl tinta-c">Fornada</div>
+          <div className="titulo font-extrabold text-xl tinta-c">Seu Forninho</div>
           <div className="flex gap-1.5" aria-label={`Passo ${passo + 1} de 3`}>
             {[0, 1, 2].map((i) => <span key={i} className="h-2 rounded-full transition-all" style={{ width: i === passo ? 28 : 10, background: i <= passo ? 'var(--c)' : 'var(--line)' }} />)}
           </div>
@@ -61,7 +61,7 @@ export default function Boasvindas() {
                 })}
               </div>
               <div className="card suave p-4 mt-6 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-                <span><b>Já usa o Fornada em outro aparelho?</b><br /><span className="muted text-sm">Traga a sua cópia de segurança e continue de onde parou.</span></span>
+                <span><b>Já usa o Seu Forninho em outro aparelho?</b><br /><span className="muted text-sm">Traga a sua cópia de segurança e continue de onde parou.</span></span>
                 <button className="btn btn-s shrink-0" onClick={() => arquivo.current?.click()}><Upload size={18} /> Trazer minha cópia</button>
                 <input ref={arquivo} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) restaurar(f) }} />
               </div>
@@ -75,7 +75,7 @@ export default function Boasvindas() {
                 <p className="muted mt-2">É o nome que vai aparecer no app e no seu cardápio.</p>
               </div>
               <Texto rotulo="Nome" valor={m.nome} muda={(v) => setMarca({ nome: v })} placeholder="Ex.: Doces da Cida" autoFocus />
-              <Foto rotulo="Sua logo (se tiver)" valor={m.logo} muda={(v) => setMarca({ logo: v })} redondo max={500} dica="Pode ser uma foto também. Se não tiver, a gente usa um desenho bonitinho." />
+              <Foto rotulo="Sua logo (se tiver)" valor={m.logo} muda={(v) => setMarca({ logo: v })} redondo max={640} dica="Pode ser uma foto também. Se não tiver, a gente usa um desenho bonitinho." />
             </div>
           )}
 

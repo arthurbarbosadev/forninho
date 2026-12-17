@@ -1,4 +1,4 @@
-// Fornada: deixa o app abrir mesmo sem internet. Nunca guarda nada da /api.
+// Seu Forninho: deixa o app abrir mesmo sem internet. Nunca guarda nada da /api.
 const CACHE = 'fornada-v3'
 const BASICO = ['/app', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/favicon.svg']
 

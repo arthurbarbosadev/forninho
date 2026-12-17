@@ -121,7 +121,7 @@ function EditarProduto({ inicial, salvar, apagar, fecha, vai }: { inicial: Produ
         <button className="btn btn-p" onClick={() => salvar({ ...p, nome: p.nome.trim() || 'Produto sem nome' })}><Check size={20} /> Salvar</button>
       </>
     }>
-      <Foto rotulo="Foto" valor={p.foto} muda={(v) => set({ foto: v })} max={800} dica="Uma foto bonita vende mais no cardápio." />
+      <Foto rotulo="Foto" valor={p.foto} muda={(v) => set({ foto: v })} max={1200} dica="Uma foto bonita vende mais no cardápio." />
       <Texto rotulo="Nome" valor={p.nome} muda={(v) => set({ nome: v })} placeholder="Ex.: Brigadeiro gourmet" />
       <div>
         <label className="rot">Tipo</label>

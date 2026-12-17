@@ -30,6 +30,7 @@ WEBHOOK-WIAPY.txt
 *.txt
 .env
 .env.*
+.env.vercel
 # exceção: arquivos públicos do site (SEO e IAs)
 !public/robots.txt
 !public/llms.txt

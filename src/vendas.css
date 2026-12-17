@@ -344,3 +344,19 @@ details[open] { border-color: var(--laranja); }
 .heroi-cena2 .heroi-mascote { left: -8%; bottom: -2%; width: 30%; max-width: 220px; }
 @media (max-width: 1023px) { .heroi-cena2 .heroi-mock { width: 100%; margin-left: 0; } }
 @media (max-width: 640px) { .heroi-cena2 .heroi-mock { width: 102%; margin-left: -1%; } .heroi-cena2 .heroi-mascote { left: -4%; bottom: -3%; width: 30%; } }
+
+/* ================= todo Forninho se mexe ================= */
+img[src^="/marca/"]:not(.marca-logo) { animation: vivo 3s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes vivo {
+  0%, 100% { transform: translateY(0) rotate(-3deg) scale(1, 1); }
+  25% { transform: translateY(-9px) rotate(1deg) scale(.98, 1.03); }
+  50% { transform: translateY(0) rotate(3deg) scale(1.03, .97); }
+  75% { transform: translateY(-5px) rotate(-1deg) scale(.99, 1.02); }
+}
+/* cada um no seu ritmo, pra não mexerem todos juntos */
+.cozinha:nth-child(2n) img { animation-duration: 2.6s; animation-delay: -.8s; }
+.cozinha:nth-child(3n) img { animation-duration: 3.4s; animation-delay: -1.6s; }
+.passos > :nth-child(2) img { animation-delay: -1s; }
+.passos > :nth-child(3) img { animation-delay: -2s; }
+.heroi-mascote { animation-duration: 2.4s !important; }
+@media (prefers-reduced-motion: reduce) { img[src^="/marca/"] { animation: none !important; } }

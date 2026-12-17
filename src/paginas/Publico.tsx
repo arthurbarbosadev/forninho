@@ -42,7 +42,7 @@ export default function Publico({ slug }: { slug: string }) {
 
   if (dados === 'carregando') return <div className="min-h-dvh grid place-items-center muted font-bold">Abrindo o cardápio…</div>
   if (dados === 'erro') return <Aviso titulo="Sem conexão" texto="Não consegui abrir o cardápio. Confira a internet e tente de novo." botao={<button className="btn btn-p" onClick={() => location.reload()}>Tentar de novo</button>} />
-  if (!dados) return <Aviso titulo="Cardápio não encontrado" texto="Esse link não existe ou foi tirado do ar. Confira o endereço com quem te mandou." botao={<a className="btn btn-s" href="/">Conhecer a Fornada</a>} />
+  if (!dados) return <Aviso titulo="Cardápio não encontrado" texto="Esse link não existe ou foi tirado do ar. Confira o endereço com quem te mandou." botao={<a className="btn btn-s" href="/">Conhecer o Seu Forninho</a>} />
 
   const { marca, produtos } = dados
   const demo = slug === 'exemplo'
@@ -70,14 +70,14 @@ export default function Publico({ slug }: { slug: string }) {
     '',
     ...[nome && `Nome: ${nome}`, dataTxt && `Para: ${dataTxt}`, modo === 'retirar' ? 'Vou retirar' : 'Quero entrega', obs && `Obs.: ${obs}`].filter(Boolean),
     '',
-    '_Pedido feito pelo cardápio appfornada.online_',
+    '_Pedido feito pelo cardápio seuforninho.com.br_',
   ].join('\n').trim()
 
   return (
     <div className="min-h-dvh" style={{ paddingBottom: nItens ? '6.5rem' : '1.5rem' }}>
       <div className="mx-auto max-w-[34rem] sm:py-6">
         {demo && (
-          <a href="/" className="block m-3 sm:mx-0 p-3 text-center text-sm font-bold rounded-xl no-underline" style={{ background: "var(--c)", color: "var(--c-ink)" }}>Cardápio de exemplo · Crie o seu com o AppFornada →</a>
+          <a href="/" className="block m-3 sm:mx-0 p-3 text-center text-sm font-bold rounded-xl no-underline" style={{ background: "var(--c)", color: "var(--c-ink)" }}>Cardápio de exemplo · Crie o seu com o Seu Forninho →</a>
         )}
         {!aberta && (
           <div className="card m-3 sm:mx-0 p-4 text-center status-fazer">

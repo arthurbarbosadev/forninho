@@ -1,6 +1,6 @@
 {
-  "name": "Fornada",
-  "short_name": "Fornada",
+  "name": "Seu Forninho",
+  "short_name": "Seu Forninho",
   "description": "Encomendas, preços, gastos e cardápio do seu negócio, com a sua marca.",
   "start_url": "/app", "scope": "/", "id": "/app",
   "display": "standalone",

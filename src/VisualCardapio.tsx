@@ -110,7 +110,7 @@ export const VisualCardapio = forwardRef<HTMLDivElement, { marca: MarcaPublica; 
             {marca.endereco && <span className="flex items-center gap-1"><MapPin size={15} /> {marca.endereco}</span>}
           </div>
         </div>
-        <a href="/?utm_source=cardapio&utm_medium=rodape" target="_blank" rel="noopener" className="flex items-center justify-center gap-1.5 text-[.78rem] py-2.5 muted no-underline" style={{ background: "var(--card)", borderTop: "1px solid var(--line)" }}>Cardápio feito com <b className="tinta-c">appfornada.online</b> · crie o seu</a>
+        <a href="/?utm_source=cardapio&utm_medium=rodape" target="_blank" rel="noopener" className="flex items-center justify-center gap-1.5 text-[.78rem] py-2.5 muted no-underline" style={{ background: "var(--card)", borderTop: "1px solid var(--line)" }}>Cardápio feito com <b className="tinta-c">seuforninho.com.br</b> · crie o seu</a>
       </div>
     )
   },

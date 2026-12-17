@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Minus, Plus, RotateCw, Move } from 'lucide-react'
 import { Modal } from './ui'
+import { codificar } from './util'
 
 type Fonte = HTMLCanvasElement
 
@@ -152,7 +153,7 @@ export function AjustarFoto({ fonte: inicial, proporcao, redondo, saida, png, pr
     ctx.imageSmoothingQuality = 'high'
     if (!png) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, ow, oh) }
     ctx.drawImage(fonte, p.x * k, p.y * k, lw * k, lh * k)
-    pronto(c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.85))
+    pronto(codificar(c, 0.9, png))
   }
 
   return (

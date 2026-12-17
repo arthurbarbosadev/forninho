@@ -34,7 +34,7 @@ function useTema() {
   const { marca } = useEstado().estado
   useEffect(() => {
     aplicarTema(marca)
-    document.title = marca.nome ? `${marca.nome} · Fornada` : 'Fornada'
+    document.title = marca.nome ? `${marca.nome} · Seu Forninho` : 'Seu Forninho'
   }, [marca])
 }
 

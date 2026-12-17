@@ -94,3 +94,10 @@ export const linkWhats = (tel: string, texto?: string) => {
   if (n && n.length <= 11) n = '55' + n
   return `https://wa.me/${n}${texto ? '?text=' + encodeURIComponent(texto) : ''}`
 }
+
+/** transforma o canvas em imagem: WebP (nítido e leve, mantém transparência) e, se o navegador não gerar WebP, JPEG ou PNG */
+export function codificar(c: HTMLCanvasElement, qualidade = 0.9, transparente = false): string {
+  const webp = c.toDataURL('image/webp', qualidade)
+  if (webp.startsWith('data:image/webp')) return webp
+  return transparente ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', qualidade)
+}

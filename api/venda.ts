@@ -2,9 +2,7 @@
 // Protegido pela chave secreta que vai no endereço (?k=...). Todo aviso fica guardado no banco.
 
 import { mandarLinkSenha } from './_email.js'
-
-const URL_BANCO = process.env.SUPABASE_URL
-const CHAVE = process.env.SUPABASE_KEY
+import { rpcServidor } from './_supabase.js'
 
 const ok = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } })
@@ -47,22 +45,19 @@ async function receber(request: Request) {
   }
   if (request.method === 'GET') payload = Object.fromEntries([...u.searchParams].filter(([c]) => c !== 'k'))
   const { email, acao, pedido } = ler(payload)
-  if (!URL_BANCO || !CHAVE) return ok({ erro: 'config' }, 500)
-  const r = await fetch(`${URL_BANCO}/rest/v1/rpc/registrar_venda`, {
-    method: 'POST',
-    headers: { apikey: CHAVE, authorization: `Bearer ${CHAVE}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ p_chave: k, p_email: email, p_acao: acao, p_pedido: pedido, p_payload: payload }),
-  })
+  let r: Awaited<ReturnType<typeof rpcServidor>>
+  try {
+    r = await rpcServidor('registrar_venda', { p_chave: k, p_email: email, p_acao: acao, p_pedido: pedido, p_payload: payload })
+  } catch {
+    return ok({ erro: 'config' }, 500)
+  }
   if (!r.ok) {
-    const t = await r.text()
-    return ok({ erro: t.includes('chave_invalida') ? 'nao_autorizado' : 'falha' }, t.includes('chave_invalida') ? 401 : 502)
+    const negado = JSON.stringify(r.dados).includes('chave_invalida')
+    return ok({ erro: negado ? 'nao_autorizado' : 'falha' }, negado ? 401 : 502)
   }
-  const resultado = await r.json()
-  // compra aprovada: manda o e-mail pra criar a senha (se ainda não tem)
-  if (resultado === 'liberado' && email) {
-    const temSenha = await fetch(`${URL_BANCO}/rest/v1/rpc/licenca_tem_senha`, { method: 'POST', headers: { apikey: CHAVE, authorization: `Bearer ${CHAVE}`, 'content-type': 'application/json' }, body: JSON.stringify({ p_servidor: process.env.SERVIDOR_CHAVE, p_email: email }) }).then((x) => x.json()).catch(() => true)
-    if (temSenha === false) await mandarLinkSenha(`${u.protocol}//${u.host}`, email, 'boasvindas').catch(() => false)
-  }
+  const resultado = r.dados
+  // compra aprovada: convite pra criar a senha (só quem ainda não tem conta; renovação não manda nada)
+  if (resultado === 'liberado' && email) await mandarLinkSenha(`${u.protocol}//${u.host}`, email, 'venda').catch(() => false)
   return ok({ ok: true, resultado })
 }
 

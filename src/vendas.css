@@ -432,3 +432,14 @@ img[src^="/marca/"]:not(.marca img) { animation: vivo 3s ease-in-out infinite; t
 .b-tela { width: 76%; max-width: 250px; top: 18px; }
 .b-janela { width: 84%; max-width: 300px; }
 @media (max-width: 767px) { .final-arte { min-height: 64px; } .final-mascote { top: -9rem; } }
+
+/* chamada final: fundo coral vivo, texto branco bem legível */
+.final-caixa { background: radial-gradient(520px 320px at 80% 30%, rgba(255, 255, 255, .28), transparent 62%), linear-gradient(135deg, #f58468 0%, #ec5f45 50%, #d6492f 100%); box-shadow: 0 10px 0 var(--choco), 0 30px 60px -24px rgba(217, 78, 54, .55); border: 3px solid var(--choco); }
+.final-caixa::before { background-image: radial-gradient(rgba(255, 255, 255, .16) 1.2px, transparent 1.2px); }
+.final-texto h2 { color: #fff; text-shadow: 0 2px 0 rgba(120, 30, 15, .25); }
+.final-texto h2 span { color: var(--choco); text-shadow: none; }
+.final-texto p { color: #fff; opacity: .95; font-weight: 600; }
+.final-selo { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .45); color: #fff; }
+.final-garantias { color: #fff; }
+.final-botao { background: var(--choco) !important; color: #fff !important; box-shadow: 0 6px 0 #1b0f0c !important; }
+.final-halo { background: radial-gradient(circle, rgba(255, 255, 255, .45), rgba(255, 255, 255, .12) 55%, transparent 70%); }

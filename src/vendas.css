@@ -346,7 +346,7 @@ details[open] { border-color: var(--laranja); }
 @media (max-width: 640px) { .heroi-cena2 .heroi-mock { width: 102%; margin-left: -1%; } .heroi-cena2 .heroi-mascote { left: -4%; bottom: -3%; width: 30%; } }
 
 /* ================= todo Forninho se mexe ================= */
-img[src^="/marca/"]:not(.marca-logo) { animation: vivo 3s ease-in-out infinite; transform-origin: 50% 100%; }
+img[src^="/marca/"]:not(.marca img) { animation: vivo 3s ease-in-out infinite; transform-origin: 50% 100%; }
 @keyframes vivo {
   0%, 100% { transform: translateY(0) rotate(-3deg) scale(1, 1); }
   25% { transform: translateY(-9px) rotate(1deg) scale(.98, 1.03); }

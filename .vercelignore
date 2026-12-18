@@ -1,3 +1,4 @@
 WEBHOOK-WIAPY.txt
-*.txt
+# só os .txt da raiz (anotações); os de public/ (robots.txt, llms.txt) precisam ir pro ar
+/*.txt
 README.md

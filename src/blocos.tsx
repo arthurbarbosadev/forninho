@@ -1,10 +1,10 @@
 import { forwardRef, useState, type ReactNode } from 'react'
 import { AlignLeft, Clock, ShoppingBag, Images, LayoutPanelTop, Link2, MapPin, Megaphone, Menu, Navigation, PanelBottom, Phone, Sparkles, Store, UtensilsCrossed, X, Image as ImageIcon, type LucideIcon } from 'lucide-react'
 import { ICONE_TIPO } from './marca'
-import { SELOS, linkFacebook, linkInstagram, linkMapa, linkTiktok, precoTexto, tipoDe, type CardapioPublico, type MarcaPublica } from './online'
+import { SELOS, linkFacebook, linkInstagram, linkMapa, linkTiktok, tipoDe, type CardapioPublico, type MarcaPublica } from './online'
 import { blocosModelo } from './presets'
 import type { Bloco, BlocoBanner, BlocoBotoes, BlocoCabecalho, BlocoChamada, BlocoDestaques, BlocoGaleria, BlocoInfo, BlocoProdutos, BlocoRodape, BlocoTexto, BlocoApresentacao, TipoBloco, TipoBotao } from './tipos'
-import { ListaProdutos, type Carrinho } from './VisualCardapio'
+import { ListaProdutos, Preco, type Carrinho } from './VisualCardapio'
 import { Acao, Avatar, IconeFacebook, IconeInstagram, IconeTiktok, IconeWhats } from './sites'
 import { linkWhats, uid } from './util'
 
@@ -66,7 +66,7 @@ export function blocosDe(d: CardapioPublico): Bloco[] {
 /** a sacolinha do cabeçalho: quantos itens tem e o que fazer ao tocar */
 export type Sacola = { n: number; abrir: () => void }
 
-type Ctx = { dados: CardapioPublico; previa: boolean; carrinho?: Carrinho; sacola?: Sacola; vende: boolean; vazio?: ReactNode; anterior?: Bloco }
+type Ctx = { dados: CardapioPublico; previa: boolean; carrinho?: Carrinho; sacola?: Sacola; vende: boolean; vazio?: ReactNode; anterior?: Bloco; proximo?: Bloco }
 
 /** envolver: o editor usa pra deixar cada bloco clicável e arrastável */
 export type Envolver = (b: Bloco, conteudo: ReactNode) => ReactNode
@@ -75,19 +75,32 @@ export const Pagina = forwardRef<HTMLDivElement, { dados: CardapioPublico; bloco
   function Pagina({ dados, blocos: lista, carrinho, sacola, previa = false, envolver, vazio, depois }, ref) {
     const blocos = lista ?? blocosDe(dados)
     const vende = blocos.some((b) => b.tipo === 'produtos' && b.pedidos && !b.oculto)
+    // o espaço que sobra até o selo pega a cor do último bloco: nada de faixa de outra cor no fim
+    const ultimo = blocos.filter((b) => !b.oculto).at(-1)
+    const links = tipoDe(dados) === 'links'
+    const fundo = !ultimo ? undefined : links && (ultimo.tipo === 'apresentacao' || ultimo.tipo === 'botoes') ? 'var(--bg)' : FUNDO[ultimo.tipo]
     return (
-      <div ref={ref} className="pg" id="topo">
-        {blocos.map((b, i) => {
-          const c: Ctx = { dados, previa, carrinho, sacola, vende, vazio, anterior: blocos[i - 1] }
-          const conteudo = <UmBloco b={b} c={c} />
-          return <div key={b.id} className="contents">{envolver ? envolver(b, conteudo) : conteudo}</div>
-        })}
-        {depois}
+      <div ref={ref} className={`pg ${links ? 'pg-links' : ''}`} id="topo" style={{ background: fundo }}>
+        {/* o corpo cresce e empurra o selo pro fim da tela, mesmo em página curta */}
+        <div className="pg-corpo">
+          {blocos.map((b, i) => {
+            const c: Ctx = { dados, previa, carrinho, sacola, vende, vazio, anterior: blocos[i - 1], proximo: blocos[i + 1] }
+            const conteudo = <UmBloco b={b} c={c} />
+            return <div key={b.id} className="contents">{envolver ? envolver(b, conteudo) : conteudo}</div>
+          })}
+          {depois}
+        </div>
         <Credito />
       </div>
     )
   },
 )
+
+/** a cor de fundo de cada bloco (a mesma que ele usa lá embaixo) */
+const FUNDO: Record<TipoBloco, string> = {
+  cabecalho: 'var(--card)', banner: 'var(--card)', apresentacao: 'var(--card)', produtos: 'var(--card)', destaques: 'var(--card)',
+  texto: 'var(--card)', botoes: 'var(--bg)', galeria: 'var(--card)', info: 'var(--card)', chamada: 'var(--c)', rodape: 'var(--rodape)',
+}
 
 function UmBloco({ b, c }: { b: Bloco; c: Ctx }) {
   switch (b.tipo) {
@@ -170,11 +183,13 @@ function Cabecalho({ b, c }: { b: BlocoCabecalho; c: Ctx }) {
 
 function Banner({ b, c }: { b: BlocoBanner; c: Ctx }) {
   const temTexto = !!(b.titulo || b.subtitulo || b.botao)
+  // o logo da apresentação sobe por cima do banner: o texto sobe junto pra não ficar embaixo dele
+  const logoPorCima = c.proximo?.tipo === 'apresentacao' && c.proximo.logo
   return (
     <section id={idDe(b)} className={`blk-banner ${b.formato}`}>
       {b.imagem ? <img src={b.imagem} alt="" className="absolute inset-0 size-full object-cover" /> : <div className="absolute inset-0 grid place-items-center" style={{ background: 'linear-gradient(135deg, var(--c), color-mix(in oklab, var(--c) 55%, #000))' }}>{c.previa && <span className="text-white/80 text-sm font-bold flex items-center gap-1.5"><ImageIcon size={18} /> Toque pra pôr uma foto</span>}</div>}
       {temTexto && (
-        <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-7 text-white" style={{ background: 'linear-gradient(to bottom, transparent 25%, rgb(0 0 0 / .7))' }}>
+        <div className={`blk-banner-txt absolute inset-0 flex flex-col justify-end p-5 text-white ${logoPorCima ? 'com-logo' : ''}`} style={{ background: 'linear-gradient(to bottom, transparent 25%, rgb(0 0 0 / .7))' }}>
           {b.titulo && <h2 className="titulo text-[1.9rem] font-extrabold leading-[1.08]" style={{ textShadow: '0 2px 12px rgb(0 0 0 / .35)' }}>{b.titulo}</h2>}
           {b.subtitulo && <p className="mt-1.5 opacity-90">{b.subtitulo}</p>}
           {b.botao && <Acao href={b.alvo} previa={c.previa} className="btn mt-4 self-start !min-h-11 shadow-lg" style={{ background: 'var(--card)', color: 'var(--c-forte)' }}>{b.botao}</Acao>}
@@ -188,7 +203,7 @@ function Apresentacao({ b, c }: { b: BlocoApresentacao; c: Ctx }) {
   const { marca } = c.dados
   const sobeLogo = b.logo && c.anterior?.tipo === 'banner'
   return (
-    <section id={idDe(b)} className="px-6 pt-6 pb-5 text-center" style={{ background: 'var(--card)' }}>
+    <section id={idDe(b)} className="blk blk-apres px-6 pt-6 pb-5 text-center" style={{ background: 'var(--card)' }}>
       {b.logo && <div className={`inline-block relative ${sobeLogo ? '-mt-[4.5rem]' : ''}`}><Avatar marca={marca} foto={b.foto} tamanho={96} borda="var(--card)" /></div>}
       <h1 className={`titulo text-[1.9rem] font-extrabold leading-tight tinta-c ${b.logo ? 'mt-2' : ''}`}>{marca.nome || 'Meu negócio'}</h1>
       {b.frase && marca.descricao && <p className="muted mt-1.5">{marca.descricao}</p>}
@@ -199,7 +214,7 @@ function Apresentacao({ b, c }: { b: BlocoApresentacao; c: Ctx }) {
 function Produtos({ b, c }: { b: BlocoProdutos; c: Ctx }) {
   const { marca, produtos } = c.dados
   return (
-    <section id={idDe(b)} className="px-5 py-6" style={{ background: 'var(--card)' }}>
+    <section id={idDe(b)} className="blk px-5 py-6" style={{ background: 'var(--card)' }}>
       {b.titulo && <h2 className="titulo text-[1.4rem] font-extrabold text-center mb-4">{b.titulo}</h2>}
       <ListaProdutos produtos={produtos} categorias={marca.catProdutos} estilo={b.estilo} tipo={marca.tipo} carrinho={b.pedidos ? c.carrinho : undefined} vazio={c.vazio} />
     </section>
@@ -211,12 +226,12 @@ function Destaques({ b, c }: { b: BlocoDestaques; c: Ctx }) {
   const Icone = ICONE_TIPO[marca.tipo] ?? ICONE_TIPO.outro
   const lista = b.produtos.map((id) => produtos.find((p) => p.id === id)).filter((p) => !!p)
   return (
-    <section id={idDe(b)} className="px-6 py-7" style={{ background: 'var(--card)' }}>
+    <section id={idDe(b)} className="blk px-6 py-7" style={{ background: 'var(--card)' }}>
       <Titulo texto={b.titulo} />
       {lista.length === 0 ? (
         <div className="rounded-[var(--r-sm)] suave p-6 text-center muted text-sm"><Icone size={30} className="mx-auto mb-2 tinta-c" />Cadastre produtos com foto pra aparecerem aqui.</div>
       ) : (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="blk-destaques grid grid-cols-2 gap-3">
           {lista.map((p) => (
             <div key={p.id} className="rounded-[var(--r-sm)] overflow-hidden border linha" style={{ background: 'var(--bg)' }}>
               <div className="relative aspect-square suave grid place-items-center overflow-hidden">
@@ -225,7 +240,7 @@ function Destaques({ b, c }: { b: BlocoDestaques; c: Ctx }) {
               </div>
               <div className="p-3">
                 <div className="font-extrabold leading-tight text-[.95rem]">{p.nome}</div>
-                {p.preco > 0 && <div className="tinta-c font-extrabold text-sm mt-1 tabular-nums">{precoTexto(p)}</div>}
+                {p.preco > 0 && <div className="tinta-c font-extrabold text-sm mt-1 tabular-nums"><Preco p={p} /></div>}
               </div>
             </div>
           ))}
@@ -237,7 +252,7 @@ function Destaques({ b, c }: { b: BlocoDestaques; c: Ctx }) {
 
 function Texto({ b }: { b: BlocoTexto }) {
   return (
-    <section id={idDe(b)} className={`px-6 py-7 ${b.centro ? 'text-center' : ''}`} style={{ background: 'var(--card)' }}>
+    <section id={idDe(b)} className={`blk blk-texto px-6 py-7 ${b.centro ? 'text-center' : ''}`} style={{ background: 'var(--card)' }}>
       <Titulo texto={b.titulo} />
       <p className={`leading-relaxed whitespace-pre-line ${b.texto ? '' : 'muted'}`}>{b.texto || 'Escreva aqui: sua história, como começou, o que você faz de especial…'}</p>
     </section>
@@ -254,7 +269,7 @@ const ICONE_BOTAO: Record<TipoBotao, (p: { size?: number }) => ReactNode> = {
 
 function Botoes({ b, c }: { b: BlocoBotoes; c: Ctx }) {
   return (
-    <section id={idDe(b)} className="px-5 py-5 space-y-3" style={{ background: 'var(--bg)' }}>
+    <section id={idDe(b)} className="blk blk-botoes px-5 py-5 space-y-3" style={{ background: 'var(--bg)' }}>
       {b.botoes.length === 0 && <p className="muted text-center text-sm py-4">Nenhum botão ainda.</p>}
       {b.botoes.map((x, i) => {
         const I = ICONE_BOTAO[x.tipo]
@@ -272,7 +287,7 @@ function Botoes({ b, c }: { b: BlocoBotoes; c: Ctx }) {
 
 function Galeria({ b, c }: { b: BlocoGaleria; c: Ctx }) {
   return (
-    <section id={idDe(b)} className="px-6 py-7" style={{ background: 'var(--card)' }}>
+    <section id={idDe(b)} className="blk px-6 py-7" style={{ background: 'var(--card)' }}>
       <Titulo texto={b.titulo} />
       {b.fotos.length === 0 ? (
         <div className="grid grid-cols-3 gap-2">{[0, 1, 2].map((i) => <div key={i} className="aspect-square rounded-[var(--r-sm)] suave grid place-items-center">{c.previa && <Images size={22} className="tinta-c opacity-50" />}</div>)}</div>
@@ -298,8 +313,8 @@ function Info({ b, c }: { b: BlocoInfo; c: Ctx }) {
   const { marca } = c.dados
   const end = b.endereco && marca.endereco
   return (
-    <section id={idDe(b)} className="px-6 py-7" style={{ background: 'var(--card)' }}>
-      <div className="rounded-[var(--r)] p-5 space-y-4" style={{ background: 'var(--bg)' }}>
+    <section id={idDe(b)} className="blk px-6 py-7" style={{ background: 'var(--card)' }}>
+      <div className="blk-info rounded-[var(--r)] p-5 space-y-4" style={{ background: 'var(--bg)' }}>
         <Titulo texto={b.titulo} />
         {(b.horario || c.previa) && <Linha I={Clock} t="Horário" v={b.horario || 'Ex.: Seg a sáb, das 9h às 18h'} />}
         {(end || (c.previa && b.endereco)) && <Linha I={MapPin} t="Endereço" v={marca.endereco || 'Coloque seu endereço em Contato'} />}
@@ -313,7 +328,7 @@ function Chamada({ b, c }: { b: BlocoChamada; c: Ctx }) {
   const { marca } = c.dados
   const whats = whatsDe(marca, `Olá, ${marca.nome}! Quero fazer um pedido.`)
   return (
-    <section id={idDe(b)} className="px-6 py-8 text-center" style={{ background: 'var(--c)', color: 'var(--c-ink)' }}>
+    <section id={idDe(b)} className="blk px-6 py-8 text-center" style={{ background: 'var(--c)', color: 'var(--c-ink)' }}>
       {b.titulo && <p className="titulo font-extrabold text-xl leading-tight">{b.titulo}</p>}
       {b.texto && <p className="mt-1.5 opacity-90">{b.texto}</p>}
       {whats && b.botao && <Acao href={whats} previa={c.previa} className="btn mt-4 !min-h-12 !px-6 shadow-lg" style={{ background: 'var(--card)', color: 'var(--c-forte)' }}><IconeWhats size={21} /> {b.botao}</Acao>}
@@ -332,7 +347,7 @@ function Rodape({ b, c }: { b: BlocoRodape; c: Ctx }) {
   const ano = new Date().getFullYear()
   return (
     <footer id={idDe(b)} className="blk-rodape">
-      <div className="px-6 pt-8 pb-6 space-y-5">
+      <div className="blk px-6 pt-8 pb-6 space-y-5">
         {(b.logo || b.texto) && (
           <div className="space-y-2">
             {b.logo && <div className="flex items-center gap-3"><Avatar marca={marca} foto={b.foto} tamanho={44} borda="none" /><span className="titulo font-extrabold text-lg leading-tight">{marca.nome || 'Meu negócio'}</span></div>}

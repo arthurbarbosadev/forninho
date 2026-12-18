@@ -1,11 +1,19 @@
 import { Minus, Plus } from 'lucide-react'
 import { ICONE_TIPO } from './marca'
-import { SELOS, precoTexto, type ProdutoPublico } from './online'
+import { SELOS, VENDE, precoPacote, precoTexto, type ProdutoPublico } from './online'
+import { dinheiro } from './util'
 import type { TipoNegocio } from './tipos'
 
 /* A lista de produtos do cardápio (com o "Adicionar" quando a cliente pode pedir). Usada pelo bloco "Cardápio". */
 
 export type Carrinho = { qtd: (id: string) => number; muda: (id: string, delta: number) => void }
+
+/** preço que não quebra no meio: o valor fica inteiro e o "o cento"/"o kg" vem menorzinho do lado
+ *  (se não couber, só ele desce pra linha de baixo) */
+export function Preco({ p }: { p: Pick<ProdutoPublico, 'preco' | 'vendePor'> }) {
+  const sufixo = VENDE[p.vendePor ?? 'unidade'].sufixo.trim()
+  return <><span className="whitespace-nowrap">{dinheiro(precoPacote(p))}</span>{sufixo && <> <span className="preco-un">{sufixo}</span></>}</>
+}
 
 function Selo({ p }: { p: ProdutoPublico }) {
   if (!p.selo) return null
@@ -44,7 +52,7 @@ export function ListaProdutos({ produtos, categorias, estilo, tipo, carrinho, va
             <span className="h-px flex-1" style={{ background: 'var(--line)' }} />
           </div>
           {estilo === 'grade' ? (
-            <div className="grid grid-cols-2 gap-3">
+            <div className="blk-grade grid grid-cols-2 gap-3">
               {g.itens.map((p) => (
                 <div key={p.id} className="overflow-hidden flex flex-col" style={{ borderRadius: 'var(--r-sm)', background: 'var(--bg)', opacity: esgotado(p) ? 0.6 : 1 }}>
                   <div className={`relative ${p.foto ? 'aspect-square' : 'aspect-[16/9]'} suave grid place-items-center overflow-hidden`}>
@@ -54,14 +62,14 @@ export function ListaProdutos({ produtos, categorias, estilo, tipo, carrinho, va
                   <div className="p-3 flex flex-col gap-1 flex-1">
                     <div className="font-extrabold leading-tight">{p.nome}</div>
                     {p.descricao && <div className="muted text-[.8rem] line-clamp-2">{p.descricao}</div>}
-                    <div className="font-extrabold tinta-c mt-auto pt-1 tabular-nums">{precoTexto(p)}</div>
+                    <div className="font-extrabold tinta-c mt-auto pt-1 tabular-nums"><Preco p={p} /></div>
                     {carrinho && <div className="mt-1.5"><Quantidade p={p} carrinho={carrinho} /></div>}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <ul className="space-y-4">
+            <ul className="blk-lista space-y-4">
               {g.itens.map((p) => (
                 <li key={p.id} style={{ opacity: esgotado(p) ? 0.6 : 1 }}>
                   <div className="flex gap-3 items-baseline">

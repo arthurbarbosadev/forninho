@@ -245,7 +245,9 @@ a.site-links-botao:hover { transform: translateY(-2px); box-shadow: 0 6px 16px -
 .celular-tela > div { flex: 1 0 auto; }
 
 /* ---------- página em blocos ---------- */
-.pg { container: pg / inline-size; background: var(--card); }
+/* a página ocupa pelo menos a tela toda: o corpo cresce e o selo fica sempre no fim (nunca no meio) */
+.pg { container: pg / inline-size; background: var(--card); display: flex; flex-direction: column; flex: 1 0 auto; }
+.pg-corpo { flex: 1 0 auto; }
 .pg > * , .pg section, .pg header, .pg footer { scroll-margin-top: 4.5rem; }
 .blk-rotulo { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-forte); }
 
@@ -291,11 +293,81 @@ a.blk-rodape-rede:hover { background: var(--c); color: var(--c-ink); transform: 
 .blk-rodape-fim { padding: .7rem 1.5rem; text-align: center; font-size: .75rem; border-top: 1px solid rgb(255 255 255 / .1); opacity: .7; }
 /* nossa faixinha: fina, branca e neutra, pra combinar com qualquer cor de site.
    Fica no centro, longe do botão do WhatsApp (que fica no canto direito) */
-.credito-fim { display: flex; align-items: center; justify-content: center; gap: .35rem; padding: .4rem 1rem; font-size: .7rem; line-height: 1; color: #fff; text-decoration: none; background: color-mix(in oklab, var(--rodape) 70%, #000); }
+.credito-fim { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: .35rem; padding: .4rem 1rem calc(.4rem + var(--folga-fim, 0px)); font-size: .7rem; line-height: 1; color: #fff; text-decoration: none; background: color-mix(in oklab, var(--rodape) 70%, #000); }
 .credito-fim img { width: 1rem; height: 1rem; object-fit: contain; }
 .credito-fim span { opacity: .85; }
 .credito-fim b { font-weight: 900; }
 .credito-fim:hover span { opacity: 1; }
+
+/* uma margem lateral só pra todos os blocos (antes uns tinham 20px, outros 24px e o cabeçalho 14px:
+   rolando a página, o conteúdo "pulava" de lado). O cabeçalho segue a mesma linha. */
+.pg { --lado: 1.25rem; }
+.blk { padding-inline: var(--lado); }
+.blk-cab-barra { padding-inline: var(--lado); }
+.blk-banner-txt.com-logo { padding-bottom: 3.75rem; }
+.preco-un { font-size: .78em; font-weight: 700; opacity: .8; white-space: nowrap; }
+/* celular estreito: o "Pedir" do cabeçalho vira só o ícone, pra caber o nome da loja */
+@container pg (max-width: 26rem) {
+  .blk-cab-whats { padding: .5rem; }
+  .blk-cab-whats span { display: none; }
+}
+
+/* ---------- a página no computador ----------
+   Os blocos são pensados pro celular. Em tela larga o fundo vai de ponta a ponta
+   e o conteúdo fica numa coluna central, com mais colunas nas grades. */
+@container pg (min-width: 48rem) {
+  .blk { padding-inline: max(2.5rem, calc(50cqi - 30rem)); }
+  .blk-cab-barra { padding-inline: max(1.5rem, calc(50cqi - 32rem)); }
+  .blk-banner { max-height: 32rem; }
+  .blk-banner-txt { padding: 2.5rem max(2.5rem, calc(50cqi - 30rem)); }
+  .blk-banner-txt.com-logo { padding-bottom: 4rem; }
+  .blk-banner h2, .blk-banner.largo h2 { font-size: 2.6rem; }
+  .blk-apres h1 { font-size: 2.4rem; }
+  /* grades centralizadas: categoria com 2 produtos não fica encostada num canto com buraco do lado */
+  .blk-grade, .blk-destaques { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .blk-grade > *, .blk-destaques > * { width: calc((100% - 2rem) / 3); }
+  .blk-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 3rem; }
+  .blk-lista > * { margin: 0 !important; }
+  .blk-botoes > * { max-width: 34rem; margin-inline: auto; }
+  .blk-texto > * { max-width: 46rem; }
+  .blk-texto.text-center > * { margin-inline: auto; }
+  /* horário, endereço e o botão lado a lado, na mesma largura dos outros blocos */
+  .blk-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 2rem; align-items: center; }
+  .blk-info > * { margin: 0 !important; }
+  .blk-info > :first-child:not(.flex) { grid-column: 1 / -1; }
+}
+@container pg (min-width: 64rem) {
+  .blk-grade > *, .blk-destaques > * { width: calc((100% - 3rem) / 4); }
+}
+
+/* link na bio no computador: igual ao padrão dos "linktrees", um cartão com largura de celular
+   no meio da tela, a cor da marca em volta, e o cartão descendo até o fim (o selo fica dentro dele) */
+.casca-links { container: casca / inline-size; flex: 1 0 auto; display: flex; flex-direction: column; background: color-mix(in oklab, var(--c) 14%, var(--bg)); }
+@container casca (min-width: 40rem) {
+  .casca-links > .pg { width: 100%; max-width: 36rem; margin: 2.5rem auto 0; border-radius: 1.75rem 1.75rem 0 0; overflow: clip; box-shadow: 0 24px 60px -24px rgb(0 0 0 / .35); }
+}
+
+/* no link na bio, o topo e os botões dividem o mesmo fundo (sem faixas de duas cores) */
+.pg-links .blk-apres, .pg-links .blk-botoes { background: transparent !important; }
+.pg-links .blk-apres { padding-top: 2.5rem; }
+
+/* prévia: trocar entre celular e computador */
+.previa-modos { display: inline-flex; gap: .2rem; padding: .2rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+.previa-modos button { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .75rem; border-radius: 999px; font-size: .8rem; font-weight: 800; color: var(--muted); cursor: pointer; }
+.previa-modos button:hover { color: var(--ink); }
+.previa-modos button[aria-pressed='true'] { background: var(--c); color: var(--c-ink); }
+
+/* moldura do computador: janela de navegador com a página em tamanho de computador, reduzida */
+.pc { position: relative; border-radius: 14px; overflow: hidden; background: #1d1d22; box-shadow: 0 20px 50px -12px rgb(0 0 0 / .35), inset 0 0 0 2px #3a3a42; padding: 0 .35rem .35rem; }
+.pc-barra { display: flex; align-items: center; gap: .35rem; height: 1.9rem; padding: 0 .5rem; }
+.pc-barra i { width: .6rem; height: .6rem; border-radius: 50%; background: #4a4a52; }
+.pc-barra span { flex: 1; margin-left: .6rem; height: 1.15rem; border-radius: 999px; background: #2c2c33; color: #9a9aa3; font-size: .65rem; display: flex; align-items: center; padding: 0 .7rem; overflow: hidden; white-space: nowrap; }
+.pc-tela { border-radius: 8px; overflow: hidden auto; height: calc(100dvh - 12rem); min-height: 26rem; background: var(--bg); scrollbar-width: thin; }
+.pc-pagina { display: flex; flex-direction: column; }
+.pc-pagina > div { border: 0 !important; border-radius: 0 !important; }
+.pc.recebendo { box-shadow: 0 20px 50px -12px rgb(0 0 0 / .35), inset 0 0 0 2px #3a3a42, 0 0 0 4px color-mix(in oklab, var(--c) 45%, transparent); }
+.pc.recebendo .previa-fim { height: 2.5rem; margin: .5rem; border: 2px dashed var(--line); border-radius: var(--r-sm); }
+.pc.recebendo .previa-fim.ativo { border-color: var(--c); background: var(--c-suave); }
 
 /* ---------- editor de blocos ---------- */
 .ed-aba { flex: 1; display: flex; align-items: center; justify-content: center; gap: .45rem; padding: .85rem .5rem; font-weight: 800; font-size: .88rem; color: var(--muted); border-bottom: 2.5px solid transparent; cursor: pointer; white-space: nowrap; }

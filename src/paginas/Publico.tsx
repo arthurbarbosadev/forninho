@@ -83,20 +83,25 @@ export default function Publico({ slug }: { slug: string }) {
   ].join('\n').trim()
 
   return (
-    <div className="min-h-dvh" style={{ paddingBottom: nItens ? '6.5rem' : '1.5rem' }}>
-      <div className="mx-auto max-w-[40rem] sm:py-6">
-        {demo && (
-          <a href="/" className="block m-3 sm:mx-0 p-3 text-center text-sm font-bold rounded-xl no-underline" style={{ background: "var(--c)", color: "var(--c-ink)" }}>Cardápio de exemplo · Crie o seu com o Seu Forninho →</a>
-        )}
-        {vendeAqui && !aberta && (
-          <div className="card m-3 sm:mx-0 p-4 text-center status-fazer">
-            <b>No momento não estamos aceitando pedidos.</b>
-            {marca.avisoFechado && <p className="text-sm mt-1">{marca.avisoFechado}</p>}
-          </div>
-        )}
-        <div className="sm:rounded-[var(--r)] overflow-clip sm:border linha sm:shadow-sm" style={{ background: 'var(--card)' }}>
-          <Pagina dados={dados} blocos={blocos} carrinho={aberta ? carrinho : undefined} sacola={aberta ? { n: nItens, abrir: abrirSacola } : undefined} />
+    // A página vai de ponta a ponta e ocupa no mínimo a tela toda: o selo do fim fica
+    // colado embaixo, sem margem. Com a barra "Ver pedido" aberta, o selo ganha folga
+    // por baixo dela (em vez de um espaço vazio depois do selo).
+    <div className="min-h-dvh flex flex-col" style={{ '--folga-fim': nItens ? 'calc(5.5rem + env(safe-area-inset-bottom))' : 'env(safe-area-inset-bottom)', background: 'var(--card)' } as React.CSSProperties}>
+      {(demo || (vendeAqui && !aberta)) && (
+        <div className="mx-auto w-full max-w-[40rem]">
+          {demo && (
+            <a href="/" className="block m-3 p-3 text-center text-sm font-bold rounded-xl no-underline" style={{ background: "var(--c)", color: "var(--c-ink)" }}>Cardápio de exemplo · Crie o seu com o Seu Forninho →</a>
+          )}
+          {vendeAqui && !aberta && (
+            <div className="card m-3 p-4 text-center status-fazer">
+              <b>No momento não estamos aceitando pedidos.</b>
+              {marca.avisoFechado && <p className="text-sm mt-1">{marca.avisoFechado}</p>}
+            </div>
+          )}
         </div>
+      )}
+      <div className={tipoDe(dados) === 'links' ? 'casca-links' : 'contents'}>
+        <Pagina dados={dados} blocos={blocos} carrinho={aberta ? carrinho : undefined} sacola={aberta ? { n: nItens, abrir: abrirSacola } : undefined} />
       </div>
 
       {flutuante && <BotaoWhats marca={marca} alto={aberta && nItens > 0} />}

@@ -3,7 +3,7 @@ import { toPng } from 'html-to-image'
 import { DndContext, DragOverlay, KeyboardSensor, MouseSensor, TouchSensor, closestCenter, pointerWithin, useDraggable, useDroppable, useSensor, useSensors, type CollisionDetection, type DragEndEvent, type DragOverEvent, type DragStartEvent } from '@dnd-kit/core'
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { ArrowLeft, AtSign, Image as ImageIcon, Check, ChevronRight, CircleAlert, Copy, CopyPlus, Download, ExternalLink, Eye, EyeOff, Globe, GripVertical, Layers, Lock, MapPin, Megaphone, MessageCircle, Palette, Pencil, Phone, Plus, QrCode, RefreshCw, Search, Smartphone, Trash2 } from 'lucide-react'
+import { ArrowLeft, AtSign, Image as ImageIcon, Check, ChevronRight, CircleAlert, Copy, CopyPlus, Download, ExternalLink, Eye, EyeOff, Globe, GripVertical, Layers, Lock, MapPin, Megaphone, MessageCircle, Monitor, Palette, Pencil, Phone, Plus, QrCode, RefreshCw, Search, Smartphone, Trash2 } from 'lucide-react'
 import { useEstado } from '../store'
 import { ICONE_TIPO, temaNoPedaco } from '../marca'
 import { Foto, Modal, Titulo } from '../ui'
@@ -142,6 +142,10 @@ function EditorSite({ site, numero, vai }: { site: Site; numero: number; vai: Va
   const [arrastando, setArrastando] = useState<string | null>(null)
   const [sobre, setSobre] = useState<string | null>(null)
   const [capturando, setCapturando] = useState(false)
+  const [modo, setModo] = useState<'celular' | 'pc'>(() => (sessionStorage.getItem('fornada-previa') === 'pc' ? 'pc' : 'celular'))
+  const trocaModo = (m: 'celular' | 'pc') => { setModo(m); sessionStorage.setItem('fornada-previa', m) }
+  // a imagem do cardápio sempre sai no formato do celular
+  const noPc = modo === 'pc' && !capturando
   const painel = useRef<HTMLDivElement>(null)
   const ref = useRef<HTMLDivElement>(null)
   const dados = useMemo(() => recorte(estado, site, true), [estado, site])
@@ -218,7 +222,7 @@ function EditorSite({ site, numero, vai }: { site: Site; numero: number; vai: Va
     >
       <PainelSite site={site} numero={numero} vai={vai} />
 
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_25rem] xl:grid-cols-[minmax(0,1fr)_27rem] lg:gap-8 items-start">
+      <div className={`lg:grid ${noPc ? 'lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]' : 'lg:grid-cols-[minmax(0,1fr)_25rem] xl:grid-cols-[minmax(0,1fr)_27rem]'} lg:gap-8 items-start`}>
         <div className="space-y-5 mb-6 min-w-0">
           <section ref={painel} className="card overflow-hidden scroll-mt-20">
             <div className="flex border-b linha" role="tablist" style={{ background: 'color-mix(in oklab, var(--bg) 55%, var(--card))' }}>
@@ -316,11 +320,17 @@ function EditorSite({ site, numero, vai }: { site: Site; numero: number; vai: Va
           {site.tipo === 'cardapio' ? <DivulgarCardapio site={site} previa={ref} preparar={preparar} /> : <OndeUsar tipo={site.tipo} />}
         </div>
 
-        {/* prévia no celular */}
-        <div className="lg:sticky lg:top-6">
-          <p className="muted text-sm font-bold text-center mb-3 flex items-center justify-center gap-1.5"><Eye size={16} /> Assim as clientes veem</p>
-          <div {...tema} className={`celular ${tema.className} ${novoArrastado ? 'recebendo' : ''}`}>
-            <div className="celular-tela">
+        {/* prévia: celular ou computador */}
+        <div className="lg:sticky lg:top-6 min-w-0">
+          <div className="flex items-center justify-center gap-3 mb-3 flex-wrap">
+            <p className="muted text-sm font-bold flex items-center gap-1.5"><Eye size={16} /> Assim as clientes veem</p>
+            <div className="previa-modos" role="group" aria-label="Ver a prévia como">
+              <button aria-pressed={modo === 'celular'} onClick={() => trocaModo('celular')} title="Ver no celular"><Smartphone size={15} /> Celular</button>
+              <button aria-pressed={modo === 'pc'} onClick={() => trocaModo('pc')} title="Ver no computador"><Monitor size={15} /> Computador</button>
+            </div>
+          </div>
+          {(() => {
+            const pagina = (
               <SortableContext items={(dados.blocos ?? []).map((b) => `p:${b.id}`)} strategy={verticalListSortingStrategy}>
                 <Pagina
                   ref={ref}
@@ -332,9 +342,17 @@ function EditorSite({ site, numero, vai }: { site: Site; numero: number; vai: Va
                   depois={capturando ? undefined : <FimDaPrevia ativo={!!novoArrastado && sobre === 'fim'} />}
                 />
               </SortableContext>
-            </div>
-            {site.whatsFlutuante && <BotaoWhats marca={dados.marca} previa />}
-          </div>
+            )
+            const whats = site.whatsFlutuante ? <BotaoWhats marca={dados.marca} previa /> : null
+            return noPc ? (
+              <TelaPc links={site.tipo === 'links'} tema={tema} recebendo={!!novoArrastado} endereco={site.pub ? linkPublico(site.pub.slug).replace(/^https?:\/\//, '') : 'seu-site'} whats={whats}>{pagina}</TelaPc>
+            ) : (
+              <div {...tema} className={`celular ${tema.className} ${novoArrastado ? 'recebendo' : ''}`}>
+                <div className="celular-tela">{pagina}</div>
+                {whats}
+              </div>
+            )
+          })()}
           <p className="muted text-xs text-center mt-3">Toque num bloco pra editar. Segure e arraste pra mudar de lugar.</p>
         </div>
       </div>
@@ -343,6 +361,33 @@ function EditorSite({ site, numero, vai }: { site: Site; numero: number; vai: Va
         {novoArrastado ? <Fantasma tipo={novoArrastado} /> : blocoArrastado ? <Fantasma tipo={blocoArrastado.tipo} /> : null}
       </DragOverlay>
     </DndContext>
+  )
+}
+
+/** largura de computador que a prévia simula (a página é desenhada nesse tamanho e reduzida pra caber) */
+const LARGURA_PC = 1280
+
+/** prévia no computador: janela de navegador com a página em tamanho real de computador, reduzida */
+function TelaPc({ links, tema, recebendo, endereco, whats, children }: { links: boolean; tema: ReturnType<typeof temaNoPedaco>; recebendo: boolean; endereco: string; whats: React.ReactNode; children: React.ReactNode }) {
+  const tela = useRef<HTMLDivElement>(null)
+  const [medida, setMedida] = useState({ z: 0.4, h: 0 })
+  useEffect(() => {
+    const el = tela.current
+    if (!el) return
+    const mede = () => setMedida({ z: el.clientWidth / LARGURA_PC, h: el.clientHeight })
+    mede()
+    const ro = new ResizeObserver(mede)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return (
+    <div {...tema} className={`pc ${tema.className} ${recebendo ? 'recebendo' : ''}`}>
+      <div className="pc-barra" aria-hidden><i /><i /><i /><span>{endereco}</span></div>
+      <div ref={tela} className="pc-tela">
+        <div className="pc-pagina" style={{ width: LARGURA_PC, zoom: medida.z, minHeight: medida.h ? medida.h / medida.z : undefined }}>{links ? <div className="casca-links">{children}</div> : children}</div>
+      </div>
+      {whats && <div style={{ zoom: Math.max(medida.z * 1.6, 0.55) }}>{whats}</div>}
+    </div>
   )
 }
 

@@ -281,7 +281,8 @@ a.blk-cab-link:hover { background: var(--c-suave); color: var(--c-forte); }
   .blk-cab-sanduiche, .blk-cab-gaveta { display: none; }
 }
 
-.blk-banner { position: relative; overflow: hidden; width: 100%; background: var(--c-suave); }
+/* o banner tem o formato escolhido, mas cresce se o texto não couber (celular pequeno) */
+.blk-banner { position: relative; overflow: visible; width: 100%; background: var(--c-suave); display: flex; flex-direction: column; }
 .blk-banner.largo { aspect-ratio: 3 / 1; }
 .blk-banner.medio { aspect-ratio: 2 / 1; }
 .blk-banner.alto { aspect-ratio: 4 / 3; }
@@ -311,6 +312,16 @@ a.blk-rodape-rede:hover { background: var(--c); color: var(--c-ink); transform: 
   .blk-cab-whats { padding: .5rem; }
   .blk-cab-whats span { display: none; }
 }
+@container pg (max-width: 23rem) {
+  .blk-cab-barra { gap: .4rem; padding-inline: 1rem; }
+  .blk-cab-barra .titulo { font-size: 1rem; }
+  .blk-cab-sacola, .blk-cab-sanduiche { width: 2.3rem; }
+}
+
+/* faixa do cardápio de exemplo, em cima de tudo */
+.demo-faixa { display: block; padding: .6rem 1rem; text-align: center; font-size: .85rem; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; background: var(--c); color: var(--c-ink); }
+.demo-faixa b { font-weight: 900; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.demo-faixa:hover { background: var(--c-forte); }
 
 /* ---------- a página no computador ----------
    Os blocos são pensados pro celular. Em tela larga o fundo vai de ponta a ponta

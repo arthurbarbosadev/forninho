@@ -189,7 +189,7 @@ function Banner({ b, c }: { b: BlocoBanner; c: Ctx }) {
     <section id={idDe(b)} className={`blk-banner ${b.formato}`}>
       {b.imagem ? <img src={b.imagem} alt="" className="absolute inset-0 size-full object-cover" /> : <div className="absolute inset-0 grid place-items-center" style={{ background: 'linear-gradient(135deg, var(--c), color-mix(in oklab, var(--c) 55%, #000))' }}>{c.previa && <span className="text-white/80 text-sm font-bold flex items-center gap-1.5"><ImageIcon size={18} /> Toque pra pôr uma foto</span>}</div>}
       {temTexto && (
-        <div className={`blk-banner-txt absolute inset-0 flex flex-col justify-end p-5 text-white ${logoPorCima ? 'com-logo' : ''}`} style={{ background: 'linear-gradient(to bottom, transparent 25%, rgb(0 0 0 / .7))' }}>
+        <div className={`blk-banner-txt relative flex-1 flex flex-col justify-end p-5 text-white ${logoPorCima ? 'com-logo' : ''}`} style={{ background: 'linear-gradient(to bottom, transparent 25%, rgb(0 0 0 / .7))' }}>
           {b.titulo && <h2 className="titulo text-[1.9rem] font-extrabold leading-[1.08]" style={{ textShadow: '0 2px 12px rgb(0 0 0 / .35)' }}>{b.titulo}</h2>}
           {b.subtitulo && <p className="mt-1.5 opacity-90">{b.subtitulo}</p>}
           {b.botao && <Acao href={b.alvo} previa={c.previa} className="btn mt-4 self-start !min-h-11 shadow-lg" style={{ background: 'var(--card)', color: 'var(--c-forte)' }}>{b.botao}</Acao>}

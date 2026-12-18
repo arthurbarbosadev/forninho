@@ -47,12 +47,19 @@ export const EXEMPLO = {
     produtos: [
       { id: 'brigadeiro', nome: 'Brigadeiro tradicional', categoria: 'Docinhos', descricao: 'O clássico, bem cremoso, com granulado belga.', foto: F('brigadeiro.jpg'), preco: 1.8, selo: 'mais-pedido', vendePor: 'cento' },
       { id: 'copinho', nome: 'Docinho no copinho', categoria: 'Docinhos', descricao: 'Brigadeiro de colher no copinho, pra comer de colherzinha na festa.', foto: F('copinho.jpg'), preco: 2.2, selo: 'novidade', vendePor: 'cento' },
+      { id: 'beijinho', nome: 'Beijinho de coco', categoria: 'Docinhos', descricao: 'Coco fresquinho ralado na hora, com cravinho em cima.', foto: F('beijinho.jpg'), preco: 1.8, selo: '', vendePor: 'cento' },
+      { id: 'sonho', nome: 'Sonho de creme', categoria: 'Docinhos', descricao: 'Massa macia, açúcar por fora e recheio generoso de creme de baunilha.', foto: F('sonho.jpg'), preco: 7, selo: '', vendePor: 'unidade' },
       { id: 'gourmet', nome: 'Brigadeiro gourmet', categoria: 'Doces finos', descricao: 'Chocolate 50% cacau, sabores pistache, ninho com Nutella e maracujá.', foto: F('brigadeiro-gourmet.jpg'), preco: 3.5, selo: '', vendePor: 'cento' },
       { id: 'finos', nome: 'Doces finos sortidos', categoria: 'Doces finos', descricao: 'Mini tortinhas, trufas e camafeus com acabamento especial.', foto: F('doces-finos.jpg'), preco: 4.2, selo: '', vendePor: 'cento' },
       { id: 'bombom', nome: 'Bombom de morango no pote', categoria: 'Sobremesas', descricao: 'Creme de leite ninho, morango fresco e ganache. Pote de 350 ml.', foto: F('bombom.jpg'), preco: 22, selo: 'mais-pedido', vendePor: 'unidade' },
+      { id: 'bolo-pote', nome: 'Bolo de pote de morango', categoria: 'Sobremesas', descricao: 'Pão de ló, creme de baunilha e morango em camadas. Pote de 250 ml.', foto: F('bolo-pote.jpg'), preco: 14, selo: '', vendePor: 'unidade' },
       { id: 'brownie', nome: 'Brownie recheado', categoria: 'Sobremesas', descricao: 'Casquinha crocante, miolo molhadinho e recheio de doce de leite.', foto: F('brownie.jpg'), preco: 12, selo: '', vendePor: 'unidade' },
       { id: 'bolo-cenoura', nome: 'Bolo de cenoura com chocolate', categoria: 'Bolos', descricao: 'Fofinho, com calda generosa de chocolate. Serve 12 fatias.', foto: F('bolo-cenoura.jpg'), preco: 45, selo: 'promocao', vendePor: 'unidade' },
       { id: 'bolo-chocolate', nome: 'Bolo de chocolate (1,5 kg)', categoria: 'Bolos', descricao: 'Massa molhadinha, recheio de brigadeiro e cobertura cremosa. Serve 20 fatias.', foto: F('bolo-chocolate.jpg'), preco: 89, selo: '', vendePor: 'unidade' },
+      { id: 'bolo-trufado', nome: 'Bolo trufado com raspas', categoria: 'Bolos', descricao: 'Chocolate meio amargo, ganache escorrendo e raspas por cima. Serve 20 fatias.', foto: F('bolo-trufado.jpg'), preco: 98, selo: '', vendePor: 'unidade' },
+      { id: 'red-velvet', nome: 'Red velvet', categoria: 'Bolos', descricao: 'Massa aveludada com recheio de cream cheese. Serve 20 fatias.', foto: F('red-velvet.jpg'), preco: 115, selo: 'novidade', vendePor: 'unidade' },
+      { id: 'naked', nome: 'Naked cake de frutas vermelhas', categoria: 'Bolos', descricao: 'Pão de ló, creme de ninho e frutas vermelhas frescas. Serve 25 fatias.', foto: F('naked.jpg'), preco: 130, selo: '', vendePor: 'unidade' },
+      { id: 'bolo-fuba', nome: 'Bolo de fubá', categoria: 'Bolos', descricao: 'Caseirinho, do jeito da vó. Pra acompanhar o café da tarde.', foto: F('bolo-fuba.jpg'), preco: 28, selo: '', vendePor: 'unidade' },
     ],
     blocos: [
       {
@@ -78,7 +85,7 @@ export const EXEMPLO = {
       },
       {
         id: 'fotos', tipo: 'galeria', titulo: 'Direto da cozinha',
-        fotos: [F('brigadeiro-gourmet.jpg'), F('bolo-chocolate.jpg'), F('copinho.jpg'), F('bombom.jpg'), F('doces-finos.jpg'), F('brownie.jpg')],
+        fotos: [F('brigadeiro-gourmet.jpg'), F('red-velvet.jpg'), F('copinho.jpg'), F('naked.jpg'), F('doces-finos.jpg'), F('beijinho.jpg')],
       },
       { id: 'onde', tipo: 'info', titulo: 'Onde e quando', horario: 'Ter a sáb, das 9h às 19h · Dom, das 9h às 13h', endereco: true },
       {

@@ -6,6 +6,7 @@
 
 import { rpcPublico } from './_supabase.js'
 import { descricaoSeo, tituloSeo } from './_seo.js'
+import { EXEMPLO } from './_exemplo.js'
 
 const SLUG = /^[a-z0-9]([a-z0-9-]{1,38}[a-z0-9])$/
 
@@ -153,6 +154,7 @@ type Publicado = { dados?: Dados; atualizado_em?: string }
 
 async function cardapio(slug: string): Promise<Publicado | null> {
   if (!SLUG.test(slug)) return null
+  if (slug === 'exemplo') return EXEMPLO as Publicado
   const r = await rpcPublico('ver_cardapio', { p_slug: slug })
   return r.ok ? (r.dados as Publicado | null) : null
 }
@@ -174,6 +176,7 @@ export async function GET(request: Request) {
   if (u.searchParams.get('img')) {
     const fonte = d ? imagemDe(d) : null
     if (fonte?.startsWith('https://')) return Response.redirect(fonte, 302)
+    if (fonte?.startsWith('/')) return Response.redirect(origem + fonte, 302)
     const m = fonte?.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/)
     if (!m) return Response.redirect(`${origem}/icon-512.png`, 302)
     return new Response(Buffer.from(m[2], 'base64'), {

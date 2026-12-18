@@ -443,3 +443,11 @@ img[src^="/marca/"]:not(.marca img) { animation: vivo 3s ease-in-out infinite; t
 .final-garantias { color: #fff; }
 .final-botao { background: var(--choco) !important; color: #fff !important; box-shadow: 0 6px 0 #1b0f0c !important; }
 .final-halo { background: radial-gradient(circle, rgba(255, 255, 255, .45), rgba(255, 255, 255, .12) 55%, transparent 70%); }
+
+/* chamada final: nada vaza da caixa no celular */
+.final-texto { min-width: 0; }
+@media (max-width: 767px) {
+  .final-caixa { grid-template-columns: minmax(0, 1fr); }
+  .final-texto h2 { font-size: clamp(1.7rem, 7.4vw, 2.2rem); overflow-wrap: break-word; }
+  .final-botao { display: flex; width: 100%; white-space: normal; font-size: 1.08rem; padding: .95rem 1.1rem; }
+}

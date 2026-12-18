@@ -2,10 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://seuforninho.com.br/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://seuforninho.com.br/exemplo</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://seuforninho.com.br/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://seuforninho.com.br/blog/cardapio-digital-whatsapp</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

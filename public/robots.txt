@@ -23,10 +23,16 @@ User-agent: Applebot
 User-agent: Applebot-Extended
 User-agent: meta-externalagent
 User-agent: DuckAssistBot
+User-agent: Amazonbot
+User-agent: MistralAI-User
+User-agent: YouBot
+User-agent: cohere-ai
 Allow: /
 Disallow: /api/
 # a prévia dos cardápios usa /api/og por baixo; libera só ela
 Allow: /api/og
+
+# Resumo pra IAs: https://seuforninho.com.br/llms.txt
 
 Sitemap: https://seuforninho.com.br/sitemap.xml
 Sitemap: https://seuforninho.com.br/sitemap-sites.xml

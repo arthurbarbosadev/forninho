@@ -10,7 +10,9 @@
   "rewrites": [
     { "source": "/app", "destination": "/app.html" },
     { "source": "/sitemap-sites.xml", "destination": "/api/sitemap" },
-    { "source": "/((?!api/|assets/|app$)[a-z0-9-]+)", "destination": "/api/og?slug=$1" }
+    { "source": "/blog", "destination": "/blog/index.html" },
+    { "source": "/blog/:artigo([a-z0-9-]+)", "destination": "/blog/:artigo/index.html" },
+    { "source": "/((?!api/|assets/|app$|blog$)[a-z0-9-]+)", "destination": "/api/og?slug=$1" }
   ],
   "headers": [
     {
@@ -26,6 +28,7 @@
     { "source": "/app", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/app.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
+    { "source": "/blog/(.*).md", "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }] },
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "appfornada.vercel.app" }],

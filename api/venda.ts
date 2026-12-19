@@ -1,4 +1,4 @@
-// Aviso automático da plataforma de pagamento (Wiapy): libera ou bloqueia o acesso pelo e-mail.
+// Aviso automático da plataforma de pagamento (Cakto, Wiapy ou outra): libera ou bloqueia o acesso pelo e-mail.
 // Protegido pela chave secreta que vai no endereço (?k=...). Todo aviso fica guardado no banco.
 
 import { mandarLinkSenha } from './_email.js'
@@ -33,6 +33,28 @@ function ler(payload: unknown) {
   return { email, acao, pedido }
 }
 
+/* Cakto: { secret, event, data } (no webhook V2, data vem em lista). Lê pelo nome do evento, sem adivinhar. */
+const CAKTO_LIBERA = new Set(['purchase_approved', 'subscription_renewed', 'subscription_resumed', 'subscription_late_recovered'])
+const CAKTO_BLOQUEIA = new Set(['refund', 'chargeback', 'subscription_canceled', 'subscription_paused'])
+
+function lerCakto(payload: unknown) {
+  if (!payload || typeof payload !== 'object') return null
+  const p = payload as { secret?: unknown; event?: unknown; data?: unknown }
+  if (typeof p.event !== 'string' || !('secret' in p) || !p.data || typeof p.data !== 'object') return null
+  const d = (Array.isArray(p.data) ? p.data[0] : p.data) as {
+    id?: unknown; customer?: { email?: unknown }; subscription?: { customer?: { email?: unknown } }; customerEmail?: unknown
+  } | undefined
+  const bruto = d?.customer?.email ?? d?.subscription?.customer?.email ?? d?.customerEmail
+  const email = typeof bruto === 'string' && bruto.includes('@') ? bruto.trim().toLowerCase() : null
+  const ev = p.event.toLowerCase()
+  // pedido de reembolso, disputa aberta, pix gerado etc.: só registra (o reembolso/chargeback de verdade chega depois)
+  const acao: 'liberar' | 'bloquear' | 'ignorar' = CAKTO_LIBERA.has(ev) ? 'liberar' : CAKTO_BLOQUEIA.has(ev) ? 'bloquear' : 'ignorar'
+  const pedido = typeof d?.id === 'string' || typeof d?.id === 'number' ? String(d.id).slice(0, 80) : null
+  const { secret: _s, ...semSegredo } = p // o segredo da Cakto não fica guardado no banco
+  void _s
+  return { email, acao, pedido, payload: semSegredo }
+}
+
 async function receber(request: Request) {
   const u = new URL(request.url)
   const k = u.searchParams.get('k') || ''
@@ -44,7 +66,9 @@ async function receber(request: Request) {
     payload = Object.fromEntries(new URLSearchParams(bruto)) // alguns mandam como formulário
   }
   if (request.method === 'GET') payload = Object.fromEntries([...u.searchParams].filter(([c]) => c !== 'k'))
-  const { email, acao, pedido } = ler(payload)
+  const cakto = lerCakto(payload)
+  if (cakto) payload = cakto.payload
+  const { email, acao, pedido } = cakto ?? ler(payload)
   let r: Awaited<ReturnType<typeof rpcServidor>>
   try {
     r = await rpcServidor('registrar_venda', { p_chave: k, p_email: email, p_acao: acao, p_pedido: pedido, p_payload: payload })

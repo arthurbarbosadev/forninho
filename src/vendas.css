@@ -119,7 +119,7 @@ details[open] { border-color: var(--laranja); }
 
 .garantia { display: inline-flex; align-items: center; gap: .7rem; text-align: left; background: #fff; color: var(--choco); border-radius: 1rem; padding: .7rem 1rem; border: 2px solid var(--bege); }
 .garantia b { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; display: block; }
-.garantia .selo-7 { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--laranja); color: #fff; display: grid; place-items: center; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1; text-align: center; border: 3px solid var(--choco); }
+.garantia .selo-7 { flex: none; width: 76px; height: 76px; margin: -.6rem 0 -.6rem -.4rem; object-fit: contain; filter: drop-shadow(0 3px 6px rgb(0 0 0 / .12)); }
 
 /* barra de compra fixa no celular */
 .barra-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); background: color-mix(in oklab, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-top: 2px solid var(--line); display: flex; align-items: center; gap: .8rem; transform: translateY(110%); transition: transform .25s; }

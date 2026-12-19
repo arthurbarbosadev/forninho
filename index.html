@@ -421,8 +421,8 @@
     </div>
 
     <script>
-      // link do pagamento: troque aqui quando o checkout estiver pronto
-      const CHECKOUT = ''
+      // link do pagamento (Cakto)
+      const CHECKOUT = 'https://pay.cakto.com.br/348gaxg_1504860'
       document.querySelectorAll('[data-comprar]').forEach((a) => {
         if (CHECKOUT) { a.href = CHECKOUT } else { a.addEventListener('click', (e) => { e.preventDefault(); alert('As vendas abrem em breve!') }) }
       })

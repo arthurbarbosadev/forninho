@@ -28,6 +28,7 @@ dist-ssr
 # segredos e anotações locais (nunca subir)
 WEBHOOK-WIAPY.txt
 *.txt
+!public/llms-full.txt
 .env
 .env.*
 .env.vercel

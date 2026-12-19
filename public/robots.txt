@@ -32,7 +32,7 @@ Disallow: /api/
 # a prévia dos cardápios usa /api/og por baixo; libera só ela
 Allow: /api/og
 
-# Resumo pra IAs: https://seuforninho.com.br/llms.txt
+# Resumo pra IAs: https://seuforninho.com.br/llms.txt (completo: https://seuforninho.com.br/llms-full.txt)
 
 Sitemap: https://seuforninho.com.br/sitemap.xml
 Sitemap: https://seuforninho.com.br/sitemap-sites.xml

@@ -27,7 +27,7 @@ const SALGADOS: P[] = [
   { nome: 'Kibe', categoria: 'Fritos', descricao: 'Carne temperada com hortelã.', foto: F('kibe.jpg'), preco: 0.9, selo: '', vendePor: 'cento' },
   { nome: 'Mini pizza', categoria: 'Assados', descricao: 'Molho caseiro, queijo e orégano.', foto: F('minipizza.jpg'), preco: 1.2, selo: 'novidade', vendePor: 'cento' },
   { nome: 'Esfiha aberta de carne', categoria: 'Assados', descricao: 'Massa macia, feita na hora.', foto: F('esfiha.jpg'), preco: 4.5, selo: '', vendePor: 'unidade' },
-  { nome: 'Combo festa · 300 salgados', categoria: 'Combos', descricao: 'Coxinha, kibe, bolinha e risole.', foto: F('salgados.jpg'), preco: 265, selo: 'promocao', vendePor: 'unidade' },
+  { nome: 'Combo festa · 300 salgados', categoria: 'Combos', descricao: 'Coxinha, kibe, bolinha e risole.', foto: F('capa-salgados-re.jpg'), preco: 265, selo: 'promocao', vendePor: 'unidade' },
 ]
 const PADARIA: P[] = [
   { nome: 'Pão de queijo', categoria: 'Pães', descricao: 'Mineiro, quentinho e casquinha crocante.', foto: F('paodequeijo.jpg'), preco: 14 / 12, selo: 'mais-pedido', vendePor: 'duzia' },
@@ -47,7 +47,7 @@ const BOLOS: P[] = [
   { nome: 'Naked cake de frutas vermelhas', categoria: 'Bolos de festa', descricao: 'Massa de baunilha e creme de ninho.', foto: F('naked.jpg'), preco: 120, selo: 'mais-pedido', vendePor: 'unidade' },
   { nome: 'Red velvet', categoria: 'Bolos de festa', descricao: 'Com cream cheese de verdade.', foto: F('redvelvet.jpg'), preco: 135, selo: 'novidade', vendePor: 'unidade' },
   { nome: 'Bolo de chocolate', categoria: 'Caseiros', descricao: 'Molhadinho, com ganache brilhante.', foto: F('bolochoc.jpg'), preco: 89, selo: '', vendePor: 'unidade' },
-  { nome: 'Bolo de pote', categoria: 'Caseiros', descricao: 'Ninho com morango.', foto: F('bolopote.jpg'), preco: 14, selo: '', vendePor: 'unidade' },
+  { nome: 'Bolo de pote', categoria: 'Caseiros', descricao: 'Ninho com morango.', foto: F('bolopote-bella.jpg'), preco: 14, selo: '', vendePor: 'unidade' },
 ]
 
 /** link da bio com os mais pedidos embaixo dos botões */
@@ -69,28 +69,28 @@ type Modelo = {
 
 const MODELOS: Modelo[] = [
   // 0 · doceria, cardápio em grade, rosa
-  { tipoSite: 'cardapio', negocio: 'doceria', produtos: DOCES, marca: { nome: 'Ateliê Doce Lar', descricao: 'Doces finos pra festa e pra presentear.', cor: '#d9466f', fundo: 'creme', fonte: 'nunito', fonteTitulo: 'pacifico', capa: F('brigadeiro.jpg'), estiloCardapio: 'grade' }, sacola: { p0: 1 } },
+  { tipoSite: 'cardapio', negocio: 'doceria', produtos: DOCES, marca: { nome: 'Ateliê Doce Lar', descricao: 'Doces finos pra festa e pra presentear.', cor: '#d9466f', fundo: 'creme', fonte: 'nunito', fonteTitulo: 'pacifico', logo: F('logo-doce-lar.jpg'), capa: F('capa-doce-lar.jpg'), estiloCardapio: 'grade' }, sacola: { p0: 1 } },
   // 1 · salgados, cardápio em grade, laranja
-  { tipoSite: 'cardapio', negocio: 'salgaderia', produtos: SALGADOS, marca: { nome: 'Salgados da Rê', descricao: 'Salgadinhos fritos na hora pra sua festa.', cor: '#e0571f', fundo: 'claro', fonte: 'poppins', fonteTitulo: 'poppins', capa: F('salgados.jpg'), estiloCardapio: 'grade' }, sacola: { p0: 2 } },
+  { tipoSite: 'cardapio', negocio: 'salgaderia', produtos: SALGADOS, marca: { nome: 'Salgados da Rê', descricao: 'Salgadinhos fritos na hora pra sua festa.', cor: '#e0571f', fundo: 'claro', fonte: 'poppins', fonteTitulo: 'poppins', logo: F('logo-salgados-re.jpg'), capa: F('capa-salgados-re.jpg'), estiloCardapio: 'grade' }, sacola: { p0: 2 } },
   // 2 · padaria, cardápio em lista, fundo escuro e dourado
-  { tipoSite: 'cardapio', negocio: 'padaria', produtos: PADARIA, marca: { nome: 'Trigo de Ouro', descricao: 'Padaria artesanal · pão quentinho o dia todo.', cor: '#c9963a', fundo: 'escuro', fonte: 'inter', fonteTitulo: 'playfair', capa: F('vitrine.jpg'), estiloCardapio: 'grade' } },
+  { tipoSite: 'cardapio', negocio: 'padaria', produtos: PADARIA, marca: { nome: 'Trigo de Ouro', descricao: 'Padaria artesanal · pão quentinho o dia todo.', cor: '#c9963a', fundo: 'escuro', fonte: 'inter', fonteTitulo: 'playfair', logo: F('logo-trigo.jpg'), capa: F('capa-trigo.jpg'), estiloCardapio: 'grade' } },
   // 3 · marmitas, cardápio em grade, verde
-  { tipoSite: 'cardapio', negocio: 'marmitaria', produtos: MARMITAS, marca: { nome: 'Marmitas da Cida', descricao: 'Comida caseira, entregue no almoço.', cor: '#2f8a57', fundo: 'creme', fonte: 'nunito', fonteTitulo: 'poppins', capa: F('marm-frango.jpg'), estiloCardapio: 'grade' } },
+  { tipoSite: 'cardapio', negocio: 'marmitaria', produtos: MARMITAS, marca: { nome: 'Marmitas da Cida', descricao: 'Comida caseira, entregue no almoço.', cor: '#2f8a57', fundo: 'creme', fonte: 'nunito', fonteTitulo: 'poppins', logo: F('logo-cida.jpg'), capa: F('capa-cida.jpg'), estiloCardapio: 'grade' } },
   // 4 · bolos, site da loja, roxo
   {
     tipoSite: 'vitrine', negocio: 'bolos', produtos: BOLOS,
-    marca: { nome: 'Bella Confeitaria', descricao: 'Bolos de festa do jeitinho que você sonhou.', cor: '#8a5cc7', fundo: 'claro', fonte: 'poppins', fonteTitulo: 'playfair', capa: F('naked.jpg'), endereco: 'Rua das Flores, 120 · Centro', recado: 'Bateu vontade de bolo?' },
+    marca: { nome: 'Bella Confeitaria', descricao: 'Bolos de festa do jeitinho que você sonhou.', cor: '#8a5cc7', fundo: 'claro', fonte: 'poppins', fonteTitulo: 'playfair', logo: F('logo-bella.jpg'), capa: F('capa-bella.jpg'), endereco: 'Rua das Flores, 120 · Centro', recado: 'Bateu vontade de bolo?' },
     ajusta: (b) => b.map((x) => x.tipo === 'texto' ? { ...x, texto: 'Começamos na cozinha de casa, em 2019. Hoje fazemos bolos pra aniversários, casamentos e pro café da tarde, sempre com receita de família.' } : x.tipo === 'info' ? { ...x, horario: 'Ter a sáb, das 9h às 18h' } : x),
   },
   // 5 · salgados, link da bio
-  { tipoSite: 'links', negocio: 'salgaderia', produtos: SALGADOS, marca: { nome: 'Salgados da Rê', descricao: 'Encomende seu cento pelo WhatsApp!', cor: '#e0571f', fundo: 'claro', fonte: 'poppins', fonteTitulo: 'poppins', capa: F('coxinha.jpg') }, ajusta: comDestaques },
+  { tipoSite: 'links', negocio: 'salgaderia', produtos: SALGADOS, marca: { nome: 'Salgados da Rê', descricao: 'Encomende seu cento pelo WhatsApp!', cor: '#e0571f', fundo: 'claro', fonte: 'poppins', fonteTitulo: 'poppins', logo: F('logo-salgados-re.jpg'), capa: F('capa-salgados-re.jpg') }, ajusta: comDestaques },
 ]
 
 const i = Math.max(0, Math.min(MODELOS.length - 1, Number(new URLSearchParams(location.search).get('m') ?? 0)))
 const mo = MODELOS[i]
 const marca: Marca = { ...marcaInicial(mo.negocio), whatsapp: '11900000000', instagram: '@seunegocio', endereco: 'Zona Leste · SP', ...mo.marca }
 const produtos = mo.produtos.map((p, k) => prod(k, p))
-const cardapio: Site = { id: 's-card', tipo: 'cardapio', nome: 'Cardápio', blocos: blocosModelo('cardapio', { marca }), whatsFlutuante: true, tema: temaDe(marca), logo: null, seo: { titulo: '', descricao: '', cidade: '', indexar: true }, pub: { slug: 'exemplo', token: '' } } as Site
+const cardapio: Site = { id: 's-card', tipo: 'cardapio', nome: 'Cardápio', blocos: blocosModelo('cardapio', { marca }), whatsFlutuante: true, tema: temaDe(marca), logo: marca.logo, seo: { titulo: '', descricao: '', cidade: '', indexar: true }, pub: { slug: 'exemplo', token: '' } } as Site
 const site: Site = mo.tipoSite === 'cardapio' ? cardapio : { ...cardapio, id: 's-1', tipo: mo.tipoSite, blocos: blocosModelo(mo.tipoSite, { marca, sites: [cardapio] }), whatsFlutuante: mo.tipoSite !== 'links' }
 if (mo.ajusta) site.blocos = mo.ajusta(site.blocos)
 const estado = { versao: 1, pronto: true, marca, materiais: [], produtos, gastos: [], encomendas: [], sites: [cardapio, site] } as unknown as Estado

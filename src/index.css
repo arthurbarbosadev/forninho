@@ -358,8 +358,9 @@ a.blk-rodape-rede:hover { background: var(--c); color: var(--c-ink); transform: 
   .casca-links > .pg { width: 100%; max-width: 36rem; margin: 2.5rem auto 0; border-radius: 1.75rem 1.75rem 0 0; overflow: clip; box-shadow: 0 24px 60px -24px rgb(0 0 0 / .35); }
 }
 
-/* no link na bio, o topo e os botões dividem o mesmo fundo (sem faixas de duas cores) */
-.pg-links .blk-apres, .pg-links .blk-botoes { background: transparent !important; }
+/* no link na bio, o topo e os botões dividem o mesmo fundo (sem faixas de duas cores).
+   Cor própria, não transparente: o fundo da página pega a cor do último bloco (o rodapé, escuro) */
+.pg-links .blk-apres, .pg-links .blk-botoes { background: var(--bg) !important; }
 .pg-links .blk-apres { padding-top: 2.5rem; }
 
 /* prévia: trocar entre celular e computador */

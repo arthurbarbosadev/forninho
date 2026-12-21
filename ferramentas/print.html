@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Print do modelo</title>
+  </head>
+  <body style="margin: 0">
+    <!-- Moldura de celular (360x779) pro print dos modelos da página de vendas.
+         O Chrome headless não deixa a janela tão estreita, então o modelo roda num iframe:
+         chrome --headless=new --window-size=600,779 --force-device-scale-factor=2 --virtual-time-budget=8000
+                --screenshot=m0.png http://127.0.0.1:5173/ferramentas/print.html?m=0
+         e recorta os 720x1558 da esquerda. -->
+    <iframe id="tela" width="360" height="779" style="border: 0; display: block"></iframe>
+    <script>
+      document.getElementById('tela').src = 'modelos.html' + location.search
+    </script>
+  </body>
+</html>
